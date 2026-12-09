@@ -165,7 +165,7 @@
     {
       "slug": "UniversalRhythm",
       "name": "Universal Rhythm",
-      "description": "Cross-cultural rhythm generator with 10 world music styles and 8-voice drum synthesis",
+      "description": "Cross-cultural rhythm generator with 9 world music styles and 8-voice drum synthesis",
       "tags": ["Sequencer", "Clock generator", "Drum"]
     },
     {
@@ -231,7 +231,7 @@
     {
       "slug": "theKICK",
       "name": "theKICK",
-      "description": "Kick drum synthesizer with pitch sweep, bend curve and tanh waveshaper",
+      "description": "Kick drum synthesizer with pitch envelope and tanh waveshaper",
       "tags": ["Drum", "Synth voice"]
     },
     {
