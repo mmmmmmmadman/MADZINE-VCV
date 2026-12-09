@@ -199,8 +199,8 @@ struct WhiteBackgroundBox : Widget {
 };
 
 struct ObserverScopeDisplay : LedDisplay {
-    Observer* module;
-    ModuleWidget* moduleWidget;
+    Observer* module = nullptr;
+    ModuleWidget* moduleWidget = nullptr;
     
     ObserverScopeDisplay() {
         box.size = Vec(120, 300); // 8HP width, adjusted height for 8 tracks
@@ -307,7 +307,7 @@ struct ObserverScopeDisplay : LedDisplay {
 };
 
 struct ClickableLight : ParamWidget {
-    Observer* module;
+    Observer* module = nullptr;
     
     ClickableLight() {
         box.size = Vec(8, 8);

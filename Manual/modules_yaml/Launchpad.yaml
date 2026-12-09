@@ -48,6 +48,8 @@ manual_html_raw:
 
     <li><b>Copy</b>: Shift+drag to copy content to new location</li>
 
+    <li><b>Load WAV</b>: Right-click a cell and choose Load WAV to load a 16-bit or 24-bit WAV file into it (stereo is mixed to mono, files longer than 10 seconds are cut at 10 seconds). A loaded cell works like a recorded one.</li>
+
     </ul>
 
 
@@ -236,6 +238,8 @@ manual_html_raw:
     <li><b>移動</b>: 拖曳格子到其他位置移動內容</li>
 
     <li><b>複製</b>: Shift+拖曳複製內容到新位置</li>
+
+    <li><b>載入 WAV</b>: 在格子上按右鍵選 Load WAV，可載入 16-bit 或 24-bit WAV 檔（立體聲混成單聲道，超過 10 秒只載入前 10 秒）。載入後的格子與錄音完成的格子用法相同。</li>
 
     </ul>
 
@@ -469,6 +473,8 @@ manual_html_raw:
     <li><b>移動</b>: セルを別の場所にドラッグしてコンテンツ移動</li>
 
     <li><b>コピー</b>: Shift+ドラッグで新しい場所にコピー</li>
+
+    <li><b>WAV 読み込み</b>: セルを右クリックして Load WAV を選ぶと、16-bit または 24-bit の WAV ファイルを読み込めます（ステレオはモノラルにミックス、10秒を超える部分は読み込みません）。読み込んだセルは録音済みセルと同じように使えます。</li>
 
     </ul>
 

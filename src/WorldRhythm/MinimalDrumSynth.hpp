@@ -64,6 +64,10 @@ private:
     // 常數
     static constexpr float ATTACK_TIME = 0.5f;  // ms，超快攻擊
     static constexpr float BPF_Q = 2.0f;        // BPF 品質因數
+    // 2026-12-09 oscillator / band-pass frequency ceiling as a fraction of the sample rate
+    // (below Nyquist), same as UniversalRhythm AU. 0.49 x 44.1 kHz = 21.6 kHz, above the
+    // 20 kHz setFreq limit (+ max preset sweep 160 Hz), so 44.1 kHz and up is unchanged.
+    static constexpr float kMaxFreqFraction = 0.49f;
 
 public:
     void setSampleRate(float sr) {
@@ -141,6 +145,8 @@ public:
                 actualFreq = freq + pitchEnv;
                 pitchEnvTime += 1.0f / sampleRate;
             }
+            // 2026-12-09 keep the oscillator below Nyquist (kMaxFreqFraction).
+            actualFreq = std::min(actualFreq, kMaxFreqFraction * sampleRate);
             output = std::sin(2.0f * M_PI * phase);
             phase += actualFreq / sampleRate;
             if (phase >= 1.0f) phase -= 1.0f;
@@ -174,7 +180,10 @@ private:
         }
 
         // 計算新係數
-        float omega = 2.0f * M_PI * freq / sampleRate;
+        // 2026-12-09 centre frequency kept below Nyquist (kMaxFreqFraction); above it the
+        // RBJ band-pass alpha turns negative and the filter misbehaves.
+        const float fc = std::min(freq, kMaxFreqFraction * sampleRate);
+        float omega = 2.0f * M_PI * fc / sampleRate;
         float sinOmega = std::sin(omega);
         float cosOmega = std::cos(omega);
         float alpha = sinOmega / (2.0f * BPF_Q);

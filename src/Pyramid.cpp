@@ -467,8 +467,8 @@ struct PyramidGraphicWidget : Widget {
 };
 
 struct Pyramid3DDisplay : LedDisplay {
-    Pyramid* module;
-    ModuleWidget* moduleWidget;
+    Pyramid* module = nullptr;
+    ModuleWidget* moduleWidget = nullptr;
     
     Pyramid3DDisplay() {
         box.size = Vec(120, 120);

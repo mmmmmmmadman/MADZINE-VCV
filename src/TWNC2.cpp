@@ -396,7 +396,7 @@ struct TWNC2 : Module {
         
         float snareBodyOutput = snareVCO.process(snareBaseFreq, 0.0f) * 0.75f;
         
-        float snareNoiseRaw = (std::rand() / static_cast<float>(RAND_MAX)) * 2.0f - 1.0f;
+        float snareNoiseRaw = random::uniform() * 2.0f - 1.0f;
         float baseFilterFreq = snareBaseFreq * 5.0f;
         float noiseFilterFreq = baseFilterFreq + (snareNoiseTone * 5000.0f) + (snareEnvCV * 2000.0f);
         
@@ -447,7 +447,7 @@ struct TWNC2 : Module {
         hatsFilter.setFrequency(hatsFilterFreq, 0.5f);
         float hatsFiltered = hatsFilter.process(hatsSquareWave);
         
-        float hatsNoiseRaw = (std::rand() / static_cast<float>(RAND_MAX)) * 2.0f - 1.0f;
+        float hatsNoiseRaw = random::uniform() * 2.0f - 1.0f;
         float hatsNoiseFiltered = snareNoiseFilter.process(hatsNoiseRaw);
         float hatsNoiseAmount = hatsDecay * 0.8f;
         

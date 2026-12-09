@@ -4,587 +4,330 @@ hp: 4
 wide: false
 alt: 2-Octave Quantizer
 description:
-  en: 24-note (2-octave) chromatic quantizer with per-note microtune control, 28 world tuning presets, and 3 directional presets for ascending/descending scale differences
-  zh: 24 音（2 八度）Chromatic Quantizer，具備各音符 Microtune 控制、28 種世界調音預設，以及 3 種方向性預設（上行/下行音階差異）
-  ja: 24音（2オクターブ）クロマチッククオンタイザー。ノート別マイクロチューン制御、28種の世界調律プリセット、3種の方向性プリセット（上行/下行差異）を搭載
+  en: 24-note (2-octave) chromatic quantizer with per-note microtune control, 28 microtune presets, and 3 directional presets with different ascending and descending tuning
+  zh: 24 音（2 八度）Chromatic Quantizer，具備各音符 Microtune 控制、28 種 Microtune 預設，以及 3 種上下行預設（上行與下行使用不同調音）
+  ja: 24音（2オクターブ）クロマチッククオンタイザー。ノート別マイクロチューン制御、28種のマイクロチューンプリセット、上行と下行で異なる調律を使う3種の上下行プリセットを搭載
 features:
   en:
   - 24-note (2-octave) chromatic quantizer
   - Per-note microtune sliders (±50 cents)
-  - 28 world tuning presets with 2-Oct markers
-  - 3 directional presets (↑↓) for Raga/Makam/Miyako-bushi
-  - Automatic pitch direction detection
-  - Amount & Offset with CV inputs
+  - 28 microtune presets, all with C as tonic
+  - 3 directional presets (Asc/Desc) for Turkish Rast, Arabic Hijaz, Miyako-bushi
+  - Pitch direction detection in directional mode
+  - Amount and Offset with CV inputs
   zh:
   - 24 音（2 八度）Chromatic Quantizer
   - 各音符 Microtune 滑桿（±50 音分）
-  - 28 種世界調音預設（含 2-Oct 標記）
-  - 3 種方向性預設（↑↓）支援 Raga/Makam/都節
-  - 自動音高方向偵測
+  - 28 種 Microtune 預設，全部以 C 為主音
+  - 3 種上下行預設（Asc/Desc）：Turkish Rast、Arabic Hijaz、都節
+  - 上下行模式下偵測音高方向
   - Amount 與 Offset 含 CV 輸入
   ja:
   - 24音（2オクターブ）クロマチッククオンタイザー
   - ノート別マイクロチューンスライダー（±50セント）
-  - 28種の世界調律プリセット（2-Octマーカー付き）
-  - 3種の方向性プリセット（↑↓）Raga/Makam/都節対応
-  - 自動ピッチ方向検出
+  - 28種のマイクロチューンプリセット（すべてCが主音）
+  - 3種の上下行プリセット（Asc/Desc）：Turkish Rast、Arabic Hijaz、都節
+  - 上下行モードでピッチ方向を検出
   - Amount・Offset（CV入力対応）
 manual_html_raw:
-  en: '<h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Overview</h3>
-
-    <p style="margin-bottom: 1rem;">24-note (2-octave) chromatic quantizer with per-note microtune control, 28 world tuning presets, and 3 directional presets. Features automatic pitch direction detection for ascending/descending scale differences used in Raga, Makam, and Miyako-bushi scales.</p>
-
+  en: |-
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Overview</h3>
+    <p style="margin-bottom: 1rem;">24-note (2-octave) chromatic quantizer with per-note microtune control, 28 microtune presets, and 3 directional presets. Directional presets use different tuning for ascending and descending notes.</p>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Signal Flow</h3>
-
-    <p style="margin-bottom: 1rem;">CV Input → [+ Offset + Offset CV] → [× Amount] → [Direction Detection] → [Quantize to enabled notes] → [+ Microtune] → CV Output. Three independent polyphonic channels with direction-aware quantization.</p>
-
+    <p style="margin-bottom: 1rem;">The input CV plus Offset and Offset CV is multiplied by Amount (plus Scale CV), quantized to the nearest enabled note, and the microtune offset of that note is added before output. Three independent channels, each polyphonic.</p>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Two-Octave System</h3>
-
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>24 Notes</b>: Two complete octaves for independent upper/lower octave tuning</li>
-
-    <li><b>24 Microtune Sliders</b>: Per-note tuning (±50 cents) for both octaves</li>
-
-    <li><b>2-Oct Presets</b>: Marked with (2-Oct) - Arabic Maqam, Turkish Makam, Persian Dastgah, Indian Raga, Japanese scales</li>
-
-    <li><b>Single-Octave Presets</b>: Automatically mirror to both octaves</li>
-
+    <li><b>24 Note Toggles</b>: Each note of the two octaves can be enabled or disabled. When no note is enabled, all notes are used.</li>
+    <li><b>24 Microtune Sliders</b>: Per-note tuning (±50 cents). Each slider can be set independently.</li>
+    <li><b>Presets</b>: Scale presets and microtune presets write the same values to both octaves. All microtune presets use C as tonic.</li>
     </ul>
-
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Direction Detection</h3>
-
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>Algorithm</b>: Compares current note with previous note</li>
-
-    <li><b>Threshold</b>: ±0.5 semitones to avoid quantization jitter</li>
-
-    <li><b>Directional Presets (↑↓)</b>: Turkish Rast, Arabic Hijaz, Miyako-bushi</li>
-
-    <li><b>Usage</b>: Ascending melodies use upper octave tuning, descending use lower octave</li>
-
+    <li><b>Active</b>: Only while a directional preset is loaded</li>
+    <li><b>Rule</b>: Each quantized note is compared with the previous quantized note on the same channel. Higher counts as ascending, lower counts as descending, the same note keeps the previous direction.</li>
     </ul>
-
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Controls</h3>
-
-    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>Scale</b>: Pitch multiplier (0-2, default: 1). Values <1 compress, >1 expand</li>
-
-    <li><b>Pre-offset</b>: Pre-quantization pitch offset (±12 semitones displayed, raw ±1V)</li>
-
-    <li><b>Microtune</b>: Per-note tuning sliders (±50 cents) for all 24 notes across 2 octaves</li>
-
-    </ul>
-
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">World Tuning Presets (28 total)</h3>
-
-    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>Western (4)</b>: Equal Temperament, Just Intonation, Pythagorean, Quarter-tone</li>
-
-    <li><b>Arabic Maqam (6)</b>: Rast, Bayati, Hijaz, Saba, Nahawand, Kurd - all 2-Oct</li>
-
-    <li><b>Turkish Makam (4)</b>: Rast, Ussak, Hicaz, Segah - all 2-Oct</li>
-
-    <li><b>Persian (2)</b>: Dastgah Shur, Dastgah Segah - all 2-Oct</li>
-
-    <li><b>Indian (4)</b>: Shruti, Raga Bhairav, Yaman, Bhairavi - all 2-Oct</li>
-
-    <li><b>Japanese (4)</b>: Gagaku, In Scale, Yo Scale, Ryukyu - all 2-Oct</li>
-
-    <li><b>Southeast Asian (3)</b>: Slendro, Pelog, Thai 7-TET</li>
-
-    <li><b>Chinese (1)</b>: Pentatonic</li>
-
-    </ul>
-
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Directional Presets (3)</h3>
-
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>Turkish Rast (↑↓)</b>: F# ascending, F natural descending</li>
-
-    <li><b>Arabic Hijaz (↑↓)</b>: Different intervals for melodic direction</li>
-
-    <li><b>Miyako-bushi (↑↓)</b>: 6th degree changes with direction (D↑, C↓)</li>
-
+    <li><b>Turkish Rast (Asc/Desc)</b>: The 7th degree B is 48 commas ascending and is lowered to 44 commas descending (about B♭ −4 cents). Switches the scale mask to Major.</li>
+    <li><b>Arabic Hijaz (Asc/Desc)</b>: E is lowered about 25 cents when descending. Switches the scale mask to Arabic (Hijaz).</li>
+    <li><b>Miyako-bushi (Asc/Desc)</b>: The A♭ key plays B♭ ascending and A♭ descending. Switches the scale mask to Japanese (In).</li>
+    <li><b>Leaving directional mode</b>: Changing the scale, toggling any note, or dragging or double-clicking any microtune slider exits directional mode, and the slider values apply. A key whose ascending value is outside ±50 cents takes its descending value; if the descending value is also outside ±50 cents, the slider keeps its current value. Randomizing also exits directional mode, but only turns the mode off; the sliders keep their randomized values.</li>
     </ul>
 
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Scale Presets (16 total)</h3>
-
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Controls</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Amount</b>: Pitch multiplier (0-2, default: 1; displayed as a percentage 0-200%, default 100%). Values below 1 compress, above 1 expand</li>
+    <li><b>Offset</b>: Pre-quantization pitch offset (±12 semitones displayed, raw ±1V)</li>
+    <li><b>Microtune</b>: Per-note tuning sliders for all 24 notes. Display range ±50 cents. Double-click resets to 0.</li>
+    </ul>
 
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Microtune Presets (28)</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Western (4)</b>: Equal Temperament, Just Intonation, Pythagorean, Quarter-tone</li>
+    <li><b>Arabic Maqam (6)</b>: Maqam Rast, Maqam Bayati, Maqam Hijaz, Maqam Saba, Maqam Nahawand, Maqam Kurd</li>
+    <li><b>Turkish Makam (4)</b>: Makam Rast, Makam Ussak, Makam Hicaz, Makam Segah</li>
+    <li><b>Persian (2)</b>: Dastgah Shur, Dastgah Segah</li>
+    <li><b>Indian (4)</b>: Shruti, Raga Bhairav, Raga Yaman, Raga Bhairavi</li>
+    <li><b>Japanese (4)</b>: Gagaku, In Scale, Yo Scale, Ryukyu</li>
+    <li><b>Southeast Asian (3)</b>: Slendro, Pelog, Thai 7-TET</li>
+    <li><b>Chinese (1)</b>: Chinese Pentatonic</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Suggested Scale Masks</h3>
+    <p style="margin-bottom: 1rem;">Microtune presets do not change the scale mask. Suggested pairings:</p>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Major</b>: Maqam Rast, Makam Rast, Dastgah Segah</li>
+    <li><b>Minor</b>: Maqam Bayati, Dastgah Shur, Maqam Nahawand, Makam Ussak</li>
+    <li><b>Arabic (Hijaz)</b>: Maqam Hijaz, Makam Hicaz</li>
+    <li><b>Phrygian</b>: Maqam Kurd, Raga Bhairavi, Pelog, Makam Segah</li>
+    <li><b>Lydian</b>: Raga Yaman</li>
+    <li><b>Dorian</b>: Thai 7-TET</li>
+    <li><b>Japanese (In)</b>: In Scale</li>
+    <li><b>Penta Major</b>: Chinese Pentatonic</li>
+    <li><b>Chromatic</b>: Shruti</li>
+    <li><b>No matching mask (set keys manually)</b>: Maqam Saba (C D E♭ E G A♭ B♭, the E key plays F♭), Raga Bhairav (C D♭ E F G A♭ B), Yo Scale (C D F G A), Ryukyu (C (D) E F G B), Slendro (C D F G B♭)</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Scale Presets (16)</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
     <li><b>Chromatic</b>: All 24 notes enabled</li>
-
-    <li><b>Major/Minor</b>: Ionian, Aeolian modes</li>
-
-    <li><b>Pentatonic</b>: Major, Minor (5 notes)</li>
-
+    <li><b>Major / Minor</b>: Ionian, Aeolian</li>
+    <li><b>Penta Major / Penta Minor</b>: 5 notes</li>
     <li><b>Modes</b>: Dorian, Phrygian, Lydian, Mixolydian, Locrian</li>
-
-    <li><b>Triads</b>: Major (C-E-G), Minor (C-Eb-G)</li>
-
-    <li><b>World</b>: Blues, Arabic, Japanese, Whole Tone</li>
-
+    <li><b>Triads</b>: Major Triad (C E G), Minor Triad (C E♭ G)</li>
+    <li><b>Blues</b>: C E♭ F F# G B♭</li>
+    <li><b>Arabic (Hijaz)</b>: C D♭ E F G A♭ B♭</li>
+    <li><b>Japanese (In)</b>: C D♭ F G A♭</li>
+    <li><b>Whole Tone</b>: C D E F# G# A#</li>
     </ul>
-
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">I/O</h3>
-
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
     <li><b>CV1</b>: Pitch CV input 1 (polyphonic, 16 ch)</li>
-
     <li><b>CV2</b>: Pitch CV input 2 (polyphonic, 16 ch)</li>
-
     <li><b>CV3</b>: Pitch CV input 3 (polyphonic, 16 ch)</li>
-
     <li><b>Pitch</b>: Quantized output 1</li>
-
     <li><b>Pitch 2</b>: Quantized output 2</li>
-
     <li><b>Pitch 3</b>: Quantized output 3</li>
-
     <li><b>Scale CV</b>: Modulates pitch multiplier</li>
-
     <li><b>Offset CV</b>: Modulates pre-quantization offset</li>
-
     </ul>
-
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Technical Specifications</h3>
-
     <ul style="padding-left: 1.5rem;">
-
     <li>CV input/output: 1V/octave standard</li>
-
     <li>Polyphony: Up to 16 channels per input</li>
-
     <li>Note range: 24 notes (2 octaves)</li>
-
-    <li>Microtune range: ±50 cents per note</li>
-
-    <li>Tuning presets: 28 world + 3 directional</li>
-
-    <li>Direction threshold: ±0.5 semitones</li>
-
+    <li>Microtune slider range: ±50 cents per note</li>
+    <li>Tuning presets: 28 microtune + 3 directional</li>
     <li>Processing: 32-bit floating point</li>
-
     <li>Module width: 4HP</li>
-
-    </ul>'
-  zh: '<h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">概述</h3>
-
-    <p style="margin-bottom: 1rem;">24 音（2 八度）Chromatic Quantizer，具備各音符 Microtune 控制、28 種世界調音預設及 3 種方向性預設。支援 Raga、Makam、都節音階等上行/下行差異的自動音高方向偵測。</p>
-
+    </ul>
+  zh: |-
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">概述</h3>
+    <p style="margin-bottom: 1rem;">24 音（2 八度）Chromatic Quantizer，具備各音符 Microtune 控制、28 種 Microtune 預設及 3 種上下行預設。上下行預設在上行與下行時使用不同的調音。</p>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">訊號流程</h3>
-
-    <p style="margin-bottom: 1rem;">CV Input → [+ Offset + Offset CV] → [× Amount] → [方向偵測] → [Quantize 至啟用音符] → [+ Microtune] → CV Output。三個獨立 Polyphonic 通道，支援方向感知 Quantization。</p>
-
+    <p style="margin-bottom: 1rem;">輸入 CV 加上 Offset 與 Offset CV 後，乘以 Amount（加上 Scale CV），Quantize 到最近的啟用音符，再加上該音符的 Microtune 偏移後輸出。三個獨立通道，各自支援 Polyphonic。</p>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">雙八度系統</h3>
-
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>24 音</b>: 完整兩個八度，支援上下八度獨立調音</li>
-
-    <li><b>24 Microtune 滑桿</b>: 各音符調音（±50 Cent）涵蓋兩個八度</li>
-
-    <li><b>2-Oct 預設</b>: 標記 (2-Oct) - 阿拉伯 Maqam、土耳其 Makam、波斯 Dastgah、印度 Raga、日本音階</li>
-
-    <li><b>單八度預設</b>: 自動鏡射至兩個八度</li>
-
+    <li><b>24 個音符開關</b>：兩個八度的每個音都可個別啟用或關閉。沒有任何音啟用時，使用全部音符。</li>
+    <li><b>24 個 Microtune 滑桿</b>：各音符調音（±50 音分），每個滑桿可個別設定。</li>
+    <li><b>預設</b>：Scale 預設與 Microtune 預設會把同一組值寫入兩個八度。所有 Microtune 預設都以 C 為主音。</li>
     </ul>
-
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">方向偵測</h3>
-
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>演算法</b>: 比較目前音符與前一音符</li>
-
-    <li><b>閾值</b>: ±0.5 半音，避免 Quantization 抖動</li>
-
-    <li><b>方向性預設 (↑↓)</b>: Turkish Rast、Arabic Hijaz、都節音階</li>
-
-    <li><b>用途</b>: 上行旋律使用上八度調音，下行使用下八度</li>
-
+    <li><b>作用時機</b>：只在載入上下行預設時作用</li>
+    <li><b>判斷方式</b>：每個量化後的音與同一通道前一個量化後的音比較。比前一個音高算上行，低算下行，同音保持原方向。</li>
     </ul>
 
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">上下行預設（共 3 種）</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Turkish Rast (Asc/Desc)</b>：第七音 B 上行為 48 commas，下行降到 44 commas（約 B♭ −4 音分）。自動切換音階遮罩為 Major。</li>
+    <li><b>Arabic Hijaz (Asc/Desc)</b>：下行時 E 降約 25 音分。自動切換音階遮罩為 Arabic (Hijaz)。</li>
+    <li><b>Miyako-bushi (Asc/Desc)</b>：A♭ 鍵上行時發 B♭，下行時發 A♭。自動切換音階遮罩為 Japanese (In)。</li>
+    <li><b>離開上下行模式</b>：換音階、開關任一音符、拖曳或雙擊任一 Microtune 滑桿，都會離開上下行模式，改用滑桿值。上行值超出 ±50 音分的鍵改用其下行值；若下行值也超出 ±50 音分，該滑桿保持原值。隨機化也會離開上下行模式，但只關閉模式，滑桿保留隨機值。</li>
+    </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">控制</h3>
-
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>Scale</b>: Pitch 倍數（0-2，預設: 1）。值 <1 壓縮，>1 擴展</li>
-
-    <li><b>Pre-offset</b>: Quantize 前 Pitch Offset（顯示 ±12 半音，原始 ±1V）</li>
-
-    <li><b>Microtune</b>: 各音符調音滑桿（±50 Cent），涵蓋 2 八度共 24 音</li>
-
+    <li><b>Amount</b>：Pitch 倍數（0-2，預設：1；畫面顯示為百分比 0–200%，預設 100%）。小於 1 壓縮，大於 1 擴展</li>
+    <li><b>Offset</b>：Quantize 前 Pitch Offset（顯示 ±12 半音，原始 ±1V）</li>
+    <li><b>Microtune</b>：24 個音符各自的調音滑桿。顯示範圍 ±50 音分。雙擊歸零。</li>
     </ul>
 
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">世界調音預設（共 28 種）</h3>
-
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Microtune 預設（共 28 種）</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>西方 (4)</b>: 平均律、純律、畢達哥拉斯、四分音</li>
-
-    <li><b>阿拉伯 Maqam (6)</b>: Rast、Bayati、Hijaz、Saba、Nahawand、Kurd - 全部 2-Oct</li>
-
-    <li><b>土耳其 Makam (4)</b>: Rast、Ussak、Hicaz、Segah - 全部 2-Oct</li>
-
-    <li><b>波斯 (2)</b>: Dastgah Shur、Dastgah Segah - 全部 2-Oct</li>
-
-    <li><b>印度 (4)</b>: Shruti、Raga Bhairav、Yaman、Bhairavi - 全部 2-Oct</li>
-
-    <li><b>日本 (4)</b>: 雅樂、陰旋、陽旋、琉球 - 全部 2-Oct</li>
-
-    <li><b>東南亞 (3)</b>: Slendro、Pelog、泰國 7-TET</li>
-
-    <li><b>中國 (1)</b>: 五聲音階</li>
-
+    <li><b>西方 (4)</b>：Equal Temperament、Just Intonation、Pythagorean、Quarter-tone</li>
+    <li><b>阿拉伯 Maqam (6)</b>：Maqam Rast、Maqam Bayati、Maqam Hijaz、Maqam Saba、Maqam Nahawand、Maqam Kurd</li>
+    <li><b>土耳其 Makam (4)</b>：Makam Rast、Makam Ussak、Makam Hicaz、Makam Segah</li>
+    <li><b>波斯 (2)</b>：Dastgah Shur、Dastgah Segah</li>
+    <li><b>印度 (4)</b>：Shruti、Raga Bhairav、Raga Yaman、Raga Bhairavi</li>
+    <li><b>日本 (4)</b>：Gagaku、In Scale、Yo Scale、Ryukyu</li>
+    <li><b>東南亞 (3)</b>：Slendro、Pelog、Thai 7-TET</li>
+    <li><b>中國 (1)</b>：Chinese Pentatonic</li>
     </ul>
 
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">方向性預設（共 3 種）</h3>
-
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">建議搭配音階</h3>
+    <p style="margin-bottom: 1rem;">Microtune 預設不會自動切換音階遮罩。建議搭配：</p>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>Turkish Rast (↑↓)</b>: 上行用 F#，下行用 F</li>
-
-    <li><b>Arabic Hijaz (↑↓)</b>: 旋律方向有不同音程</li>
-
-    <li><b>都節音階 (↑↓)</b>: 第六度隨方向變化（上行 D，下行 C）</li>
-
+    <li><b>Major</b>：Maqam Rast、Makam Rast、Dastgah Segah</li>
+    <li><b>Minor</b>：Maqam Bayati、Dastgah Shur、Maqam Nahawand、Makam Ussak</li>
+    <li><b>Arabic (Hijaz)</b>：Maqam Hijaz、Makam Hicaz</li>
+    <li><b>Phrygian</b>：Maqam Kurd、Raga Bhairavi、Pelog、Makam Segah</li>
+    <li><b>Lydian</b>：Raga Yaman</li>
+    <li><b>Dorian</b>：Thai 7-TET</li>
+    <li><b>Japanese (In)</b>：In Scale</li>
+    <li><b>Penta Major</b>：Chinese Pentatonic</li>
+    <li><b>Chromatic</b>：Shruti</li>
+    <li><b>沒有對應遮罩（需手動開關鍵）</b>：Maqam Saba（C D E♭ E G A♭ B♭，E 鍵發 F♭）、Raga Bhairav（C D♭ E F G A♭ B）、Yo Scale（C D F G A）、Ryukyu（C (D) E F G B）、Slendro（C D F G B♭）</li>
     </ul>
 
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Scale Preset（共 16 種）</h3>
-
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Scale 預設（共 16 種）</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>Chromatic</b>: 全部 24 音啟用</li>
-
-    <li><b>Major/Minor</b>: Ionian、Aeolian 調式</li>
-
-    <li><b>Pentatonic</b>: 大調、小調（5 音）</li>
-
-    <li><b>Modes</b>: Dorian、Phrygian、Lydian、Mixolydian、Locrian</li>
-
-    <li><b>Triads</b>: Major (C-E-G)、Minor (C-Eb-G)</li>
-
-    <li><b>World</b>: Blues、Arabic、Japanese、Whole Tone</li>
-
+    <li><b>Chromatic</b>：全部 24 音啟用</li>
+    <li><b>Major / Minor</b>：Ionian、Aeolian</li>
+    <li><b>Penta Major / Penta Minor</b>：5 音</li>
+    <li><b>Modes</b>：Dorian、Phrygian、Lydian、Mixolydian、Locrian</li>
+    <li><b>Triads</b>：Major Triad（C E G）、Minor Triad（C E♭ G）</li>
+    <li><b>Blues</b>：C E♭ F F# G B♭</li>
+    <li><b>Arabic (Hijaz)</b>：C D♭ E F G A♭ B♭</li>
+    <li><b>Japanese (In)</b>：C D♭ F G A♭</li>
+    <li><b>Whole Tone</b>：C D E F# G# A#</li>
     </ul>
-
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">I/O</h3>
-
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>CV1</b>: Pitch CV 輸入 1（Polyphonic，16 通道）</li>
-
-    <li><b>CV2</b>: Pitch CV 輸入 2（Polyphonic，16 通道）</li>
-
-    <li><b>CV3</b>: Pitch CV 輸入 3（Polyphonic，16 通道）</li>
-
-    <li><b>Pitch</b>: Quantized 輸出 1</li>
-
-    <li><b>Pitch 2</b>: Quantized 輸出 2</li>
-
-    <li><b>Pitch 3</b>: Quantized 輸出 3</li>
-
-    <li><b>Scale CV</b>: 調變 Pitch 倍數</li>
-
-    <li><b>Offset CV</b>: 調變 Quantize 前 Offset</li>
-
+    <li><b>CV1</b>：Pitch CV 輸入 1（Polyphonic，16 通道）</li>
+    <li><b>CV2</b>：Pitch CV 輸入 2（Polyphonic，16 通道）</li>
+    <li><b>CV3</b>：Pitch CV 輸入 3（Polyphonic，16 通道）</li>
+    <li><b>Pitch</b>：Quantized 輸出 1</li>
+    <li><b>Pitch 2</b>：Quantized 輸出 2</li>
+    <li><b>Pitch 3</b>：Quantized 輸出 3</li>
+    <li><b>Scale CV</b>：調變 Pitch 倍數</li>
+    <li><b>Offset CV</b>：調變 Quantize 前 Offset</li>
     </ul>
-
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">技術規格</h3>
-
     <ul style="padding-left: 1.5rem;">
-
-    <li>CV 輸入/輸出: 1V/Octave 標準</li>
-
-    <li>Polyphony: 各輸入最多 16 通道</li>
-
-    <li>音符範圍: 24 音（2 八度）</li>
-
-    <li>Microtune 範圍: 各音符 ±50 Cent</li>
-
-    <li>調音預設: 28 世界 + 3 方向性</li>
-
-    <li>方向閾值: ±0.5 半音</li>
-
-    <li>處理: 32-bit 浮點運算</li>
-
-    <li>模組寬度: 4HP</li>
-
+    <li>CV 輸入/輸出：1V/Octave 標準</li>
+    <li>Polyphony：各輸入最多 16 通道</li>
+    <li>音符範圍：24 音（2 八度）</li>
+    <li>Microtune 滑桿範圍：各音符 ±50 音分</li>
+    <li>調音預設：28 種 Microtune + 3 種上下行</li>
+    <li>處理：32-bit 浮點運算</li>
+    <li>模組寬度：4HP</li>
     </ul>
-
-    <div style="display:none"><ul>
-
-    <li><b>24 Notes</b>: 完整兩個八度，支援上下八度獨立調音</li>
-
-    <li><b>24 Microtune Sliders</b>: 各音符調音（+/-50 Cent）涵蓋兩個八度</li>
-
-    <li><b>2-Oct Presets</b>: 標記 (2-Oct) - 阿拉伯 Maqam、土耳其 Makam、波斯 Dastgah、印度 Raga、日本音階</li>
-
-    <li><b>Single-Octave Presets</b>: 自動鏡射至兩個八度</li>
-
-    <li><b>Algorithm</b>: 比較目前音符與前一音符</li>
-
-    <li><b>Threshold</b>: +/-0.5 半音，避免 Quantization 抖動</li>
-
-    <li><b>Directional Presets</b>: Turkish Rast、Arabic Hijaz、都節音階</li>
-
-    <li><b>Usage</b>: 上行旋律使用高八度的調音設定，下行旋律則使用低八度的調音設定</li>
-
-    <li><b>Western (4)</b>: 十二平均律、純律、畢達哥拉斯律制、四分音</li>
-
-    <li><b>Arabic Maqam (6)</b>: Rast、Bayati、Hijaz、Saba、Nahawand、Kurd - 全部 2-Oct</li>
-
-    <li><b>Turkish Makam (4)</b>: Rast、Ussak、Hicaz、Segah - 全部 2-Oct</li>
-
-    <li><b>Persian (2)</b>: Dastgah Shur、Dastgah Segah - 全部 2-Oct</li>
-
-    <li><b>Indian (4)</b>: Shruti、Raga Bhairav、Yaman、Bhairavi - 全部 2-Oct</li>
-
-    <li><b>Japanese (4)</b>: Gagaku、In Scale、Yo Scale、Ryukyu - 全部 2-Oct</li>
-
-    <li><b>Southeast Asian (3)</b>: Slendro、Pelog、Thai 7-TET</li>
-
-    <li><b>Chinese (1)</b>: 五聲音階</li>
-
-    <li><b>Miyako-bushi</b>: 第 6 音隨方向改變（上行 D，下行 C）</li>
-
-    </ul></div>
-
-    <div style="display:none"><ul>
-
-    <li><b>Directional Presets (↑↓)</b>：Turkish Rast、Arabic Hijaz、都節音階</li>
-
-    <li><b>Miyako-bushi (↑↓)</b>：第 6 音隨方向改變（上行 D，下行 C）</li>
-
-    </ul></div>'
-  ja: '<h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">概要</h3>
-
-    <p style="margin-bottom: 1rem;">24音（2オクターブ）クロマチッククオンタイザー。ノート別マイクロチューン制御、28種の世界調律プリセット、3種の方向性プリセットを搭載。Raga、Makam、都節音階で使われる上行/下行スケール差異のための自動ピッチ方向検出機能付き。</p>
-
+  ja: |-
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">概要</h3>
+    <p style="margin-bottom: 1rem;">24音（2オクターブ）クロマチッククオンタイザー。ノート別マイクロチューン制御、28種のマイクロチューンプリセット、3種の上下行プリセットを搭載。上下行プリセットは上行と下行で異なる調律を使います。</p>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">信号フロー</h3>
-
-    <p style="margin-bottom: 1rem;">CV Input → [+ Offset + Offset CV] → [× Amount] → [方向検出] → [有効ノートへクオンタイズ] → [+ Microtune] → CV Output。3つの独立したポリフォニックチャンネルで方向認識クオンタイゼーション。</p>
-
+    <p style="margin-bottom: 1rem;">入力CVにOffsetとOffset CVを加え、Amount（Scale CVを加算）を掛け、最も近い有効ノートにクオンタイズし、そのノートのマイクロチューンオフセットを加えて出力します。3つの独立チャンネル、それぞれポリフォニック対応。</p>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">2オクターブシステム</h3>
-
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>24ノート</b>: 完全な2オクターブで上下オクターブ独立調律が可能</li>
-
-    <li><b>24 Microtuneスライダー</b>: 両オクターブのノート別チューニング（±50セント）</li>
-
-    <li><b>2-Octプリセット</b>: (2-Oct)表記付き - アラビアMaqam、トルコMakam、ペルシャDastgah、インドRaga、日本音階</li>
-
-    <li><b>単オクターブプリセット</b>: 自動的に両オクターブにミラーリング</li>
-
+    <li><b>24ノートスイッチ</b>：2オクターブの各音を個別に有効・無効にできます。有効な音がない場合は全ノートを使います。</li>
+    <li><b>24 Microtuneスライダー</b>：ノート別チューニング（±50セント）。各スライダーは個別に設定できます。</li>
+    <li><b>プリセット</b>：ScaleプリセットとMicrotuneプリセットは同じ値を両オクターブに書き込みます。Microtuneプリセットはすべて C が主音です。</li>
     </ul>
-
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">方向検出</h3>
-
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>アルゴリズム</b>: 現在のノートと前のノートを比較</li>
-
-    <li><b>閾値</b>: ±0.5半音でクオンタイズジッターを回避</li>
-
-    <li><b>方向性プリセット (↑↓)</b>: Turkish Rast、Arabic Hijaz、都節音階</li>
-
-    <li><b>用途</b>: 上行メロディは上オクターブ調律、下行は下オクターブを使用</li>
-
+    <li><b>動作条件</b>：上下行プリセットを読み込んでいる間のみ</li>
+    <li><b>判定</b>：クオンタイズ後の各音を同じチャンネルの直前のクオンタイズ後の音と比較します。高ければ上行、低ければ下行、同じ音なら直前の方向を保持します。</li>
     </ul>
 
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">上下行プリセット（全3種）</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Turkish Rast (Asc/Desc)</b>：第7音 B は上行で48 commas、下行で44 commas（約 B♭ −4セント）に下がります。音階マスクを Major に切り替えます。</li>
+    <li><b>Arabic Hijaz (Asc/Desc)</b>：下行時に E が約25セント下がります。音階マスクを Arabic (Hijaz) に切り替えます。</li>
+    <li><b>Miyako-bushi (Asc/Desc)</b>：A♭ キーが上行で B♭、下行で A♭ を発音します。音階マスクを Japanese (In) に切り替えます。</li>
+    <li><b>上下行モードの解除</b>：音階の変更、いずれかのノートのオン／オフ、Microtuneスライダーのドラッグまたはダブルクリックのいずれかで上下行モードを抜け、スライダーの値が使われます。上行値が±50セントを超えるキーは下行値になります。下行値も±50セントを超える場合、そのスライダーは現在の値を保持します。ランダマイズでも上下行モードを抜けますが、モードを解除するだけで、スライダーはランダム化された値のままです。</li>
+    </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">コントロール</h3>
-
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>Scale</b>: ピッチ乗数（0-2、デフォルト: 1）。値<1で圧縮、>1で拡張</li>
-
-    <li><b>Pre-offset</b>: プリクオンタイズピッチオフセット（表示±12半音、生値±1V）</li>
-
-    <li><b>Microtune</b>: ノート別チューニングスライダー（±50セント）、2オクターブ全24音</li>
-
+    <li><b>Amount</b>：ピッチ乗数（0-2、デフォルト: 1。画面表示はパーセント 0〜200%、デフォルト 100%）。1未満で圧縮、1超で拡張</li>
+    <li><b>Offset</b>：プリクオンタイズピッチオフセット（表示±12半音、生値±1V）</li>
+    <li><b>Microtune</b>：24ノートそれぞれのチューニングスライダー。表示範囲±50セント。ダブルクリックで0に戻ります。</li>
     </ul>
 
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">世界調律プリセット（全28種）</h3>
-
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Microtuneプリセット（全28種）</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>西洋 (4)</b>: 平均律、純正律、ピタゴラス、四分音</li>
-
-    <li><b>アラビアMaqam (6)</b>: Rast、Bayati、Hijaz、Saba、Nahawand、Kurd - 全て2-Oct</li>
-
-    <li><b>トルコMakam (4)</b>: Rast、Ussak、Hicaz、Segah - 全て2-Oct</li>
-
-    <li><b>ペルシャ (2)</b>: Dastgah Shur、Dastgah Segah - 全て2-Oct</li>
-
-    <li><b>インド (4)</b>: Shruti、Raga Bhairav、Yaman、Bhairavi - 全て2-Oct</li>
-
-    <li><b>日本 (4)</b>: 雅楽、陰旋、陽旋、琉球 - 全て2-Oct</li>
-
-    <li><b>東南アジア (3)</b>: スレンドロ、ペロッグ、タイ7-TET</li>
-
-    <li><b>中国 (1)</b>: 五声音階</li>
-
+    <li><b>西洋 (4)</b>：Equal Temperament、Just Intonation、Pythagorean、Quarter-tone</li>
+    <li><b>アラビアMaqam (6)</b>：Maqam Rast、Maqam Bayati、Maqam Hijaz、Maqam Saba、Maqam Nahawand、Maqam Kurd</li>
+    <li><b>トルコMakam (4)</b>：Makam Rast、Makam Ussak、Makam Hicaz、Makam Segah</li>
+    <li><b>ペルシャ (2)</b>：Dastgah Shur、Dastgah Segah</li>
+    <li><b>インド (4)</b>：Shruti、Raga Bhairav、Raga Yaman、Raga Bhairavi</li>
+    <li><b>日本 (4)</b>：Gagaku、In Scale、Yo Scale、Ryukyu</li>
+    <li><b>東南アジア (3)</b>：Slendro、Pelog、Thai 7-TET</li>
+    <li><b>中国 (1)</b>：Chinese Pentatonic</li>
     </ul>
 
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">方向性プリセット（全3種）</h3>
-
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">推奨音階マスク</h3>
+    <p style="margin-bottom: 1rem;">Microtuneプリセットは音階マスクを切り替えません。推奨の組み合わせ：</p>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>Turkish Rast (↑↓)</b>: 上行でF#、下行でFナチュラル</li>
-
-    <li><b>Arabic Hijaz (↑↓)</b>: メロディ方向で異なる音程</li>
-
-    <li><b>都節音階 (↑↓)</b>: 第6度が方向で変化（上行D、下行C）</li>
-
+    <li><b>Major</b>：Maqam Rast、Makam Rast、Dastgah Segah</li>
+    <li><b>Minor</b>：Maqam Bayati、Dastgah Shur、Maqam Nahawand、Makam Ussak</li>
+    <li><b>Arabic (Hijaz)</b>：Maqam Hijaz、Makam Hicaz</li>
+    <li><b>Phrygian</b>：Maqam Kurd、Raga Bhairavi、Pelog、Makam Segah</li>
+    <li><b>Lydian</b>：Raga Yaman</li>
+    <li><b>Dorian</b>：Thai 7-TET</li>
+    <li><b>Japanese (In)</b>：In Scale</li>
+    <li><b>Penta Major</b>：Chinese Pentatonic</li>
+    <li><b>Chromatic</b>：Shruti</li>
+    <li><b>対応マスクなし（キーを手動で切り替え）</b>：Maqam Saba（C D E♭ E G A♭ B♭、E キーで F♭）、Raga Bhairav（C D♭ E F G A♭ B）、Yo Scale（C D F G A）、Ryukyu（C (D) E F G B）、Slendro（C D F G B♭）</li>
     </ul>
-
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Scaleプリセット（全16種）</h3>
-
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>Chromatic</b>: 全24音有効</li>
-
-    <li><b>Major/Minor</b>: イオニアン、エオリアンモード</li>
-
-    <li><b>Pentatonic</b>: メジャー、マイナー（5音）</li>
-
-    <li><b>Modes</b>: ドリアン、フリジアン、リディアン、ミクソリディアン、ロクリアン</li>
-
-    <li><b>Triads</b>: Major (C-E-G)、Minor (C-Eb-G)</li>
-
-    <li><b>World</b>: ブルース、アラビック、ジャパニーズ、ホールトーン</li>
-
+    <li><b>Chromatic</b>：全24音有効</li>
+    <li><b>Major / Minor</b>：イオニアン、エオリアン</li>
+    <li><b>Penta Major / Penta Minor</b>：5音</li>
+    <li><b>Modes</b>：Dorian、Phrygian、Lydian、Mixolydian、Locrian</li>
+    <li><b>Triads</b>：Major Triad（C E G）、Minor Triad（C E♭ G）</li>
+    <li><b>Blues</b>：C E♭ F F# G B♭</li>
+    <li><b>Arabic (Hijaz)</b>：C D♭ E F G A♭ B♭</li>
+    <li><b>Japanese (In)</b>：C D♭ F G A♭</li>
+    <li><b>Whole Tone</b>：C D E F# G# A#</li>
     </ul>
-
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">I/O</h3>
-
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-
-    <li><b>CV1</b>: ピッチCV入力1（ポリフォニック、16ch）</li>
-
-    <li><b>CV2</b>: ピッチCV入力2（ポリフォニック、16ch）</li>
-
-    <li><b>CV3</b>: ピッチCV入力3（ポリフォニック、16ch）</li>
-
-    <li><b>Pitch</b>: クオンタイズ出力1</li>
-
-    <li><b>Pitch 2</b>: クオンタイズ出力2</li>
-
-    <li><b>Pitch 3</b>: クオンタイズ出力3</li>
-
-    <li><b>Scale CV</b>: ピッチ乗数を変調</li>
-
-    <li><b>Offset CV</b>: プリクオンタイズオフセットを変調</li>
-
+    <li><b>CV1</b>：ピッチCV入力1（ポリフォニック、16ch）</li>
+    <li><b>CV2</b>：ピッチCV入力2（ポリフォニック、16ch）</li>
+    <li><b>CV3</b>：ピッチCV入力3（ポリフォニック、16ch）</li>
+    <li><b>Pitch</b>：クオンタイズ出力1</li>
+    <li><b>Pitch 2</b>：クオンタイズ出力2</li>
+    <li><b>Pitch 3</b>：クオンタイズ出力3</li>
+    <li><b>Scale CV</b>：ピッチ乗数を変調</li>
+    <li><b>Offset CV</b>：プリクオンタイズオフセットを変調</li>
     </ul>
-
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">技術仕様</h3>
-
     <ul style="padding-left: 1.5rem;">
-
-    <li>CV入出力: 1V/Octave標準</li>
-
-    <li>ポリフォニー: 入力あたり最大16チャンネル</li>
-
-    <li>ノート範囲: 24音（2オクターブ）</li>
-
-    <li>Microtune範囲: ノートあたり±50セント</li>
-
-    <li>調律プリセット: 28世界 + 3方向性</li>
-
-    <li>方向閾値: ±0.5半音</li>
-
-    <li>処理: 32ビット浮動小数点</li>
-
-    <li>モジュール幅: 4HP</li>
-
+    <li>CV入出力：1V/Octave標準</li>
+    <li>ポリフォニー：入力あたり最大16チャンネル</li>
+    <li>ノート範囲：24音（2オクターブ）</li>
+    <li>Microtuneスライダー範囲：ノートあたり±50セント</li>
+    <li>調律プリセット：28種Microtune + 3種上下行</li>
+    <li>処理：32ビット浮動小数点</li>
+    <li>モジュール幅：4HP</li>
     </ul>
-
-    <div style="display:none"><ul>
-
-    <li><b>24 Notes</b>: 完全な2オクターブ、上下オクターブ独立チューニング対応</li>
-
-    <li><b>24 Microtune Sliders</b>: 両オクターブの音符ごとのチューニング（+/-50セント）</li>
-
-    <li><b>2-Oct Presets</b>: (2-Oct)でマーク - アラビアマカーム、トルコマカーム、ペルシャダスタガー、インドラーガ、日本音階</li>
-
-    <li><b>Single-Octave Presets</b>: 自動的に両オクターブにミラーリング</li>
-
-    <li><b>Algorithm</b>: 現在の音符と前の音符を比較</li>
-
-    <li><b>Threshold</b>: クォンタイゼーションジッターを避けるため+/-0.5半音</li>
-
-    <li><b>Directional Presets</b>: Turkish Rast、Arabic Hijaz、都節音階</li>
-
-    <li><b>Usage</b>: 上行メロディーは上オクターブチューニング、下行は下オクターブを使用</li>
-
-    <li><b>Western (4)</b>: 平均律、純正律、ピタゴラス律、四分音</li>
-
-    <li><b>Arabic Maqam (6)</b>: ラスト、バヤティ、ヒジャーズ、サバ、ナハワンド、クルド - すべて2-Oct</li>
-
-    <li><b>Turkish Makam (4)</b>: ラスト、ウシャク、ヒジャズ、セガー - すべて2-Oct</li>
-
-    <li><b>Persian (2)</b>: ダスタガー・シュール、ダスタガー・セガー - すべて2-Oct</li>
-
-    <li><b>Indian (4)</b>: シュルティ、ラーガ・バイラヴ、ヤマン、バイラヴィー - すべて2-Oct</li>
-
-    <li><b>Japanese (4)</b>: 雅楽、陰音階、陽音階、琉球音階 - すべて2-Oct</li>
-
-    <li><b>Southeast Asian (3)</b>: スレンドロ、ペロッグ、タイ7平均律</li>
-
-    <li><b>Chinese (1)</b>: 五音音階</li>
-
-    <li><b>Miyako-bushi</b>: 第6音が方向で変化（上行D、下行C）</li>
-
-    </ul></div>
-
-    <div style="display:none"><ul>
-
-    <li><b>Directional Presets (↑↓)</b>：Turkish Rast、Arabic Hijaz、都節音階</li>
-
-    <li><b>Miyako-bushi (↑↓)</b>：第6音が方向で変化（上行D、下行C）</li>
-
-    </ul></div>'
 controls:
 - name: Scale
   type: param
   desc:
-    en: 'Pitch multiplier (0-2, default: 1). Values below 1 compress, above 1 expand'
-    zh: 'Pitch 倍數（0-2，預設：1）。小於 1 壓縮，大於 1 擴展'
-    ja: 'ピッチ乗数（0-2、デフォルト: 1）。1未満で圧縮、1超で拡張'
+    en: 'Pitch multiplier (0-2, default: 1; displayed as a percentage 0-200%, default 100%). Values below 1 compress, above 1 expand'
+    zh: 'Pitch 倍數（0-2，預設：1；畫面顯示為百分比 0–200%，預設 100%）。小於 1 壓縮，大於 1 擴展'
+    ja: 'ピッチ乗数（0-2、デフォルト: 1。画面表示はパーセント 0〜200%、デフォルト 100%）。1未満で圧縮、1超で拡張'
 - name: Pre-offset
   type: param
   desc:

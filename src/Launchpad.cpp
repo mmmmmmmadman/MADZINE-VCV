@@ -3,6 +3,12 @@
 #include "widgets/PanelTheme.hpp"
 #include <vector>
 #include <algorithm>
+#include <atomic>
+#include <thread>
+#include <cstdio>
+#include <cstring>
+#include <cstdint>
+#include <osdialog.h>
 
 // Industrial color scheme
 namespace LaunchpadColors {
@@ -338,6 +344,22 @@ struct Launchpad : Module {
     };
     PendingStop pendingStops[64];  // Max 8x8 cells
 
+    // WAV load handoff: the UI thread reads and decodes the file into loadSlotBuffer,
+    // then publishes it with a release store of LOAD_READY. process() claims the slot
+    // (READY -> BUSY), swaps the vector into the cell (O(1), no allocation or file I/O
+    // on the audio thread) and publishes LOAD_DONE. The UI thread frees the old buffer.
+    enum LoadSlotState {
+        LOAD_IDLE = 0,   // Slot owned by UI thread, empty
+        LOAD_READY,      // Decoded data waiting for the audio thread
+        LOAD_BUSY,       // Audio thread is swapping the data in
+        LOAD_DONE        // Swap finished, slot holds the replaced buffer (owned by UI thread)
+    };
+    std::atomic<int> loadSlotState{LOAD_IDLE};
+    std::vector<float> loadSlotBuffer;
+    int loadSlotRow = -1;
+    int loadSlotCol = -1;
+    int loadSlotLength = 0;
+
     // Quantize values: 0=Free, 1=1, 2=8, 3=16, 4=32, 5=64
     const int quantizeValues[6] = {0, 1, 8, 16, 32, 64};
 
@@ -626,6 +648,261 @@ struct Launchpad : Module {
         dst.playPosition = 0;
     }
 
+    // ---- WAV loading (UI thread) ----
+
+    // Take ownership of the load slot for the UI thread.
+    // A load that the audio thread has not picked up yet is replaced (latest wins).
+    bool acquireLoadSlot() {
+        for (int spin = 0; spin < 100000; spin++) {
+            int s = loadSlotState.load(std::memory_order_acquire);
+            if (s == LOAD_IDLE || s == LOAD_DONE) return true;
+            if (s == LOAD_READY) {
+                int expected = LOAD_READY;
+                if (loadSlotState.compare_exchange_strong(expected, LOAD_IDLE, std::memory_order_acq_rel))
+                    return true;
+                continue;
+            }
+            // LOAD_BUSY: audio thread is mid-swap (a few instructions), wait for it
+            std::this_thread::yield();
+        }
+        return false;
+    }
+
+    // Free the buffer replaced by the last load (UI thread, called from widget step)
+    void releaseFinishedLoad() {
+        int expected = LOAD_DONE;
+        if (loadSlotState.compare_exchange_strong(expected, LOAD_IDLE, std::memory_order_acq_rel)) {
+            std::vector<float>().swap(loadSlotBuffer);
+        }
+    }
+
+    // Load a WAV file into a cell. Reader follows weiiidocumenta::loadWave.
+    void loadWaveToCell(int row, int col, std::string path) {
+        if (row < 0 || row >= 8 || col < 0 || col >= 8) return;  // Bounds guard (8x8 grid)
+
+        INFO("Loading WAV file: %s", path.c_str());
+        FILE* file = std::fopen(path.c_str(), "rb");
+        if (!file) {
+            WARN("Could not load WAV file: %s", path.c_str());
+            return;
+        }
+
+        // Read RIFF header
+        char riff[4] = {0};
+        uint32_t fileSize = 0;
+        char wave[4] = {0};
+        if (std::fread(riff, 1, 4, file) != 4 ||
+            std::fread(&fileSize, 4, 1, file) != 1 ||
+            std::fread(wave, 1, 4, file) != 4 ||
+            std::memcmp(riff, "RIFF", 4) != 0 || std::memcmp(wave, "WAVE", 4) != 0) {
+            std::fclose(file);
+            WARN("Invalid WAV file: %s", path.c_str());
+            return;
+        }
+
+        // Find fmt and data chunks
+        uint16_t numChannels = 0;
+        uint32_t sampleRate = 0;
+        uint16_t bitsPerSample = 0;
+        uint32_t dataSize = 0;
+        long dataPos = 0;
+        bool headerOk = true;
+
+        while (!std::feof(file)) {
+            char chunkId[4] = {0};
+            uint32_t chunkSize = 0;
+
+            if (std::fread(chunkId, 1, 4, file) != 4) break;
+            if (std::fread(&chunkSize, 4, 1, file) != 1) break;
+
+            if (std::memcmp(chunkId, "fmt ", 4) == 0) {
+                uint16_t audioFormat = 0;
+                if (chunkSize < 16 ||
+                    std::fread(&audioFormat, 2, 1, file) != 1 ||
+                    std::fread(&numChannels, 2, 1, file) != 1 ||
+                    std::fread(&sampleRate, 4, 1, file) != 1 ||
+                    std::fseek(file, 6, SEEK_CUR) != 0 || // skip byteRate and blockAlign
+                    std::fread(&bitsPerSample, 2, 1, file) != 1 ||
+                    std::fseek(file, chunkSize - 16, SEEK_CUR) != 0) { // skip any extra fmt data
+                    headerOk = false;
+                    break;
+                }
+            } else if (std::memcmp(chunkId, "data", 4) == 0) {
+                dataSize = chunkSize;
+                dataPos = std::ftell(file);
+                break;
+            } else {
+                if (std::fseek(file, chunkSize, SEEK_CUR) != 0) { // skip unknown chunk
+                    headerOk = false;
+                    break;
+                }
+            }
+        }
+
+        if (!headerOk || dataSize == 0 || dataPos <= 0) {
+            std::fclose(file);
+            WARN("No audio data found in WAV file: %s", path.c_str());
+            return;
+        }
+
+        // Validate header fields before using them as divisors / sizes
+        int bytesPerSample = bitsPerSample / 8;
+        uint32_t frameBytes = (uint32_t)numChannels * (uint32_t)bytesPerSample;
+        if (numChannels == 0 || bytesPerSample == 0 || sampleRate == 0 || frameBytes == 0) {
+            std::fclose(file);
+            WARN("Invalid WAV format: %s", path.c_str());
+            return;
+        }
+        if (bitsPerSample != 16 && bitsPerSample != 24) {
+            std::fclose(file);
+            WARN("Unsupported WAV bit depth %d (16 or 24 only): %s", bitsPerSample, path.c_str());
+            return;
+        }
+
+        // Clamp the data size to what the file actually contains
+        long fileEnd = -1;
+        if (std::fseek(file, 0, SEEK_END) == 0)
+            fileEnd = std::ftell(file);
+        if (fileEnd < dataPos || std::fseek(file, dataPos, SEEK_SET) != 0) {
+            std::fclose(file);
+            WARN("Could not read WAV data: %s", path.c_str());
+            return;
+        }
+        if ((unsigned long)(fileEnd - dataPos) < (unsigned long)dataSize) {
+            WARN("WAV data is truncated: %s", path.c_str());
+            dataSize = (uint32_t)(fileEnd - dataPos);
+        }
+
+        uint32_t frameCount = dataSize / frameBytes;
+        if (frameCount == 0 || frameCount > 0x7FFFFFFFu) {
+            std::fclose(file);
+            WARN("No audio data found in WAV file: %s", path.c_str());
+            return;
+        }
+        int numFrames = (int)frameCount;
+        int framesToCopy = std::min(numFrames, MAX_BUFFER_SIZE);
+
+        INFO("WAV info: bits=%d bytes=%d frames=%d toCopy=%d channels=%d",
+             bitsPerSample, bytesPerSample, numFrames, framesToCopy, numChannels);
+
+        // Decode into a temp buffer first so a failed read leaves the cell untouched.
+        // Same voltage scale as weiiidocumenta (full scale = +-10V).
+        // Mono files are used as is; 2+ channels: average of the first two channels.
+        std::vector<float> loaded(framesToCopy, 0.0f);
+        bool readOk = true;
+
+        for (int i = 0; i < framesToCopy; i++) {
+            float sampleL = 0.0f;
+            float sampleR = 0.0f;
+
+            if (bitsPerSample == 16) {
+                int16_t sample16 = 0;
+                if (std::fread(&sample16, 2, 1, file) != 1) { readOk = false; break; }
+                sampleL = (sample16 / 32768.0f) * 10.0f;
+
+                if (numChannels >= 2) {
+                    if (std::fread(&sample16, 2, 1, file) != 1) { readOk = false; break; }
+                    sampleR = (sample16 / 32768.0f) * 10.0f;
+                    if (numChannels > 2 &&
+                        std::fseek(file, (numChannels - 2) * 2, SEEK_CUR) != 0) { readOk = false; break; }
+                } else {
+                    sampleR = sampleL;
+                }
+            } else {
+                // 24-bit samples (3 bytes, little-endian)
+                uint8_t bytes[3] = {0, 0, 0};
+                if (std::fread(bytes, 3, 1, file) != 1) { readOk = false; break; }
+                int32_t sample24 = (bytes[2] << 16) | (bytes[1] << 8) | bytes[0];
+                if (sample24 & 0x800000) sample24 |= 0xFF000000;  // sign extend
+                sampleL = (sample24 / 8388608.0f) * 10.0f;
+
+                if (numChannels >= 2) {
+                    if (std::fread(bytes, 3, 1, file) != 1) { readOk = false; break; }
+                    sample24 = (bytes[2] << 16) | (bytes[1] << 8) | bytes[0];
+                    if (sample24 & 0x800000) sample24 |= 0xFF000000;
+                    sampleR = (sample24 / 8388608.0f) * 10.0f;
+                    if (numChannels > 2 &&
+                        std::fseek(file, (numChannels - 2) * 3, SEEK_CUR) != 0) { readOk = false; break; }
+                } else {
+                    sampleR = sampleL;
+                }
+            }
+
+            loaded[i] = 0.5f * (sampleL + sampleR);
+        }
+
+        std::fclose(file);
+
+        if (!readOk) {
+            WARN("Could not read WAV data: %s", path.c_str());
+            return;
+        }
+
+        // Pad to the same size a recorded cell uses (allocation happens here, on the UI thread)
+        loaded.resize(MAX_BUFFER_SIZE, 0.0f);
+
+        if (!acquireLoadSlot()) {
+            WARN("WAV load slot busy, load skipped: %s", path.c_str());
+            return;
+        }
+        loadSlotBuffer = std::move(loaded);  // Frees any previously replaced buffer here
+        loadSlotRow = row;
+        loadSlotCol = col;
+        loadSlotLength = framesToCopy;
+        loadSlotState.store(LOAD_READY, std::memory_order_release);
+    }
+
+    // ---- WAV loading (audio thread) ----
+
+    // Swap a decoded WAV into its cell. Mirrors the state a finished recording leaves behind.
+    void applyPendingLoad() {
+        if (loadSlotState.load(std::memory_order_acquire) != LOAD_READY) return;
+        int expected = LOAD_READY;
+        if (!loadSlotState.compare_exchange_strong(expected, LOAD_BUSY, std::memory_order_acq_rel)) return;
+
+        int row = loadSlotRow;
+        int col = loadSlotCol;
+        int length = loadSlotLength;
+        if (row >= 0 && row < 8 && col >= 0 && col < 8 &&
+            length > 0 && length <= (int)loadSlotBuffer.size()) {
+            CellData& cell = cells[row][col];
+
+            // Loading overwrites the cell: stop recording into it
+            if (recordingRow == row && recordingCol == col) {
+                recordingRow = -1;
+                recordingCol = -1;
+                queuedRecordStop = false;
+            }
+            // Drop any pending fade-out stop for this cell
+            for (int i = 0; i < 64; i++) {
+                if (pendingStops[i].active && pendingStops[i].row == row && pendingStops[i].col == col) {
+                    pendingStops[i].active = false;
+                }
+            }
+
+            cell.buffer.swap(loadSlotBuffer);
+            cell.recordedLength = length;
+            cell.recordPosition = length;
+            if (samplesPerClock > 0) {
+                cell.loopClocks = (length + samplesPerClock / 2) / samplesPerClock;
+            } else {
+                cell.loopClocks = 1;
+            }
+            if (cell.loopClocks < 1) cell.loopClocks = 1;
+            cell.state = CELL_HAS_CONTENT;
+            cell.playPosition = 0;
+            cell.playbackSpeed = 1.0f;
+            cell.playbackPhase = 0.0f;
+            cell.fadeGain = 0.0f;
+            cell.fadingIn = false;
+            cell.fadingOut = false;
+            cell.fadeSamples = 0;
+            cell.waveformDirty = true;
+        }
+
+        loadSlotState.store(LOAD_DONE, std::memory_order_release);
+    }
+
     void triggerScene(int col) {
         // Trigger cells in the target column (Ableton Live style)
         // Scene acts as a "snapshot" - cells not in this scene get stopped
@@ -670,6 +947,9 @@ struct Launchpad : Module {
     }
 
     void process(const ProcessArgs& args) override {
+        // Pick up a WAV decoded on the UI thread
+        applyPendingLoad();
+
         // Process reset
         if (resetTrigger.process(inputs[RESET_INPUT].getVoltage(), 0.1f, 1.f)) {
             clockCount = 0;
@@ -1293,10 +1573,30 @@ void CellWidget::createContextMenu() {
     if (!module) return;
 
     CellData& cell = module->cells[row][col];
-    if (cell.state == CELL_EMPTY) return;  // No menu for empty cells
 
     ui::Menu* menu = createMenu();
     menu->addChild(createMenuLabel("Cell " + std::to_string(row + 1) + "-" + std::to_string(col + 1)));
+
+    // Load a WAV file into this cell (available for empty cells too)
+    Launchpad* launchpad = module;
+    int cellRow = row;
+    int cellCol = col;
+    menu->addChild(createMenuItem("Load WAV", "", [launchpad, cellRow, cellCol]() {
+        if (!launchpad) {
+            WARN("Module is null");
+            return;
+        }
+        char* path = osdialog_file(OSDIALOG_OPEN, NULL, NULL, osdialog_filters_parse("WAV:wav"));
+        if (path) {
+            INFO("Menu: Selected file path: %s", path);
+            launchpad->loadWaveToCell(cellRow, cellCol, path);
+            std::free(path);
+        } else {
+            INFO("Menu: No file selected");
+        }
+    }));
+
+    if (cell.state == CELL_EMPTY) return;  // Speed options only for cells with content
 
     menu->addChild(new ui::MenuSeparator);
     menu->addChild(createMenuLabel("Playback Speed"));
@@ -1528,6 +1828,7 @@ struct LaunchpadWidget : ModuleWidget {
         Launchpad* module = dynamic_cast<Launchpad*>(this->module);
         if (module) {
             panelThemeHelper.step(module);
+            module->releaseFinishedLoad();
         }
         ModuleWidget::step();
     }

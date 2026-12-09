@@ -4,1101 +4,864 @@ hp: 32
 wide: true
 alt: UniRhythm
 description:
-  en: Compact 4-track rhythm generator with 10 world music styles, 8-voice drum synthesis, primary-priority merged outputs, master isolator and drive, and 16-channel poly output for Portal
-  zh: 精簡 4 軌節奏生成器，具備 10 種世界音樂風格、8 聲 Drum Synthesis、Primary-Priority 合併輸出、Master Isolator + Drive，以及 16 聲道 Poly Output 供 Portal 使用
-  ja: 10種のワールドミュージックスタイル、8ボイスドラム合成、プライマリプライオリティ統合出力、マスターアイソレーター+ドライブ、Portal用16チャンネルポリ出力を備えたコンパクト4トラックリズムジェネレーター
+  en: Compact 4-role rhythm generator with 9 styles, 8-voice drum synthesis, one merged output set per role, master isolator and drive, and a 16-channel poly output for Portal. Plays a 4-bar phrase with a fill in bar 4, following the Universal Rhythm AU.
+  zh: 精簡 4 角色節奏產生器，9 種風格、8 聲鼓音合成、每角色一組合併輸出、Master Isolator 與 Drive，以及給 Portal 的 16 聲道 Poly 輸出。依 Universal Rhythm AU 播放四小節樂句，第 4 小節過門。
+  ja: 9 スタイル、8 ボイスドラム合成、ロールごとに 1 組の統合出力、マスターアイソレーターとドライブ、Portal 用 16 チャンネルポリ出力を備えたコンパクトな 4 ロールリズムジェネレーター。Universal Rhythm AU と同じく、4 小節目にフィルが入る 4 小節フレーズを再生します。
 features:
   en:
-  - 10 world music rhythm styles with per-role selection
-  - '4 rhythmic roles: Timeline, Foundation, Groove, Lead'
-  - 8-voice ExtendedDrumSynth (2 voices per role)
-  - Per-role FREQ/DECAY/VEL controls with CV
-  - EXT IN for external sound sources per role
-  - Master 3-band isolator (LOW/MID/HIGH) and tube drive
-  - Stereo MIX L/R output with SPREAD control
-  - 16-channel POLY output for Portal crossfading
+  - 9 rhythm styles, selectable per role
+  - '4 roles: Timeline, Foundation, Groove, Lead'
+  - 8-voice drum synthesis (2 voices per role, plus a third internal GROOVE voice)
+  - Per-role STYLE, DENSITY, FREQ, DECAY with CV
+  - EXT IN per role (voice 1)
+  - Master 3-band isolator (LOW/MID/HIGH) and drive
+  - Stereo MIX L/R output with SPREAD
+  - 16-channel POLY output for Portal
   zh:
-  - 10 種世界音樂節奏風格，各角色可獨立選擇
-  - 4 種節奏角色：Timeline、Foundation、Groove、Lead
-  - 8 聲 ExtendedDrumSynth（每角色 2 聲）
-  - 各角色 FREQ/DECAY/VEL 控制，帶 CV 輸入
-  - 各角色 EXT IN 外部音源輸入
-  - Master 3 頻段 Isolator（LOW/MID/HIGH）與 Tube Drive
-  - Stereo MIX L/R 輸出，帶 SPREAD 控制
-  - 16 聲道 POLY 輸出，供 Portal Crossfading 使用
+  - 9 種節奏風格，各角色可個別選擇
+  - 4 種角色：Timeline、Foundation、Groove、Lead
+  - 8 聲鼓音合成（每角色 2 聲，GROOVE 另有內建第 3 聲）
+  - 各角色 STYLE、DENSITY、FREQ、DECAY 帶 CV
+  - 各角色 EXT IN（第 1 聲）
+  - Master 三頻段 Isolator（LOW/MID/HIGH）與 Drive
+  - 立體聲 MIX L/R 輸出，帶 SPREAD
+  - 給 Portal 的 16 聲道 POLY 輸出
   ja:
-  - 10種のワールドミュージックリズムスタイル、ロール別選択可能
-  - 4つのリズムロール：タイムライン、ファウンデーション、グルーヴ、リード
-  - 8ボイスExtendedDrumSynth（ロールあたり2ボイス）
-  - ロール別FREQ/DECAY/VELコントロール、CV入力対応
-  - ロール別EXT IN外部音源入力
-  - マスター3バンドアイソレーター（LOW/MID/HIGH）とチューブドライブ
-  - ステレオMIX L/R出力、SPREADコントロール付き
-  - Portal用16チャンネルポリ出力
+  - 9 種のリズムスタイル、ロールごとに選択
+  - 4 ロール：Timeline、Foundation、Groove、Lead
+  - 8 ボイスドラム合成（ロールあたり 2 ボイス、GROOVE は内部の 3 番目のボイスあり）
+  - ロール別 STYLE・DENSITY・FREQ・DECAY、CV 対応
+  - ロール別 EXT IN（ボイス 1）
+  - マスター 3 バンドアイソレーター（LOW/MID/HIGH）とドライブ
+  - ステレオ MIX L/R 出力、SPREAD 付き
+  - Portal 用 16 チャンネル POLY 出力
 manual_html_raw:
   en: |-
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Overview</h3>
-    <p style="margin-bottom: 1rem;">Compact 4-track cross-cultural rhythm generator with 10 world music styles and 8-voice integrated drum synthesis. Each of the 4 roles (Timeline, Foundation, Groove, Lead) features independent pattern sequencing with 2 synthesized voices, supporting per-role style selection, density and length control, external audio input mixing, and fill patterns. The master section provides a 3-band isolator, tube drive, stereo spread, and a 16-channel polyphonic output designed for seamless crossfading with the Portal module.</p>
+    <p style="margin-bottom: 1rem;">Compact version of Universal Rhythm with 9 styles and 8-voice drum synthesis. Each of the 4 roles has its own style, density and length and 2 voices, merged into one set of outputs per role. Playback follows the Universal Rhythm AU: a 4-bar phrase with DEVELOP, the playback changes VARIATION, REST, GHOST and ACCENT, and a fill in bar 4. The master section has a 3-band isolator, drive, stereo spread and a 16-channel poly output for Portal. Panel role order from left: FOUNDATION, TIMELINE, GROOVE, LEAD. GROOVE also has a third voice, as in the AU: it plays only on the internal synth, is added to the GROOVE audio output (and so to the mix), follows the GROOVE FREQ, DECAY and MIX, and does not fire the GROOVE gate.</p>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">4-Role System</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Roles (2 voices each)</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Timeline</b> (Voices 0-1): Time-keeping layer. Bells, hi-hats, and ride cymbals in the 3-12kHz range.</li>
-    <li><b>Foundation</b> (Voices 2-3): Bass layer at 40-150Hz. Kick drums and low-frequency bass drums.</li>
-    <li><b>Groove</b> (Voices 4-5): Mid-range 250-700Hz. Snare drums, claps, and congas.</li>
-    <li><b>Lead</b> (Voices 6-7): High-frequency embellishments and accents. Ghost notes and fills.</li>
+    <li><b>TIMELINE</b> (voices 1-2): time-keeping layer. Does not change in DEVELOP or in fills.</li>
+    <li><b>FOUNDATION</b> (voices 3-4): low drums.</li>
+    <li><b>GROOVE</b> (voices 5-6): mid drums.</li>
+    <li><b>LEAD</b> (voices 7-8): embellishments. The fill type follows the LEAD style.</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Per-Role Controls</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>STYLE</b>: Rhythm style (0-9, snapped to integers). Each role can have a different style. CV: ±5V selects style.</li>
-    <li><b>DENSITY</b>: Pattern density (0-100%). Foundation default 20%, Timeline 40%, others 50%. CV: ±5V modulation.</li>
-    <li><b>LENGTH</b>: Pattern length (4-32 steps, integer snap).</li>
-    <li><b>FREQ</b>: Frequency modifier (-1 to +1 octave). CV: ±1V = ±0.2 octave.</li>
-    <li><b>DECAY</b>: Decay multiplier (0.2x to 2.0x). CV: ±1V = ±0.18x (±5V = ±0.9x).</li>
-    <li><b>MIX</b>: Blend between internal synth (0%) and external audio (100%).</li>
+    <li><b>STYLE</b>: 0-8 (West African, Afro-Cuban, Brazilian, Balkan, Indian, Gamelan, Electronic, Breakbeat, Techno). CV: 1V = 1 style. Changing it generates a new pattern for this role.</li>
+    <li><b>DENSITY</b>: 0-90%. A new module starts at TIMELINE 45%, FOUNDATION 10%, GROOVE 40%, LEAD 25%; double-click or Initialize resets it to 0%. CV: 1V = 10%. A change of more than 4%, or setting it to 0, generates a new pattern for this role.</li>
+    <li><b>LENGTH</b>: number of steps in one bar, 1-16 (default 16). Every role divides the same bar, so roles with different lengths line up by time. Changing it generates a new pattern for this role.</li>
+    <li><b>FREQ</b>: pitch offset, -1 to +1 octave. CV: 1V = 0.2 octave.</li>
+    <li><b>DECAY</b>: decay multiplier, 0.2x to 2.0x. CV: 1V = 0.18x.</li>
+    <li><b>MIX</b>: internal synth (0%) to external audio (100%), default 0%.</li>
     </ul>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">External Audio Inputs</h3>
+    <p style="margin-bottom: 1rem;">Patches saved before this version: Jazz (old style 6) loads as West African, old styles 7-9 load as 6-8, and LENGTH values above 16 load as 16.</p>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">4-Bar Phrase Playback</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>EXT IN 1/2</b>: Two external audio inputs per role, corresponding to voice 1 and voice 2.</li>
-    <li><b>VCA Envelope</b>: External audio volume responds to hit velocity with natural dynamics. Decay is faster for louder hits.</li>
-    <li><b>MIX Knob</b>: Crossfades between internal drum synthesis and external audio sources.</li>
+    <li>Each role's pattern is one bar. Playback repeats a 4-bar phrase built from it, in this order: DEVELOP, then VARIATION, REST, GHOST and ACCENT, then the fill in bar 4.</li>
+    <li><b>DEVELOP</b> (fixed amount, no knob): bar 1 plays the pattern as generated; bars 2 and 3 change a little and bar 4 changes most. Hits are added and removed following the rules of the role's style generator. TIMELINE does not change; FOUNDATION changes least, then GROOVE, LEAD most.</li>
+    <li>VARIATION, REST, GHOST, ACCENT, SWING and FILL work on playback only. Turning them does not generate new patterns.</li>
+    <li>The pattern display shows the bar that is playing.</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Global Parameters</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Variation</b>: Pattern variation amount (default 30%). Controls how much patterns evolve over time.</li>
-    <li><b>Humanize</b>: Humanize timing and velocity (default 50%). Adds organic feel to rhythms.</li>
-    <li><b>Swing</b>: Swing amount (default 50%). Adjusts timing of off-beat notes.</li>
-    <li><b>Rest</b>: Rest probability with CV input. Removes hits from patterns probabilistically.</li>
-    <li><b>Fill</b>: Combined fill probability and intensity (default 30%). Pre-determined at bar start.</li>
-    <li><b>Articulation</b>: Articulation amount. Enables Ghost, Accent, Rim, Flam, Drag, Buzz, Ruff articulations.</li>
-    <li><b>Ghost Notes</b>: Ghost note probability.</li>
-    <li><b>Accent</b>: Accent probability.</li>
-    <li><b>Spread</b>: Stereo spread for mix output (default 50%).</li>
-    <li><b>Regenerate</b>: Generate new patterns based on current settings.</li>
-    <li><b>Reset</b>: Reset all step counters to zero.</li>
+    <li><b>VARIATION</b> (default 0%): moves hits to a neighboring step and copies nearby hits into empty steps. The same settings give the same result.</li>
+    <li><b>GHOST</b> (default 0%): adds quiet notes (velocity 35/127) on empty weak steps. The steps that get ghost notes are drawn again each time the phrase starts over.</li>
+    <li><b>SWING</b> (default 50%): delays every second step by SWING x 40 ms, at most 0.95 step. It starts once the tempo is known (from the second clock pulse). Only the timing changes.</li>
+    <li><b>REST</b> (default 0%): removes whole steps; steps 1, 5, 9 and 13 are removed less often. REST CV adds 10% per volt. The same settings give the same result.</li>
+    <li><b>FILL</b> (default 50%): fill amount. The fill plays in bar 4 only. Fill length: 0 / 25 / 50 / 75 / 100% = 0 / 1 / 2 / 4 / 8 beats, linear in between; fills longer than 4 beats start in bar 3. The value also selects which sourced pattern the style uses, so a higher value does not always give more hits. Role amounts are fixed: TIMELINE 0 (unchanged), FOUNDATION 30%, GROOVE 80%, LEAD 100%. Turning FILL does not draw a new fill; REGEN does.</li>
+    <li><b>ACCENT</b> (default 0%): lowers the velocity of hits on weak steps (to half at 100%), so the strong steps stand out.</li>
+    <li><b>SPREAD</b> (default 100%): stereo width of MIX L/R.</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Fills by Style</h3>
+    <p style="margin-bottom: 1rem;">The fill type follows the LEAD role's style. A role takes part only when its step count fits the style; otherwise it plays its pattern. Rules and sources: Universal Rhythm paper, chapter 6. The tempo measured from the clock selects the fast forms of some Afro-Cuban and Balkan fills.</p>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>West African</b>: 16 or 12 steps. Échauffement, then a one-bar break.</li>
+    <li><b>Afro-Cuban</b>: LEAD only, 16 or 12 steps. Ponche, abanico, cierre and a two-bar tutti. When TIMELINE is not 16 steps or the clave direction cannot be read, only ponche, rim shot and cierre are used. At fast tempos a rim shot replaces the abanico.</li>
+    <li><b>Brazilian</b>: 16 or 12 steps. Batucada cut figures; longer fills start earlier, up to a two-bar entry; chamada; paradinha at 12 steps.</li>
+    <li><b>Balkan</b>: 7 or 14 steps only. Lead-in strokes before the bar line and a landing.</li>
+    <li><b>Indian</b>: 5-12, 15 or 16 steps. Mukhra and tihai.</li>
+    <li><b>Gamelan</b>: LEAD at 8 or 16 steps. Angsel figures (Kemong, Jauk).</li>
+    <li><b>Electronic</b>: build-up. FOUNDATION drops out and GROOVE moves from half notes to 16th notes (GROOVE at 16 steps); larger fills end with a one-beat break.</li>
+    <li><b>Breakbeat</b>: 16 steps. Amen break bars 3 and 4, or a snare roll on GROOVE.</li>
+    <li><b>Techno</b>: multiples of 4 steps. Kick lowered or dropped, or GROOVE getting denser; no landing.</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Pattern Generation</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li>New patterns for all roles, with interlocking between roles: when the module is added, initialized or randomized.</li>
+    <li><b>REGEN</b> button or trigger input: new patterns for all four roles and a new fill draw.</li>
+    <li>A single role gets a new pattern (and its own new fill draw) when its STYLE or LENGTH changes, or when its DENSITY changes by more than 4% or reaches 0.</li>
+    <li>Right-click menu <b>Random Exclusive</b>: roles checked here keep their settings and patterns when the module is randomized.</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Clock and Reset</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>CLOCK</b>: advances the phrase. The first pulse after a reset is bar 1, beat 1. Tempo is measured from the interval between pulses and PPQN.</li>
+    <li>Between pulses the position is interpolated with the previous interval and never passes the next pulse, so playback stops when the clock stops.</li>
+    <li><b>PPQN</b>: 1 (quarter), 2 (8th) or 4 (16th note), default 4. Right-click menu.</li>
+    <li><b>RESET</b> button or input: returns to the start of the phrase.</li>
+    <li>Changing LENGTH while playing keeps the time position.</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">External Audio</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>EXT IN</b>: one input per role, used by voice 1 of that role.</li>
+    <li><b>VCA</b>: each voice-1 hit opens the input with an envelope; decay = 200 ms x DECAY, shorter for softer hits; level = hit velocity, x1.5 on accented hits.</li>
+    <li><b>MIX</b>: crossfades internal synth and external audio. Voice 2 has no external input on the panel, so at MIX 100% voice-2 hits are silent.</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Master Section</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Isolator Low</b>: 3-band isolator low band (250Hz crossover). Bipolar: -1 = kill, 0 = unity, +1 = +12dB boost.</li>
-    <li><b>Isolator Mid</b>: 3-band isolator mid band (250Hz-4kHz). Same bipolar control.</li>
-    <li><b>Isolator High</b>: 3-band isolator high band (4kHz crossover). Same bipolar control.</li>
-    <li><b>Master Drive</b>: Asymmetric tube saturation (0-100%). Creates warm even harmonics with DC blocker.</li>
+    <li><b>Isolator Low / Mid / High</b>: 3 bands split at 250Hz and 4kHz. -1 = band off, 0 = unchanged, +1 = about +12dB.</li>
+    <li><b>Master Drive</b>: asymmetric tanh saturation (0-100%) with level compensation and DC blocker. Off below 1%.</li>
+    <li>Order on MIX L/R: role pan (SPREAD) -> isolator -> drive -> soft clip (tanh x 5V).</li>
     </ul>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Primary-Priority Merged Outputs</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Outputs (merged per role)</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Audio</b>: Sum of both voices per role (primary + secondary).</li>
-    <li><b>Gate</b>: Merged gate output. When both voices trigger simultaneously, primary voice takes priority.</li>
-    <li><b>Pitch CV</b>: 1V/Oct pitch output from the last triggered voice (primary priority). C4 = 0V.</li>
-    <li><b>Vel/Env</b>: Velocity envelope CV (0-10V) from the priority voice.</li>
-    </ul>
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Clock and Timing</h3>
-    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>CLK</b>: External clock input. Required for pattern playback.</li>
-    <li><b>RST</b>: Reset input. Returns all step counters to zero.</li>
-    <li><b>REGEN</b>: Regenerate trigger input. Generates new patterns based on current settings.</li>
-    <li><b>PPQN</b>: 1 (quarter), 2 (8th), or 4 (16th note) pulses per quarter. Set via right-click menu.</li>
-    </ul>
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Outputs</h3>
-    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Per-Role Audio</b>: Individual role audio output (sum of 2 voices).</li>
-    <li><b>Per-Role Gate</b>: Merged trigger output per role.</li>
-    <li><b>Per-Role Pitch</b>: 1V/Oct CV output per role.</li>
-    <li><b>Per-Role Vel/Env</b>: Velocity envelope CV output per role.</li>
-    <li><b>MIX L/R</b>: Stereo master mix with isolator, drive, and spread applied.</li>
-    <li><b>POLY</b>: 16-channel polyphonic output. 4 roles x 4 channels (Audio, Gate, Pitch, VelEnv). Designed for Portal.</li>
-    </ul>
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Per-Role Parameter Reference</h3>
-    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Timeline Style</b>: Timeline role rhythm style (0-9, integer snap).</li>
-    <li><b>Timeline Density</b>: Timeline role pattern density (0-100%, default 40%).</li>
-    <li><b>Timeline Length</b>: Timeline role pattern length (4-32 steps, integer snap).</li>
-    <li><b>Timeline Freq</b>: Timeline role frequency modifier (-1 to +1 octave).</li>
-    <li><b>Timeline Decay</b>: Timeline role decay multiplier (0.2x to 2.0x).</li>
-    <li><b>Timeline Mix (Int/Ext)</b>: Timeline role internal synth (0%) to external audio (100%).</li>
-    <li><b>Foundation Style</b>: Foundation role rhythm style (0-9, integer snap).</li>
-    <li><b>Foundation Density</b>: Foundation role pattern density (0-100%, default 20%).</li>
-    <li><b>Foundation Length</b>: Foundation role pattern length (4-32 steps, integer snap).</li>
-    <li><b>Foundation Freq</b>: Foundation role frequency modifier (-1 to +1 octave).</li>
-    <li><b>Foundation Decay</b>: Foundation role decay multiplier (0.2x to 2.0x).</li>
-    <li><b>Foundation Mix (Int/Ext)</b>: Foundation role internal synth (0%) to external audio (100%).</li>
-    <li><b>Groove Style</b>: Groove role rhythm style (0-9, integer snap).</li>
-    <li><b>Groove Density</b>: Groove role pattern density (0-100%, default 50%).</li>
-    <li><b>Groove Length</b>: Groove role pattern length (4-32 steps, integer snap).</li>
-    <li><b>Groove Freq</b>: Groove role frequency modifier (-1 to +1 octave).</li>
-    <li><b>Groove Decay</b>: Groove role decay multiplier (0.2x to 2.0x).</li>
-    <li><b>Groove Mix (Int/Ext)</b>: Groove role internal synth (0%) to external audio (100%).</li>
-    <li><b>Lead Style</b>: Lead role rhythm style (0-9, integer snap).</li>
-    <li><b>Lead Density</b>: Lead role pattern density (0-100%, default 50%).</li>
-    <li><b>Lead Length</b>: Lead role pattern length (4-32 steps, integer snap).</li>
-    <li><b>Lead Freq</b>: Lead role frequency modifier (-1 to +1 octave).</li>
-    <li><b>Lead Decay</b>: Lead role decay multiplier (0.2x to 2.0x).</li>
-    <li><b>Lead Mix (Int/Ext)</b>: Lead role internal synth (0%) to external audio (100%).</li>
-    </ul>
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Input Reference</h3>
-    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Clock</b>: Clock input for pattern playback.</li>
-    <li><b>Reset</b>: Reset input. Returns all step counters to zero.</li>
-    <li><b>Regenerate</b>: Trigger input to generate new patterns.</li>
-    <li><b>Rest CV</b>: CV input for rest probability modulation.</li>
-    <li><b>Fill Trigger</b>: Trigger input for fill activation.</li>
-    <li><b>Timeline Style CV</b>: CV input for Timeline style modulation.</li>
-    <li><b>Timeline Density CV</b>: CV input for Timeline density modulation.</li>
-    <li><b>Timeline Freq CV</b>: CV input for Timeline frequency modulation.</li>
-    <li><b>Timeline Decay CV</b>: CV input for Timeline decay modulation.</li>
-    <li><b>Foundation Style CV</b>: CV input for Foundation style modulation.</li>
-    <li><b>Foundation Density CV</b>: CV input for Foundation density modulation.</li>
-    <li><b>Foundation Freq CV</b>: CV input for Foundation frequency modulation.</li>
-    <li><b>Foundation Decay CV</b>: CV input for Foundation decay modulation.</li>
-    <li><b>Groove Style CV</b>: CV input for Groove style modulation.</li>
-    <li><b>Groove Density CV</b>: CV input for Groove density modulation.</li>
-    <li><b>Groove Freq CV</b>: CV input for Groove frequency modulation.</li>
-    <li><b>Groove Decay CV</b>: CV input for Groove decay modulation.</li>
-    <li><b>Lead Style CV</b>: CV input for Lead style modulation.</li>
-    <li><b>Lead Density CV</b>: CV input for Lead density modulation.</li>
-    <li><b>Lead Freq CV</b>: CV input for Lead frequency modulation.</li>
-    <li><b>Lead Decay CV</b>: CV input for Lead decay modulation.</li>
-    <li><b>Timeline Audio Input 1</b>: External audio input 1 for Timeline role.</li>
-    <li><b>Timeline Audio Input 2</b>: External audio input 2 for Timeline role.</li>
-    <li><b>Foundation Audio Input 1</b>: External audio input 1 for Foundation role.</li>
-    <li><b>Foundation Audio Input 2</b>: External audio input 2 for Foundation role.</li>
-    <li><b>Groove Audio Input 1</b>: External audio input 1 for Groove role.</li>
-    <li><b>Groove Audio Input 2</b>: External audio input 2 for Groove role.</li>
-    <li><b>Lead Audio Input 1</b>: External audio input 1 for Lead role.</li>
-    <li><b>Lead Audio Input 2</b>: External audio input 2 for Lead role.</li>
-    </ul>
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Output Reference</h3>
-    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Timeline Audio</b>: Timeline role merged audio output (sum of 2 voices).</li>
-    <li><b>Timeline Gate</b>: Timeline role merged gate/trigger output (primary priority).</li>
-    <li><b>Timeline Pitch CV (1V/Oct, C4=0V)</b>: Timeline role pitch CV output.</li>
-    <li><b>Timeline Velocity Envelope</b>: Timeline role velocity envelope CV output.</li>
-    <li><b>Foundation Audio</b>: Foundation role merged audio output (sum of 2 voices).</li>
-    <li><b>Foundation Gate</b>: Foundation role merged gate/trigger output (primary priority).</li>
-    <li><b>Foundation Pitch CV (1V/Oct, C4=0V)</b>: Foundation role pitch CV output.</li>
-    <li><b>Foundation Velocity Envelope</b>: Foundation role velocity envelope CV output.</li>
-    <li><b>Groove Audio</b>: Groove role merged audio output (sum of 2 voices).</li>
-    <li><b>Groove Gate</b>: Groove role merged gate/trigger output (primary priority).</li>
-    <li><b>Groove Pitch CV (1V/Oct, C4=0V)</b>: Groove role pitch CV output.</li>
-    <li><b>Groove Velocity Envelope</b>: Groove role velocity envelope CV output.</li>
-    <li><b>Lead Audio</b>: Lead role merged audio output (sum of 2 voices).</li>
-    <li><b>Lead Gate</b>: Lead role merged gate/trigger output (primary priority).</li>
-    <li><b>Lead Pitch CV (1V/Oct, C4=0V)</b>: Lead role pitch CV output.</li>
-    <li><b>Lead Velocity Envelope</b>: Lead role velocity envelope CV output.</li>
-    <li><b>Mix L</b>: Left stereo master mix output (with isolator, drive, spread).</li>
-    <li><b>Mix R</b>: Right stereo master mix output (with isolator, drive, spread).</li>
-    <li><b>Poly Out (16ch for Portal)</b>: 16-channel polyphonic output (4 roles x 4 channels).</li>
+    <li><b>Audio</b>: sum of the role's two voices. A new hit on one voice does not cut the other voice's tail.</li>
+    <li><b>Gate</b>: 1 ms, 10V trigger for each hit of either voice.</li>
+    <li><b>Pitch CV</b>: 1V/Oct, C4 = 0V, from the voice triggered last.</li>
+    <li><b>Velocity Envelope</b>: envelope that peaks at velocity x 8V; decay follows DECAY.</li>
+    <li><b>MIX L/R</b>: stereo master with role pan, isolator, drive and soft clip.</li>
+    <li><b>POLY</b>: 16 channels. TIMELINE 1-4, FOUNDATION 5-8, GROOVE 9-12, LEAD 13-16; each role sends Audio, Gate, Pitch, Velocity Envelope. For Portal.</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Technical Specifications</h3>
     <ul style="padding-left: 1.5rem;">
     <li>Module width: 32HP</li>
-    <li>Voice count: 8 (2 per role)</li>
-    <li>Synth modes: SINE (pitched), NOISE (unpitched)</li>
-    <li>Pattern length: 4-32 steps per role</li>
-    <li>Isolator crossovers: 250Hz / 4kHz (Linkwitz-Riley 4th order)</li>
-    <li>Drive: Asymmetric tube saturation with DC blocker</li>
-    <li>Poly output: 16 channels (4 roles x 4 data types)</li>
+    <li>Voices: 8 (2 per role)</li>
+    <li>Pattern length: 1-16 steps per bar for each role</li>
+    <li>Phrase: 4 bars, fill in bar 4</li>
+    <li>Isolator crossovers: 250Hz / 4kHz (cascaded 2nd-order Butterworth)</li>
+    <li>Poly output: 16 channels (4 roles x 4 signals)</li>
     <li>Processing: 32-bit floating point</li>
     </ul>
   zh: |-
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">概述</h3>
-    <p style="margin-bottom: 1rem;">精簡的 4 軌跨文化節奏生成器，具備 10 種世界音樂風格與 8 聲整合 Drum Synthesis。4 個角色（Timeline、Foundation、Groove、Lead）各自擁有獨立的 Pattern 序列器與 2 個合成聲部，支援各角色獨立風格選擇、Density 與 Length 控制、外部 Audio 輸入混合及 Fill Pattern。Master 區段提供 3 頻段 Isolator、Tube Drive、Stereo Spread，以及專為 Portal 模組設計的 16 聲道 Polyphonic 輸出。</p>
+    <p style="margin-bottom: 1rem;">Universal Rhythm 的精簡版，9 種風格、8 聲鼓音合成。4 個角色各有自己的風格、密度、步數與 2 個聲部，每角色合併為一組輸出。播放方式依 Universal Rhythm AU：四小節樂句，含 DEVELOP、播放變化 VARIATION、REST、GHOST、ACCENT，以及第 4 小節的過門。Master 區有三頻段 Isolator、Drive、立體聲寬度與給 Portal 的 16 聲道 Poly 輸出。面板角色由左至右：FOUNDATION、TIMELINE、GROOVE、LEAD。GROOVE 另有第 3 聲部，與 AU 相同：只用內建合成，加進 GROOVE 音訊輸出（因此也進混音），跟隨 GROOVE 的 FREQ、DECAY、MIX，不觸發 GROOVE gate。</p>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">4 角色系統</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">角色（各 2 聲）</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Timeline</b>（Voice 0-1）: 計時層。鈴鐺、Hi-hat、Ride 鈸，頻率範圍 3-12kHz。</li>
-    <li><b>Foundation</b>（Voice 2-3）: Bass 層，40-150Hz。Kick 鼓與低頻 Bass 鼓。</li>
-    <li><b>Groove</b>（Voice 4-5）: 中頻 250-700Hz。Snare、Clap、Congas。</li>
-    <li><b>Lead</b>（Voice 6-7）: 高頻裝飾與重音。Ghost Note 與 Fill。</li>
+    <li><b>TIMELINE</b>（第 1-2 聲）：計時層。DEVELOP 與過門都不改變它。</li>
+    <li><b>FOUNDATION</b>（第 3-4 聲）：低音鼓。</li>
+    <li><b>GROOVE</b>（第 5-6 聲）：中音鼓。</li>
+    <li><b>LEAD</b>（第 7-8 聲）：裝飾。過門類型跟隨 LEAD 的風格。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">各角色控制</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>STYLE</b>: 節奏風格（0-9，整數對齊）。各角色可選不同風格。CV: ±5V 選擇風格。</li>
-    <li><b>DENSITY</b>: Pattern 密度（0-100%）。Foundation 預設 20%、Timeline 40%、其他 50%。CV: ±5V 調變。</li>
-    <li><b>LENGTH</b>: Pattern 長度（4-32 步，整數對齊）。</li>
-    <li><b>FREQ</b>: 頻率修正（-1 至 +1 八度）。CV: ±1V = ±0.2 八度。</li>
-    <li><b>DECAY</b>: Decay 倍數（0.2x 至 2.0x）。CV: ±1V = ±0.18x（±5V = ±0.9x）。</li>
-    <li><b>MIX</b>: 內部合成（0%）與外部 Audio（100%）之間的混合。</li>
+    <li><b>STYLE</b>：0-8（West African、Afro-Cuban、Brazilian、Balkan、Indian、Gamelan、Electronic、Breakbeat、Techno）。CV：1V = 1 種風格。改變時該角色產生新的節奏。</li>
+    <li><b>DENSITY</b>：0-90%。新放模組時為 TIMELINE 45%、FOUNDATION 10%、GROOVE 40%、LEAD 25%；雙擊或 Initialize 歸位為 0%。CV：1V = 10%。變動超過 4% 或設為 0 時，該角色產生新的節奏。</li>
+    <li><b>LENGTH</b>：一小節的步數，1-16（預設 16）。每個角色切同一小節，步數不同的角色依時間對齊。改變時該角色產生新的節奏。</li>
+    <li><b>FREQ</b>：音高偏移，-1 到 +1 八度。CV：1V = 0.2 八度。</li>
+    <li><b>DECAY</b>：衰減倍率，0.2x 到 2.0x。CV：1V = 0.18x。</li>
+    <li><b>MIX</b>：內建合成（0%）到外部音訊（100%），預設 0%。</li>
     </ul>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">外部 Audio 輸入</h3>
+    <p style="margin-bottom: 1rem;">此版本之前存的 patch：爵士（舊風格 6）讀取為 West African，舊風格 7-9 讀取為 6-8，LENGTH 大於 16 讀取為 16。</p>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">四小節樂句播放</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>EXT IN 1/2</b>: 各角色兩個外部 Audio 輸入，分別對應 Voice 1 與 Voice 2。</li>
-    <li><b>VCA Envelope</b>: 外部 Audio 音量以自然動態響應 Hit Velocity。力度越大，Decay 越快。</li>
-    <li><b>MIX Knob</b>: 在內部 Drum Synthesis 與外部 Audio 之間做 Crossfade。</li>
+    <li>每個角色的節奏是一小節。播放時以它組成四小節樂句循環，順序為：DEVELOP，再套 VARIATION、REST、GHOST、ACCENT，最後第 4 小節的過門。</li>
+    <li><b>DEVELOP</b>（固定量，沒有旋鈕）：第 1 小節照產生的節奏演奏；第 2、3 小節小幅變化，第 4 小節變化最多。依該角色風格的節奏產生規則增加或拿掉打點。TIMELINE 不變；FOUNDATION 變化最少，其次 GROOVE，LEAD 最多。</li>
+    <li>VARIATION、REST、GHOST、ACCENT、SWING、FILL 只作用在播放，轉動時不重新產生節奏。</li>
+    <li>節奏顯示區顯示正在播放的小節。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">全域參數</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Variation</b>: Pattern 變化量（預設 30%）。控制 Pattern 隨時間演化的程度。</li>
-    <li><b>Humanize</b>: 時序與 Velocity Humanize（預設 50%）。為節奏添加有機感。</li>
-    <li><b>Swing</b>: Swing 量（預設 50%）。調整 Off-beat 音符的時序。</li>
-    <li><b>Rest</b>: 休止機率，帶 CV 輸入。以機率方式移除 Pattern 中的 Hit。</li>
-    <li><b>Fill</b>: 結合 Fill 機率與強度（預設 30%）。在小節開始時預先決定。</li>
-    <li><b>Articulation</b>: Articulation 量。啟用 Ghost、Accent、Rim、Flam、Drag、Buzz、Ruff 演奏技法。</li>
-    <li><b>Ghost Notes</b>: Ghost Note 機率。</li>
-    <li><b>Accent</b>: Accent 機率。</li>
-    <li><b>Spread</b>: Mix 輸出的 Stereo Spread（預設 50%）。</li>
-    <li><b>Regenerate</b>: 依據目前設定生成新 Pattern。</li>
-    <li><b>Reset</b>: 將所有步數計數器歸零。</li>
+    <li><b>VARIATION</b>（預設 0%）：把打點移到相鄰的步，並把附近的打點複製到空步。相同設定得到相同結果。</li>
+    <li><b>GHOST</b>（預設 0%）：在空的弱拍步加入小聲的音（鬼音，力度 35/127）。哪些步加入鬼音，每次樂句回到開頭時重新決定。</li>
+    <li><b>SWING</b>（預設 50%）：把每兩步中的第二步往後延 SWING x 40 ms，最多 0.95 步。速度確定後（第二個 clock 脈衝起）才開始作用。只改時間點。</li>
+    <li><b>REST</b>（預設 0%）：移除整步；第 1、5、9、13 步較少被移除。REST CV 每伏特加 10%。相同設定得到相同結果。</li>
+    <li><b>FILL</b>（預設 50%）：過門量。過門只在第 4 小節。過門長度：0 / 25 / 50 / 75 / 100% = 0 / 1 / 2 / 4 / 8 拍，中間線性；超過 4 拍的過門從第 3 小節開始。數值也決定該風格使用哪一種有出處的音型，所以調高不一定音更多。各角色參與量固定：TIMELINE 0（不變）、FOUNDATION 30%、GROOVE 80%、LEAD 100%。轉動 FILL 不重抽過門；REGEN 才會。</li>
+    <li><b>ACCENT</b>（預設 0%）：降低弱拍步打點的力度（100% 時降為一半），讓強拍突出。</li>
+    <li><b>SPREAD</b>（預設 100%）：MIX L/R 的立體聲寬度。</li>
     </ul>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Master 區段</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">各風格過門</h3>
+    <p style="margin-bottom: 1rem;">過門類型跟隨 LEAD 角色的風格。角色的步數符合該風格條件時才參與，否則照原節奏演奏。規則與出處見 Universal Rhythm 論文第六章。依 clock 量得的速度決定部分 Afro-Cuban 與 Balkan 過門是否用快速型。</p>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Isolator Low</b>: 3 頻段 Isolator 低頻（250Hz 分頻點）。雙極: -1 = Kill、0 = Unity、+1 = +12dB Boost。</li>
-    <li><b>Isolator Mid</b>: 3 頻段 Isolator 中頻（250Hz-4kHz）。相同雙極控制。</li>
-    <li><b>Isolator High</b>: 3 頻段 Isolator 高頻（4kHz 分頻點）。相同雙極控制。</li>
-    <li><b>Master Drive</b>: 非對稱 Tube Saturation（0-100%）。產生溫暖的偶次諧波，帶 DC Blocker。</li>
+    <li><b>West African</b>：16 或 12 步。échauffement，接一小節 break。</li>
+    <li><b>Afro-Cuban</b>：只有 LEAD，16 或 12 步。ponche、abanico、cierre 與兩小節 tutti。TIMELINE 不是 16 步或無法判定 clave 方向時，只用 ponche、rim shot、cierre。速度快時以 rim shot 取代 abanico。</li>
+    <li><b>Brazilian</b>：16 或 12 步。batucada 的 cut 音型；過門越長越早開始，最長兩小節進場；chamada；12 步時用 paradinha。</li>
+    <li><b>Balkan</b>：只有 7 或 14 步。小節線前的引入擊與落點。</li>
+    <li><b>Indian</b>：5-12、15 或 16 步。mukhra 與 tihai。</li>
+    <li><b>Gamelan</b>：LEAD 為 8 或 16 步。angsel 音型（Kemong、Jauk）。</li>
+    <li><b>Electronic</b>：build-up。FOUNDATION 退出，GROOVE 由二分音符漸密到十六分音符（GROOVE 為 16 步）；較大的過門最後留一拍空拍。</li>
+    <li><b>Breakbeat</b>：16 步。Amen break 第 3、4 小節，或 GROOVE 小鼓滾奏。</li>
+    <li><b>Techno</b>：4 的倍數步。大鼓降低力度或抽掉，或 GROOVE 加密；不打落點。</li>
     </ul>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Primary-Priority 合併輸出</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">節奏產生</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Audio</b>: 各角色兩個 Voice 的音訊總和（Primary + Secondary）。</li>
-    <li><b>Gate</b>: 合併的 Gate 輸出。兩個 Voice 同時觸發時，Primary Voice 優先。</li>
-    <li><b>Pitch CV</b>: 來自最後觸發 Voice 的 1V/Oct Pitch 輸出（Primary 優先）。C4 = 0V。</li>
-    <li><b>Vel/Env</b>: 來自優先 Voice 的 Velocity Envelope CV（0-10V）。</li>
+    <li>四個角色以互鎖方式產生新節奏：加入模組、初始化或隨機化時。</li>
+    <li><b>REGEN</b> 按鈕或觸發輸入：四個角色產生新節奏，並重抽過門。</li>
+    <li>單一角色在 STYLE 或 LENGTH 改變、DENSITY 變動超過 4% 或歸零時產生新節奏，並只重抽該角色的過門。</li>
+    <li>右鍵選單 <b>Random Exclusive</b>：勾選的角色在模組隨機化時保留設定與節奏。</li>
     </ul>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Clock 與時序</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Clock 與 Reset</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>CLK</b>: 外部 Clock 輸入。Pattern 播放所必需。</li>
-    <li><b>RST</b>: Reset 輸入。將所有步數計數器歸零。</li>
-    <li><b>REGEN</b>: Regenerate 觸發輸入。依據目前設定生成新 Pattern。</li>
-    <li><b>PPQN</b>: 1（四分音符）、2（八分音符）或 4（十六分音符）每四分音符脈衝數。透過右鍵選單設定。</li>
+    <li><b>CLOCK</b>：推進樂句。重置後第一個脈衝 = 第 1 小節第 1 拍。速度由脈衝間隔與 PPQN 算出。</li>
+    <li>脈衝之間依上一個間隔內插位置，且不越過下一個脈衝；clock 停止時播放也停止。</li>
+    <li><b>PPQN</b>：1（四分音符）、2（八分音符）或 4（十六分音符），預設 4。在右鍵選單設定。</li>
+    <li><b>RESET</b> 按鈕或輸入：回到樂句開頭。</li>
+    <li>播放中改 LENGTH 時保持時間位置。</li>
     </ul>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">輸出</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">外部音訊</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Per-Role Audio</b>: 個別角色 Audio 輸出（2 Voice 總和）。</li>
-    <li><b>Per-Role Gate</b>: 各角色合併的 Trigger 輸出。</li>
-    <li><b>Per-Role Pitch</b>: 各角色 1V/Oct CV 輸出。</li>
-    <li><b>Per-Role Vel/Env</b>: 各角色 Velocity Envelope CV 輸出。</li>
-    <li><b>MIX L/R</b>: Stereo Master Mix，含 Isolator、Drive 與 Spread。</li>
-    <li><b>POLY</b>: 16 聲道 Polyphonic 輸出。4 角色 x 4 聲道（Audio、Gate、Pitch、VelEnv）。專為 Portal 設計。</li>
+    <li><b>EXT IN</b>：每個角色一個輸入，由該角色第 1 聲使用。</li>
+    <li><b>VCA</b>：第 1 聲每次打擊以包絡打開輸入；衰減 = 200 ms x DECAY，力度越小衰減越短；音量 = 打擊力度，重音時 x1.5。</li>
+    <li><b>MIX</b>：在內建合成與外部音訊之間交叉混合。第 2 聲在面板上沒有外部輸入，MIX 100% 時第 2 聲的打擊沒有聲音。</li>
     </ul>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Per-Role Parameter Reference</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Master 區</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Timeline Style</b>: Timeline 角色節奏風格（0-9，整數對齊）。</li>
-    <li><b>Timeline Density</b>: Timeline 角色 Pattern 密度（0-100%，預設 40%）。</li>
-    <li><b>Timeline Length</b>: Timeline 角色 Pattern 長度（4-32 步，整數對齊）。</li>
-    <li><b>Timeline Freq</b>: Timeline 角色頻率修正（-1 至 +1 八度）。</li>
-    <li><b>Timeline Decay</b>: Timeline 角色 Decay 倍數（0.2x 至 2.0x）。</li>
-    <li><b>Timeline Mix (Int/Ext)</b>: Timeline 角色內部合成（0%）至外部 Audio（100%）。</li>
-    <li><b>Foundation Style</b>: Foundation 角色節奏風格（0-9，整數對齊）。</li>
-    <li><b>Foundation Density</b>: Foundation 角色 Pattern 密度（0-100%，預設 20%）。</li>
-    <li><b>Foundation Length</b>: Foundation 角色 Pattern 長度（4-32 步，整數對齊）。</li>
-    <li><b>Foundation Freq</b>: Foundation 角色頻率修正（-1 至 +1 八度）。</li>
-    <li><b>Foundation Decay</b>: Foundation 角色 Decay 倍數（0.2x 至 2.0x）。</li>
-    <li><b>Foundation Mix (Int/Ext)</b>: Foundation 角色內部合成（0%）至外部 Audio（100%）。</li>
-    <li><b>Groove Style</b>: Groove 角色節奏風格（0-9，整數對齊）。</li>
-    <li><b>Groove Density</b>: Groove 角色 Pattern 密度（0-100%，預設 50%）。</li>
-    <li><b>Groove Length</b>: Groove 角色 Pattern 長度（4-32 步，整數對齊）。</li>
-    <li><b>Groove Freq</b>: Groove 角色頻率修正（-1 至 +1 八度）。</li>
-    <li><b>Groove Decay</b>: Groove 角色 Decay 倍數（0.2x 至 2.0x）。</li>
-    <li><b>Groove Mix (Int/Ext)</b>: Groove 角色內部合成（0%）至外部 Audio（100%）。</li>
-    <li><b>Lead Style</b>: Lead 角色節奏風格（0-9，整數對齊）。</li>
-    <li><b>Lead Density</b>: Lead 角色 Pattern 密度（0-100%，預設 50%）。</li>
-    <li><b>Lead Length</b>: Lead 角色 Pattern 長度（4-32 步，整數對齊）。</li>
-    <li><b>Lead Freq</b>: Lead 角色頻率修正（-1 至 +1 八度）。</li>
-    <li><b>Lead Decay</b>: Lead 角色 Decay 倍數（0.2x 至 2.0x）。</li>
-    <li><b>Lead Mix (Int/Ext)</b>: Lead 角色內部合成（0%）至外部 Audio（100%）。</li>
+    <li><b>Isolator Low / Mid / High</b>：以 250Hz 與 4kHz 分成三個頻段。-1 = 該頻段關閉，0 = 不變，+1 = 約 +12dB。</li>
+    <li><b>Master Drive</b>：不對稱 tanh 飽和（0-100%），含音量補償與 DC blocker。低於 1% 時不作用。</li>
+    <li>MIX L/R 的順序：角色定位（SPREAD）→ Isolator → Drive → 軟削波（tanh x 5V）。</li>
     </ul>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Input Reference</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">輸出（每角色合併）</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Clock</b>: Pattern 播放用 Clock 輸入。</li>
-    <li><b>Reset</b>: Reset 輸入。將所有步數計數器歸零。</li>
-    <li><b>Regenerate</b>: 生成新 Pattern 的 Trigger 輸入。</li>
-    <li><b>Rest CV</b>: 休止機率調變 CV 輸入。</li>
-    <li><b>Fill Trigger</b>: Fill 啟動 Trigger 輸入。</li>
-    <li><b>Timeline Style CV</b>: Timeline 風格調變 CV 輸入。</li>
-    <li><b>Timeline Density CV</b>: Timeline 密度調變 CV 輸入。</li>
-    <li><b>Timeline Freq CV</b>: Timeline 頻率調變 CV 輸入。</li>
-    <li><b>Timeline Decay CV</b>: Timeline Decay 調變 CV 輸入。</li>
-    <li><b>Foundation Style CV</b>: Foundation 風格調變 CV 輸入。</li>
-    <li><b>Foundation Density CV</b>: Foundation 密度調變 CV 輸入。</li>
-    <li><b>Foundation Freq CV</b>: Foundation 頻率調變 CV 輸入。</li>
-    <li><b>Foundation Decay CV</b>: Foundation Decay 調變 CV 輸入。</li>
-    <li><b>Groove Style CV</b>: Groove 風格調變 CV 輸入。</li>
-    <li><b>Groove Density CV</b>: Groove 密度調變 CV 輸入。</li>
-    <li><b>Groove Freq CV</b>: Groove 頻率調變 CV 輸入。</li>
-    <li><b>Groove Decay CV</b>: Groove Decay 調變 CV 輸入。</li>
-    <li><b>Lead Style CV</b>: Lead 風格調變 CV 輸入。</li>
-    <li><b>Lead Density CV</b>: Lead 密度調變 CV 輸入。</li>
-    <li><b>Lead Freq CV</b>: Lead 頻率調變 CV 輸入。</li>
-    <li><b>Lead Decay CV</b>: Lead Decay 調變 CV 輸入。</li>
-    <li><b>Timeline Audio Input 1</b>: Timeline 角色外部 Audio 輸入 1。</li>
-    <li><b>Timeline Audio Input 2</b>: Timeline 角色外部 Audio 輸入 2。</li>
-    <li><b>Foundation Audio Input 1</b>: Foundation 角色外部 Audio 輸入 1。</li>
-    <li><b>Foundation Audio Input 2</b>: Foundation 角色外部 Audio 輸入 2。</li>
-    <li><b>Groove Audio Input 1</b>: Groove 角色外部 Audio 輸入 1。</li>
-    <li><b>Groove Audio Input 2</b>: Groove 角色外部 Audio 輸入 2。</li>
-    <li><b>Lead Audio Input 1</b>: Lead 角色外部 Audio 輸入 1。</li>
-    <li><b>Lead Audio Input 2</b>: Lead 角色外部 Audio 輸入 2。</li>
-    </ul>
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Output Reference</h3>
-    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Timeline Audio</b>: Timeline 角色合併 Audio 輸出（2 Voice 總和）。</li>
-    <li><b>Timeline Gate</b>: Timeline 角色合併 Gate/Trigger 輸出（Primary 優先）。</li>
-    <li><b>Timeline Pitch CV (1V/Oct, C4=0V)</b>: Timeline 角色 Pitch CV 輸出。</li>
-    <li><b>Timeline Velocity Envelope</b>: Timeline 角色 Velocity Envelope CV 輸出。</li>
-    <li><b>Foundation Audio</b>: Foundation 角色合併 Audio 輸出（2 Voice 總和）。</li>
-    <li><b>Foundation Gate</b>: Foundation 角色合併 Gate/Trigger 輸出（Primary 優先）。</li>
-    <li><b>Foundation Pitch CV (1V/Oct, C4=0V)</b>: Foundation 角色 Pitch CV 輸出。</li>
-    <li><b>Foundation Velocity Envelope</b>: Foundation 角色 Velocity Envelope CV 輸出。</li>
-    <li><b>Groove Audio</b>: Groove 角色合併 Audio 輸出（2 Voice 總和）。</li>
-    <li><b>Groove Gate</b>: Groove 角色合併 Gate/Trigger 輸出（Primary 優先）。</li>
-    <li><b>Groove Pitch CV (1V/Oct, C4=0V)</b>: Groove 角色 Pitch CV 輸出。</li>
-    <li><b>Groove Velocity Envelope</b>: Groove 角色 Velocity Envelope CV 輸出。</li>
-    <li><b>Lead Audio</b>: Lead 角色合併 Audio 輸出（2 Voice 總和）。</li>
-    <li><b>Lead Gate</b>: Lead 角色合併 Gate/Trigger 輸出（Primary 優先）。</li>
-    <li><b>Lead Pitch CV (1V/Oct, C4=0V)</b>: Lead 角色 Pitch CV 輸出。</li>
-    <li><b>Lead Velocity Envelope</b>: Lead 角色 Velocity Envelope CV 輸出。</li>
-    <li><b>Mix L</b>: 左聲道 Stereo Master Mix 輸出（含 Isolator、Drive、Spread）。</li>
-    <li><b>Mix R</b>: 右聲道 Stereo Master Mix 輸出（含 Isolator、Drive、Spread）。</li>
-    <li><b>Poly Out (16ch for Portal)</b>: 16 聲道 Polyphonic 輸出（4 角色 x 4 聲道）。</li>
+    <li><b>Audio</b>：該角色兩個聲部相加的音訊。一個聲部的新觸發不會切斷另一個聲部的尾音。</li>
+    <li><b>Gate</b>：任一聲部每次打擊 1 ms、10V 觸發。</li>
+    <li><b>Pitch CV</b>：1V/Oct，C4 = 0V，取自最後被觸發的聲部。</li>
+    <li><b>Velocity Envelope</b>：峰值 = 力度 x 8V 的包絡，衰減跟隨 DECAY。</li>
+    <li><b>MIX L/R</b>：立體聲總輸出，含角色定位、Isolator、Drive 與軟削波。</li>
+    <li><b>POLY</b>：16 聲道。TIMELINE 1-4、FOUNDATION 5-8、GROOVE 9-12、LEAD 13-16；每角色依序為 Audio、Gate、Pitch、Velocity Envelope。給 Portal 使用。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">技術規格</h3>
     <ul style="padding-left: 1.5rem;">
-    <li>模組寬度: 32HP</li>
-    <li>Voice 數量: 8（每角色 2）</li>
-    <li>合成模式: SINE（音高）、NOISE（無音高）</li>
-    <li>Pattern 長度: 各角色 4-32 步</li>
-    <li>Isolator 分頻點: 250Hz / 4kHz（Linkwitz-Riley 4 階）</li>
-    <li>Drive: 非對稱 Tube Saturation，含 DC Blocker</li>
-    <li>Poly 輸出: 16 聲道（4 角色 x 4 資料類型）</li>
-    <li>處理: 32 位元浮點</li>
+    <li>模組寬度：32HP</li>
+    <li>聲部：8（每角色 2）</li>
+    <li>節奏長度：每角色一小節 1-16 步</li>
+    <li>樂句：4 小節，第 4 小節過門</li>
+    <li>Isolator 分頻點：250Hz / 4kHz（串接二階 Butterworth）</li>
+    <li>Poly 輸出：16 聲道（4 角色 x 4 訊號）</li>
+    <li>處理：32 位元浮點</li>
     </ul>
   ja: |-
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">概要</h3>
-    <p style="margin-bottom: 1rem;">10種のワールドミュージックスタイルと8ボイス統合ドラム合成を備えたコンパクト4トラッククロスカルチャーリズムジェネレーター。4つのロール（タイムライン、ファウンデーション、グルーヴ、リード）はそれぞれ独立したパターンシーケンサーと2つの合成ボイスを備え、ロール別スタイル選択、Density・Lengthコントロール、外部オーディオ入力ミキシング、フィルパターンをサポート。マスターセクションは3バンドアイソレーター、チューブドライブ、ステレオスプレッド、Portal用16チャンネルポリフォニック出力を搭載。</p>
+    <p style="margin-bottom: 1rem;">Universal Rhythm のコンパクト版で、9 スタイルと 8 ボイスドラム合成を備えます。4 つのロールはそれぞれスタイル、密度、ステップ数と 2 ボイスを持ち、ロールごとに 1 組の出力にまとめられます。再生は Universal Rhythm AU と同じで、DEVELOP、再生時の変化 VARIATION・REST・GHOST・ACCENT、4 小節目のフィルを含む 4 小節フレーズです。マスター部には 3 バンドアイソレーター、ドライブ、ステレオ幅、Portal 用 16 チャンネルポリ出力があります。パネルのロール順は左から FOUNDATION、TIMELINE、GROOVE、LEAD。GROOVE には AU と同じく 3 番目のボイスがあり、内部シンセだけで GROOVE のオーディオ出力に加算され（ミックスにも入ります）、GROOVE の FREQ・DECAY・MIX に従います。GROOVE ゲートは出しません。</p>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">4ロールシステム</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">ロール（各 2 ボイス）</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Timeline</b>（ボイス0-1）: タイムキーピングレイヤー。ベル、ハイハット、ライドシンバル。3-12kHz帯域。</li>
-    <li><b>Foundation</b>（ボイス2-3）: ベースレイヤー、40-150Hz。キックドラムと低域ベースドラム。</li>
-    <li><b>Groove</b>（ボイス4-5）: 中域250-700Hz。スネアドラム、クラップ、コンガ。</li>
-    <li><b>Lead</b>（ボイス6-7）: 高域装飾音とアクセント。ゴーストノートとフィル。</li>
+    <li><b>TIMELINE</b>（ボイス 1〜2）：拍を刻むレイヤー。DEVELOP とフィルでは変化しません。</li>
+    <li><b>FOUNDATION</b>（ボイス 3〜4）：低音のドラム。</li>
+    <li><b>GROOVE</b>（ボイス 5〜6）：中音域のドラム。</li>
+    <li><b>LEAD</b>（ボイス 7〜8）：装飾。フィルの種類は LEAD のスタイルに従います。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">ロール別コントロール</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>STYLE</b>: リズムスタイル（0-9、整数スナップ）。各ロールで異なるスタイル選択可能。CV: ±5Vでスタイル選択。</li>
-    <li><b>DENSITY</b>: パターン密度（0-100%）。Foundationデフォルト20%、Timeline 40%、その他50%。CV: ±5V変調。</li>
-    <li><b>LENGTH</b>: パターン長（4-32ステップ、整数スナップ）。</li>
-    <li><b>FREQ</b>: 周波数修正（-1～+1オクターブ）。CV: ±1V = ±0.2オクターブ。</li>
-    <li><b>DECAY</b>: ディケイ倍率（0.2x～2.0x）。CV: ±1V = ±0.18x（±5V = ±0.9x）。</li>
-    <li><b>MIX</b>: 内部シンセ（0%）と外部オーディオ（100%）のブレンド。</li>
+    <li><b>STYLE</b>：0〜8（West African、Afro-Cuban、Brazilian、Balkan、Indian、Gamelan、Electronic、Breakbeat、Techno）。CV：1V = 1 スタイル。変更するとそのロールに新しいパターンが生成されます。</li>
+    <li><b>DENSITY</b>：0〜90%。新しく置いたモジュールは TIMELINE 45%、FOUNDATION 10%、GROOVE 40%、LEAD 25%。ダブルクリックまたは Initialize で 0% に戻ります。CV：1V = 10%。4% を超えて変化したとき、または 0 にしたとき、そのロールに新しいパターンが生成されます。</li>
+    <li><b>LENGTH</b>：1 小節のステップ数、1〜16（初期値 16）。すべてのロールが同じ小節を分割するため、長さの異なるロールは時間でそろいます。変更するとそのロールに新しいパターンが生成されます。</li>
+    <li><b>FREQ</b>：音程オフセット、-1〜+1 オクターブ。CV：1V = 0.2 オクターブ。</li>
+    <li><b>DECAY</b>：ディケイ倍率、0.2x〜2.0x。CV：1V = 0.18x。</li>
+    <li><b>MIX</b>：内部シンセ（0%）から外部オーディオ（100%）、初期値 0%。</li>
     </ul>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">外部オーディオ入力</h3>
+    <p style="margin-bottom: 1rem;">このバージョン以前に保存したパッチ：ジャズ（旧スタイル 6）は West African として、旧スタイル 7〜9 は 6〜8 として読み込まれ、16 を超える LENGTH は 16 になります。</p>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">4 小節フレーズ再生</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>EXT IN 1/2</b>: ロールごとに2つの外部オーディオ入力、ボイス1とボイス2に対応。</li>
-    <li><b>VCA Envelope</b>: 外部オーディオの音量がヒットベロシティに応じて変化。強いヒットほどディケイが速い。</li>
-    <li><b>MIX Knob</b>: 内部ドラムシンセと外部オーディオソースのクロスフェード。</li>
+    <li>各ロールのパターンは 1 小節です。再生ではそこから作った 4 小節のフレーズを繰り返します。順序は DEVELOP、次に VARIATION・REST・GHOST・ACCENT、最後に 4 小節目のフィルです。</li>
+    <li><b>DEVELOP</b>（固定量、ノブなし）：1 小節目は生成したパターンのまま、2・3 小節目は少し、4 小節目は最も大きく変化します。ロールのスタイルのパターン生成の規則に従って打点を追加・削除します。TIMELINE は変化せず、FOUNDATION が最も少なく、GROOVE、LEAD の順に大きくなります。</li>
+    <li>VARIATION、REST、GHOST、ACCENT、SWING、FILL は再生時だけに働き、回しても新しいパターンは生成されません。</li>
+    <li>パターン表示には再生中の小節が表示されます。</li>
     </ul>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">グローバルパラメータ</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">グローバルパラメーター</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Variation</b>: パターンバリエーション量（デフォルト30%）。パターンの時間経過に伴う変化を制御。</li>
-    <li><b>Humanize</b>: タイミング・ベロシティヒューマナイズ（デフォルト50%）。リズムにオーガニック感を付加。</li>
-    <li><b>Swing</b>: スウィング量（デフォルト50%）。オフビートノートのタイミングを調整。</li>
-    <li><b>Rest</b>: 休符確率、CV入力対応。確率的にパターンからヒットを除去。</li>
-    <li><b>Fill</b>: フィル確率+強度の統合パラメータ（デフォルト30%）。小節開始時に事前決定。</li>
-    <li><b>Articulation</b>: アーティキュレーション量。Ghost、Accent、Rim、Flam、Drag、Buzz、Ruff技法を有効化。</li>
-    <li><b>Ghost Notes</b>: ゴーストノート確率。</li>
-    <li><b>Accent</b>: アクセント確率。</li>
-    <li><b>Spread</b>: ミックス出力のステレオスプレッド（デフォルト50%）。</li>
-    <li><b>Regenerate</b>: 現在の設定に基づいて新パターンを生成。</li>
-    <li><b>Reset</b>: 全ステップカウンターをゼロにリセット。</li>
+    <li><b>VARIATION</b>（初期値 0%）：打点を隣のステップへ移し、近くの打点を空いたステップにコピーします。同じ設定なら同じ結果になります。</li>
+    <li><b>GHOST</b>（初期値 0%）：空いた弱拍のステップに小さな音（ゴーストノート、ベロシティ 35/127）を加えます。ゴーストノートが入るステップは、フレーズが先頭に戻るたびに選び直されます。</li>
+    <li><b>SWING</b>（初期値 50%）：2 ステップごとの 2 番目を SWING x 40 ms 遅らせます（最大 0.95 ステップ）。テンポが分かってから（2 つ目のクロックパルスから）働きます。タイミングだけが変わります。</li>
+    <li><b>REST</b>（初期値 0%）：ステップ全体を取り除きます。1・5・9・13 ステップ目は取り除かれにくくなります。REST CV は 1V あたり 10% を加えます。同じ設定なら同じ結果になります。</li>
+    <li><b>FILL</b>（初期値 50%）：フィルの量。フィルは 4 小節目だけに入ります。フィルの長さ：0 / 25 / 50 / 75 / 100% = 0 / 1 / 2 / 4 / 8 拍、間は線形。4 拍を超えるフィルは 3 小節目から始まります。値はそのスタイルが使う出典のある型も決めるため、値を上げても打数が増えるとは限りません。ロールごとの量は固定です：TIMELINE 0（変化なし）、FOUNDATION 30%、GROOVE 80%、LEAD 100%。FILL を回してもフィルは選び直されません。REGEN で選び直されます。</li>
+    <li><b>ACCENT</b>（初期値 0%）：弱拍ステップの打点のベロシティを下げ（100% で半分）、強拍を際立たせます。</li>
+    <li><b>SPREAD</b>（初期値 100%）：MIX L/R のステレオ幅。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">スタイル別フィル</h3>
+    <p style="margin-bottom: 1rem;">フィルの種類は LEAD ロールのスタイルに従います。ロールのステップ数がそのスタイルの条件に合うときだけ参加し、合わないときはパターンのまま演奏します。規則と出典は Universal Rhythm 論文第 6 章を参照。クロックから測ったテンポによって、一部の Afro-Cuban と Balkan のフィルが高速用の型になります。</p>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>West African</b>：16 または 12 ステップ。échauffement の後に 1 小節のブレイク。</li>
+    <li><b>Afro-Cuban</b>：LEAD のみ、16 または 12 ステップ。ponche、abanico、cierre、2 小節の tutti。TIMELINE が 16 ステップでないかクラーベの向きを判定できないときは ponche、rim shot、cierre のみ。速いテンポでは abanico の代わりに rim shot。</li>
+    <li><b>Brazilian</b>：16 または 12 ステップ。batucada のカット音型。長いフィルほど早く始まり、最長で 2 小節の入り。chamada。12 ステップでは paradinha。</li>
+    <li><b>Balkan</b>：7 または 14 ステップのみ。小節線の前の導入打と着地。</li>
+    <li><b>Indian</b>：5〜12、15、16 ステップ。mukhra と tihai。</li>
+    <li><b>Gamelan</b>：LEAD が 8 または 16 ステップ。angsel の型（Kemong、Jauk）。</li>
+    <li><b>Electronic</b>：ビルドアップ。FOUNDATION が抜け、GROOVE が 2 分音符から 16 分音符へ細かくなります（GROOVE が 16 ステップ）。大きいフィルは最後に 1 拍のブレイク。</li>
+    <li><b>Breakbeat</b>：16 ステップ。Amen ブレイクの 3・4 小節目、または GROOVE のスネアロール。</li>
+    <li><b>Techno</b>：4 の倍数のステップ。キックのベロシティを下げるか抜く、または GROOVE の密度上昇。着地なし。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">パターン生成</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li>モジュールの追加、初期化、ランダム化のとき、4 ロールのパターンをインターロックして生成します。</li>
+    <li><b>REGEN</b> ボタンまたはトリガー入力：4 ロールすべてに新しいパターンを生成し、フィルを選び直します。</li>
+    <li>STYLE または LENGTH が変わったとき、DENSITY が 4% を超えて変化したか 0 になったとき、そのロールだけに新しいパターンを生成し、そのロールのフィルだけを選び直します。</li>
+    <li>右クリックメニュー <b>Random Exclusive</b>：チェックしたロールはモジュールのランダム化で設定とパターンを保ちます。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">クロックとリセット</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>CLOCK</b>：フレーズを進めます。リセット後最初のパルス = 1 小節目 1 拍目。テンポはパルス間隔と PPQN から求めます。</li>
+    <li>パルスの間は前回の間隔で位置を補間し、次のパルスを越えません。クロックが止まると再生も止まります。</li>
+    <li><b>PPQN</b>：1（4 分音符）、2（8 分音符）、4（16 分音符）、初期値 4。右クリックメニューで設定。</li>
+    <li><b>RESET</b> ボタンまたは入力：フレーズの先頭に戻ります。</li>
+    <li>再生中に LENGTH を変えても時間位置は保たれます。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">外部オーディオ</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>EXT IN</b>：ロールごとに 1 入力、そのロールのボイス 1 が使います。</li>
+    <li><b>VCA</b>：ボイス 1 の打点ごとにエンベロープで入力を開きます。ディケイ = 200 ms x DECAY（ベロシティが小さいほど短い）、レベル = 打点のベロシティ、アクセント時 x1.5。</li>
+    <li><b>MIX</b>：内部シンセと外部オーディオをクロスフェードします。ボイス 2 にはパネル上の外部入力がないため、MIX 100% ではボイス 2 の打点は無音です。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">マスターセクション</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Isolator Low</b>: 3バンドアイソレーター低域（250Hzクロスオーバー）。バイポーラ: -1 = Kill、0 = Unity、+1 = +12dBブースト。</li>
-    <li><b>Isolator Mid</b>: 3バンドアイソレーター中域（250Hz-4kHz）。同じバイポーラコントロール。</li>
-    <li><b>Isolator High</b>: 3バンドアイソレーター高域（4kHzクロスオーバー）。同じバイポーラコントロール。</li>
-    <li><b>Master Drive</b>: 非対称チューブサチュレーション（0-100%）。DCブロッカー付きの暖かい偶数倍音を生成。</li>
+    <li><b>Isolator Low / Mid / High</b>：250Hz と 4kHz で 3 バンドに分割。-1 = バンドを消す、0 = 変化なし、+1 = 約 +12dB。</li>
+    <li><b>Master Drive</b>：非対称 tanh サチュレーション（0〜100%）、レベル補正と DC ブロッカー付き。1% 未満では働きません。</li>
+    <li>MIX L/R の順序：ロール別パン（SPREAD）→ アイソレーター → ドライブ → ソフトクリップ（tanh x 5V）。</li>
     </ul>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">プライマリプライオリティ統合出力</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">出力（ロールごとに統合）</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Audio</b>: ロールあたり両ボイスのオーディオ合計（プライマリ+セカンダリ）。</li>
-    <li><b>Gate</b>: 統合ゲート出力。両ボイスが同時トリガーの場合、プライマリボイスが優先。</li>
-    <li><b>Pitch CV</b>: 最後にトリガーされたボイスの1V/Octピッチ出力（プライマリ優先）。C4 = 0V。</li>
-    <li><b>Vel/Env</b>: 優先ボイスのベロシティエンベロープCV（0-10V）。</li>
-    </ul>
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">クロックとタイミング</h3>
-    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>CLK</b>: 外部クロック入力。パターン再生に必須。</li>
-    <li><b>RST</b>: リセット入力。全ステップカウンターをゼロに戻す。</li>
-    <li><b>REGEN</b>: リジェネレートトリガー入力。現在の設定に基づいて新パターンを生成。</li>
-    <li><b>PPQN</b>: 1（四分音符）、2（八分音符）、または4（十六分音符）の四分音符あたりパルス数。右クリックメニューで設定。</li>
-    </ul>
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">出力</h3>
-    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Per-Role Audio</b>: 個別ロールオーディオ出力（2ボイス合計）。</li>
-    <li><b>Per-Role Gate</b>: ロール別統合トリガー出力。</li>
-    <li><b>Per-Role Pitch</b>: ロール別1V/Oct CV出力。</li>
-    <li><b>Per-Role Vel/Env</b>: ロール別ベロシティエンベロープCV出力。</li>
-    <li><b>MIX L/R</b>: ステレオマスターミックス（アイソレーター、ドライブ、スプレッド適用済み）。</li>
-    <li><b>POLY</b>: 16チャンネルポリフォニック出力。4ロール×4チャンネル（Audio、Gate、Pitch、VelEnv）。Portal用に設計。</li>
-    </ul>
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Per-Role Parameter Reference</h3>
-    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Timeline Style</b>: Timelineロールリズムスタイル（0-9、整数スナップ）。</li>
-    <li><b>Timeline Density</b>: Timelineロールパターン密度（0-100%、デフォルト40%）。</li>
-    <li><b>Timeline Length</b>: Timelineロールパターン長（4-32ステップ、整数スナップ）。</li>
-    <li><b>Timeline Freq</b>: Timelineロール周波数修正（-1～+1オクターブ）。</li>
-    <li><b>Timeline Decay</b>: Timelineロールディケイ倍率（0.2x～2.0x）。</li>
-    <li><b>Timeline Mix (Int/Ext)</b>: Timelineロール内部シンセ（0%）から外部オーディオ（100%）。</li>
-    <li><b>Foundation Style</b>: Foundationロールリズムスタイル（0-9、整数スナップ）。</li>
-    <li><b>Foundation Density</b>: Foundationロールパターン密度（0-100%、デフォルト20%）。</li>
-    <li><b>Foundation Length</b>: Foundationロールパターン長（4-32ステップ、整数スナップ）。</li>
-    <li><b>Foundation Freq</b>: Foundationロール周波数修正（-1～+1オクターブ）。</li>
-    <li><b>Foundation Decay</b>: Foundationロールディケイ倍率（0.2x～2.0x）。</li>
-    <li><b>Foundation Mix (Int/Ext)</b>: Foundationロール内部シンセ（0%）から外部オーディオ（100%）。</li>
-    <li><b>Groove Style</b>: Grooveロールリズムスタイル（0-9、整数スナップ）。</li>
-    <li><b>Groove Density</b>: Grooveロールパターン密度（0-100%、デフォルト50%）。</li>
-    <li><b>Groove Length</b>: Grooveロールパターン長（4-32ステップ、整数スナップ）。</li>
-    <li><b>Groove Freq</b>: Grooveロール周波数修正（-1～+1オクターブ）。</li>
-    <li><b>Groove Decay</b>: Grooveロールディケイ倍率（0.2x～2.0x）。</li>
-    <li><b>Groove Mix (Int/Ext)</b>: Grooveロール内部シンセ（0%）から外部オーディオ（100%）。</li>
-    <li><b>Lead Style</b>: Leadロールリズムスタイル（0-9、整数スナップ）。</li>
-    <li><b>Lead Density</b>: Leadロールパターン密度（0-100%、デフォルト50%）。</li>
-    <li><b>Lead Length</b>: Leadロールパターン長（4-32ステップ、整数スナップ）。</li>
-    <li><b>Lead Freq</b>: Leadロール周波数修正（-1～+1オクターブ）。</li>
-    <li><b>Lead Decay</b>: Leadロールディケイ倍率（0.2x～2.0x）。</li>
-    <li><b>Lead Mix (Int/Ext)</b>: Leadロール内部シンセ（0%）から外部オーディオ（100%）。</li>
-    </ul>
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Input Reference</h3>
-    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Clock</b>: パターン再生用クロック入力。</li>
-    <li><b>Reset</b>: リセット入力。全ステップカウンターをゼロに戻す。</li>
-    <li><b>Regenerate</b>: 新パターン生成トリガー入力。</li>
-    <li><b>Rest CV</b>: 休符確率変調CV入力。</li>
-    <li><b>Fill Trigger</b>: フィル発動トリガー入力。</li>
-    <li><b>Timeline Style CV</b>: Timelineスタイル変調CV入力。</li>
-    <li><b>Timeline Density CV</b>: Timeline密度変調CV入力。</li>
-    <li><b>Timeline Freq CV</b>: Timeline周波数変調CV入力。</li>
-    <li><b>Timeline Decay CV</b>: Timelineディケイ変調CV入力。</li>
-    <li><b>Foundation Style CV</b>: Foundationスタイル変調CV入力。</li>
-    <li><b>Foundation Density CV</b>: Foundation密度変調CV入力。</li>
-    <li><b>Foundation Freq CV</b>: Foundation周波数変調CV入力。</li>
-    <li><b>Foundation Decay CV</b>: Foundationディケイ変調CV入力。</li>
-    <li><b>Groove Style CV</b>: Grooveスタイル変調CV入力。</li>
-    <li><b>Groove Density CV</b>: Groove密度変調CV入力。</li>
-    <li><b>Groove Freq CV</b>: Groove周波数変調CV入力。</li>
-    <li><b>Groove Decay CV</b>: Grooveディケイ変調CV入力。</li>
-    <li><b>Lead Style CV</b>: Leadスタイル変調CV入力。</li>
-    <li><b>Lead Density CV</b>: Lead密度変調CV入力。</li>
-    <li><b>Lead Freq CV</b>: Lead周波数変調CV入力。</li>
-    <li><b>Lead Decay CV</b>: Leadディケイ変調CV入力。</li>
-    <li><b>Timeline Audio Input 1</b>: Timelineロール外部オーディオ入力1。</li>
-    <li><b>Timeline Audio Input 2</b>: Timelineロール外部オーディオ入力2。</li>
-    <li><b>Foundation Audio Input 1</b>: Foundationロール外部オーディオ入力1。</li>
-    <li><b>Foundation Audio Input 2</b>: Foundationロール外部オーディオ入力2。</li>
-    <li><b>Groove Audio Input 1</b>: Grooveロール外部オーディオ入力1。</li>
-    <li><b>Groove Audio Input 2</b>: Grooveロール外部オーディオ入力2。</li>
-    <li><b>Lead Audio Input 1</b>: Leadロール外部オーディオ入力1。</li>
-    <li><b>Lead Audio Input 2</b>: Leadロール外部オーディオ入力2。</li>
-    </ul>
-
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Output Reference</h3>
-    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Timeline Audio</b>: Timelineロール統合オーディオ出力（2ボイス合計）。</li>
-    <li><b>Timeline Gate</b>: Timelineロール統合ゲート/トリガー出力（プライマリ優先）。</li>
-    <li><b>Timeline Pitch CV (1V/Oct, C4=0V)</b>: TimelineロールピッチCV出力。</li>
-    <li><b>Timeline Velocity Envelope</b>: TimelineロールベロシティエンベロープCV出力。</li>
-    <li><b>Foundation Audio</b>: Foundationロール統合オーディオ出力（2ボイス合計）。</li>
-    <li><b>Foundation Gate</b>: Foundationロール統合ゲート/トリガー出力（プライマリ優先）。</li>
-    <li><b>Foundation Pitch CV (1V/Oct, C4=0V)</b>: FoundationロールピッチCV出力。</li>
-    <li><b>Foundation Velocity Envelope</b>: FoundationロールベロシティエンベロープCV出力。</li>
-    <li><b>Groove Audio</b>: Grooveロール統合オーディオ出力（2ボイス合計）。</li>
-    <li><b>Groove Gate</b>: Grooveロール統合ゲート/トリガー出力（プライマリ優先）。</li>
-    <li><b>Groove Pitch CV (1V/Oct, C4=0V)</b>: GrooveロールピッチCV出力。</li>
-    <li><b>Groove Velocity Envelope</b>: GrooveロールベロシティエンベロープCV出力。</li>
-    <li><b>Lead Audio</b>: Leadロール統合オーディオ出力（2ボイス合計）。</li>
-    <li><b>Lead Gate</b>: Leadロール統合ゲート/トリガー出力（プライマリ優先）。</li>
-    <li><b>Lead Pitch CV (1V/Oct, C4=0V)</b>: LeadロールピッチCV出力。</li>
-    <li><b>Lead Velocity Envelope</b>: LeadロールベロシティエンベロープCV出力。</li>
-    <li><b>Mix L</b>: 左ステレオマスターミックス出力（アイソレーター、ドライブ、スプレッド適用済み）。</li>
-    <li><b>Mix R</b>: 右ステレオマスターミックス出力（アイソレーター、ドライブ、スプレッド適用済み）。</li>
-    <li><b>Poly Out (16ch for Portal)</b>: 16チャンネルポリフォニック出力（4ロール×4チャンネル）。</li>
+    <li><b>Audio</b>：そのロールの 2 ボイスを合計したオーディオ。一方のボイスの新しいトリガーはもう一方の余韻を止めません。</li>
+    <li><b>Gate</b>：どちらかのボイスの打点ごとに 1 ms、10V のトリガー。</li>
+    <li><b>Pitch CV</b>：1V/Oct、C4 = 0V、最後にトリガーされたボイスから。</li>
+    <li><b>Velocity Envelope</b>：ピークがベロシティ x 8V のエンベロープ。ディケイは DECAY に従います。</li>
+    <li><b>MIX L/R</b>：ロール別パン、アイソレーター、ドライブ、ソフトクリップ後のステレオマスター。</li>
+    <li><b>POLY</b>：16 チャンネル。TIMELINE 1〜4、FOUNDATION 5〜8、GROOVE 9〜12、LEAD 13〜16。各ロールは Audio、Gate、Pitch、Velocity Envelope の順。Portal 用。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">技術仕様</h3>
     <ul style="padding-left: 1.5rem;">
-    <li>モジュール幅: 32HP</li>
-    <li>ボイス数: 8（ロールあたり2）</li>
-    <li>シンセモード: SINE（ピッチあり）、NOISE（ピッチなし）</li>
-    <li>パターン長: ロールあたり4-32ステップ</li>
-    <li>アイソレータークロスオーバー: 250Hz / 4kHz（リンクウィッツ・ライリー4次）</li>
-    <li>ドライブ: 非対称チューブサチュレーション、DCブロッカー付き</li>
-    <li>ポリ出力: 16チャンネル（4ロール×4データタイプ）</li>
-    <li>処理: 32ビット浮動小数点</li>
+    <li>モジュール幅：32HP</li>
+    <li>ボイス数：8（ロールあたり 2）</li>
+    <li>パターン長：各ロール 1 小節 1〜16 ステップ</li>
+    <li>フレーズ：4 小節、4 小節目にフィル</li>
+    <li>アイソレーターのクロスオーバー：250Hz / 4kHz（2 次バターワースの縦続）</li>
+    <li>ポリ出力：16 チャンネル（4 ロール x 4 信号）</li>
+    <li>処理：32 ビット浮動小数点</li>
     </ul>
 controls:
 - name: Timeline Style
   type: param
   desc:
-    en: Timeline role rhythm style (0-9, integer snap).
-    zh: Timeline 角色節奏風格（0-9，整數對齊）。
-    ja: Timelineロールリズムスタイル（0-9、整数スナップ）。
+    en: Timeline style, 0-8 (West African, Afro-Cuban, Brazilian, Balkan, Indian, Gamelan, Electronic, Breakbeat, Techno). Changing it generates a new pattern for this role.
+    zh: Timeline 風格，0-8（West African、Afro-Cuban、Brazilian、Balkan、Indian、Gamelan、Electronic、Breakbeat、Techno）。改變時該角色產生新的節奏。
+    ja: Timeline のスタイル、0〜8（West African、Afro-Cuban、Brazilian、Balkan、Indian、Gamelan、Electronic、Breakbeat、Techno）。変更するとそのロールに新しいパターンが生成されます。
 - name: Foundation Style
   type: param
   desc:
-    en: Foundation role rhythm style (0-9, integer snap).
-    zh: Foundation 角色節奏風格（0-9，整數對齊）。
-    ja: Foundationロールリズムスタイル（0-9、整数スナップ）。
+    en: Foundation style, 0-8 (West African, Afro-Cuban, Brazilian, Balkan, Indian, Gamelan, Electronic, Breakbeat, Techno). Changing it generates a new pattern for this role.
+    zh: Foundation 風格，0-8（West African、Afro-Cuban、Brazilian、Balkan、Indian、Gamelan、Electronic、Breakbeat、Techno）。改變時該角色產生新的節奏。
+    ja: Foundation のスタイル、0〜8（West African、Afro-Cuban、Brazilian、Balkan、Indian、Gamelan、Electronic、Breakbeat、Techno）。変更するとそのロールに新しいパターンが生成されます。
 - name: Groove Style
   type: param
   desc:
-    en: Groove role rhythm style (0-9, integer snap).
-    zh: Groove 角色節奏風格（0-9，整數對齊）。
-    ja: Grooveロールリズムスタイル（0-9、整数スナップ）。
+    en: Groove style, 0-8 (West African, Afro-Cuban, Brazilian, Balkan, Indian, Gamelan, Electronic, Breakbeat, Techno). Changing it generates a new pattern for this role.
+    zh: Groove 風格，0-8（West African、Afro-Cuban、Brazilian、Balkan、Indian、Gamelan、Electronic、Breakbeat、Techno）。改變時該角色產生新的節奏。
+    ja: Groove のスタイル、0〜8（West African、Afro-Cuban、Brazilian、Balkan、Indian、Gamelan、Electronic、Breakbeat、Techno）。変更するとそのロールに新しいパターンが生成されます。
 - name: Lead Style
   type: param
   desc:
-    en: Lead role rhythm style (0-9, integer snap).
-    zh: Lead 角色節奏風格（0-9，整數對齊）。
-    ja: Leadロールリズムスタイル（0-9、整数スナップ）。
+    en: Lead style, 0-8 (West African, Afro-Cuban, Brazilian, Balkan, Indian, Gamelan, Electronic, Breakbeat, Techno). Changing it generates a new pattern for this role.
+    zh: Lead 風格，0-8（West African、Afro-Cuban、Brazilian、Balkan、Indian、Gamelan、Electronic、Breakbeat、Techno）。改變時該角色產生新的節奏。
+    ja: Lead のスタイル、0〜8（West African、Afro-Cuban、Brazilian、Balkan、Indian、Gamelan、Electronic、Breakbeat、Techno）。変更するとそのロールに新しいパターンが生成されます。
 - name: Timeline Density
   type: param
   desc:
-    en: Timeline role Pattern density (0-90%, default 40%).
-    zh: Timeline 角色 Pattern 密度（0-90%，預設 40%）。
-    ja: Timelineロールパターン密度（0-90%、デフォルト40%）。
+    en: Timeline density, 0-90% (45% on a new module; double-click resets to 0%). A change of more than 4%, or reaching 0, generates a new pattern for this role.
+    zh: Timeline 密度，0-90%（新放模組時 45%，雙擊歸位為 0%）。變動超過 4% 或歸零時，該角色產生新的節奏。
+    ja: Timeline の密度、0〜90%（新しく置いたとき 45%、ダブルクリックで 0%）。4% を超えて変化するか 0 になると、そのロールに新しいパターンが生成されます。
 - name: Foundation Density
   type: param
   desc:
-    en: Foundation role Pattern density (0-90%, default 20%).
-    zh: Foundation 角色 Pattern 密度（0-90%，預設 20%）。
-    ja: Foundationロールパターン密度（0-90%、デフォルト20%）。
+    en: Foundation density, 0-90% (10% on a new module; double-click resets to 0%). A change of more than 4%, or reaching 0, generates a new pattern for this role.
+    zh: Foundation 密度，0-90%（新放模組時 10%，雙擊歸位為 0%）。變動超過 4% 或歸零時，該角色產生新的節奏。
+    ja: Foundation の密度、0〜90%（新しく置いたとき 10%、ダブルクリックで 0%）。4% を超えて変化するか 0 になると、そのロールに新しいパターンが生成されます。
 - name: Groove Density
   type: param
   desc:
-    en: Groove role Pattern density (0-90%, default 50%).
-    zh: Groove 角色 Pattern 密度（0-90%，預設 50%）。
-    ja: Grooveロールパターン密度（0-90%、デフォルト50%）。
+    en: Groove density, 0-90% (40% on a new module; double-click resets to 0%). A change of more than 4%, or reaching 0, generates a new pattern for this role.
+    zh: Groove 密度，0-90%（新放模組時 40%，雙擊歸位為 0%）。變動超過 4% 或歸零時，該角色產生新的節奏。
+    ja: Groove の密度、0〜90%（新しく置いたとき 40%、ダブルクリックで 0%）。4% を超えて変化するか 0 になると、そのロールに新しいパターンが生成されます。
 - name: Lead Density
   type: param
   desc:
-    en: Lead role Pattern density (0-90%, default 50%).
-    zh: Lead 角色 Pattern 密度（0-90%，預設 50%）。
-    ja: Leadロールパターン密度（0-90%、デフォルト50%）。
+    en: Lead density, 0-90% (25% on a new module; double-click resets to 0%). A change of more than 4%, or reaching 0, generates a new pattern for this role.
+    zh: Lead 密度，0-90%（新放模組時 25%，雙擊歸位為 0%）。變動超過 4% 或歸零時，該角色產生新的節奏。
+    ja: Lead の密度、0〜90%（新しく置いたとき 25%、ダブルクリックで 0%）。4% を超えて変化するか 0 になると、そのロールに新しいパターンが生成されます。
 - name: Timeline Length
   type: param
   desc:
-    en: Timeline role pattern length (4-32 steps, integer snap).
-    zh: Timeline 角色 Pattern 長度（4-32 步，整數對齊）。
-    ja: Timelineロールパターン長（4-32ステップ、整数スナップ）。
+    en: Timeline steps per bar, 1-16 (default 16). Every role divides the same bar. Changing it generates a new pattern for this role.
+    zh: Timeline 一小節的步數，1-16（預設 16）。每個角色切同一小節。改變時該角色產生新的節奏。
+    ja: Timeline の 1 小節のステップ数、1〜16（初期値 16）。すべてのロールが同じ小節を分割します。変更するとそのロールに新しいパターンが生成されます。
 - name: Foundation Length
   type: param
   desc:
-    en: Foundation role pattern length (4-32 steps, integer snap).
-    zh: Foundation 角色 Pattern 長度（4-32 步，整數對齊）。
-    ja: Foundationロールパターン長（4-32ステップ、整数スナップ）。
+    en: Foundation steps per bar, 1-16 (default 16). Every role divides the same bar. Changing it generates a new pattern for this role.
+    zh: Foundation 一小節的步數，1-16（預設 16）。每個角色切同一小節。改變時該角色產生新的節奏。
+    ja: Foundation の 1 小節のステップ数、1〜16（初期値 16）。すべてのロールが同じ小節を分割します。変更するとそのロールに新しいパターンが生成されます。
 - name: Groove Length
   type: param
   desc:
-    en: Groove role pattern length (4-32 steps, integer snap).
-    zh: Groove 角色 Pattern 長度（4-32 步，整數對齊）。
-    ja: Grooveロールパターン長（4-32ステップ、整数スナップ）。
+    en: Groove steps per bar, 1-16 (default 16). Every role divides the same bar. Changing it generates a new pattern for this role.
+    zh: Groove 一小節的步數，1-16（預設 16）。每個角色切同一小節。改變時該角色產生新的節奏。
+    ja: Groove の 1 小節のステップ数、1〜16（初期値 16）。すべてのロールが同じ小節を分割します。変更するとそのロールに新しいパターンが生成されます。
 - name: Lead Length
   type: param
   desc:
-    en: Lead role pattern length (4-32 steps, integer snap).
-    zh: Lead 角色 Pattern 長度（4-32 步，整數對齊）。
-    ja: Leadロールパターン長（4-32ステップ、整数スナップ）。
+    en: Lead steps per bar, 1-16 (default 16). Every role divides the same bar. Changing it generates a new pattern for this role.
+    zh: Lead 一小節的步數，1-16（預設 16）。每個角色切同一小節。改變時該角色產生新的節奏。
+    ja: Lead の 1 小節のステップ数、1〜16（初期値 16）。すべてのロールが同じ小節を分割します。変更するとそのロールに新しいパターンが生成されます。
 - name: Timeline Freq
   type: param
   desc:
-    en: Timeline role frequency modifier (-1 to +1 octave).
-    zh: Timeline 角色頻率修正（-1 至 +1 八度）。
-    ja: Timelineロール周波数修正（-1～+1オクターブ）。
+    en: Timeline pitch offset, -1 to +1 octave.
+    zh: Timeline 音高偏移，-1 到 +1 八度。
+    ja: Timeline の音程オフセット、-1〜+1 オクターブ。
 - name: Foundation Freq
   type: param
   desc:
-    en: Foundation role frequency modifier (-1 to +1 octave).
-    zh: Foundation 角色頻率修正（-1 至 +1 八度）。
-    ja: Foundationロール周波数修正（-1～+1オクターブ）。
+    en: Foundation pitch offset, -1 to +1 octave.
+    zh: Foundation 音高偏移，-1 到 +1 八度。
+    ja: Foundation の音程オフセット、-1〜+1 オクターブ。
 - name: Groove Freq
   type: param
   desc:
-    en: Groove role frequency modifier (-1 to +1 octave).
-    zh: Groove 角色頻率修正（-1 至 +1 八度）。
-    ja: Grooveロール周波数修正（-1～+1オクターブ）。
+    en: Groove pitch offset, -1 to +1 octave.
+    zh: Groove 音高偏移，-1 到 +1 八度。
+    ja: Groove の音程オフセット、-1〜+1 オクターブ。
 - name: Lead Freq
   type: param
   desc:
-    en: Lead role frequency modifier (-1 to +1 octave).
-    zh: Lead 角色頻率修正（-1 至 +1 八度）。
-    ja: Leadロール周波数修正（-1～+1オクターブ）。
+    en: Lead pitch offset, -1 to +1 octave.
+    zh: Lead 音高偏移，-1 到 +1 八度。
+    ja: Lead の音程オフセット、-1〜+1 オクターブ。
 - name: Timeline Decay
   type: param
   desc:
-    en: Timeline role decay multiplier (0.2x to 2.0x).
-    zh: Timeline 角色 Decay 倍數（0.2x 至 2.0x）。
-    ja: Timelineロールディケイ倍率（0.2x～2.0x）。
+    en: Timeline decay multiplier, 0.2x to 2.0x.
+    zh: Timeline 衰減倍率，0.2x 到 2.0x。
+    ja: Timeline のディケイ倍率、0.2x〜2.0x。
 - name: Foundation Decay
   type: param
   desc:
-    en: Foundation role decay multiplier (0.2x to 2.0x).
-    zh: Foundation 角色 Decay 倍數（0.2x 至 2.0x）。
-    ja: Foundationロールディケイ倍率（0.2x～2.0x）。
+    en: Foundation decay multiplier, 0.2x to 2.0x.
+    zh: Foundation 衰減倍率，0.2x 到 2.0x。
+    ja: Foundation のディケイ倍率、0.2x〜2.0x。
 - name: Groove Decay
   type: param
   desc:
-    en: Groove role decay multiplier (0.2x to 2.0x).
-    zh: Groove 角色 Decay 倍數（0.2x 至 2.0x）。
-    ja: Grooveロールディケイ倍率（0.2x～2.0x）。
+    en: Groove decay multiplier, 0.2x to 2.0x.
+    zh: Groove 衰減倍率，0.2x 到 2.0x。
+    ja: Groove のディケイ倍率、0.2x〜2.0x。
 - name: Lead Decay
   type: param
   desc:
-    en: Lead role decay multiplier (0.2x to 2.0x).
-    zh: Lead 角色 Decay 倍數（0.2x 至 2.0x）。
-    ja: Leadロールディケイ倍率（0.2x～2.0x）。
+    en: Lead decay multiplier, 0.2x to 2.0x.
+    zh: Lead 衰減倍率，0.2x 到 2.0x。
+    ja: Lead のディケイ倍率、0.2x〜2.0x。
 - name: Variation
   type: param
   desc:
-    en: Pattern variation amount (default 30%). Controls how much patterns evolve over time.
-    zh: Pattern 變化量（預設 30%）。控制 Pattern 隨時間演化的程度。
-    ja: パターンバリエーション量（デフォルト30%）。パターンの時間経過に伴う変化を制御。
-- name: Humanize
-  type: param
-  desc:
-    en: Humanize timing and velocity (default 50%). Adds organic feel to rhythms.
-    zh: 時序與 Velocity Humanize（預設 50%）。為節奏添加有機感。
-    ja: タイミング・ベロシティヒューマナイズ（デフォルト50%）。リズムにオーガニック感を付加。
+    en: Moves hits to a neighboring step and copies nearby hits into empty steps (default 0%). Playback only.
+    zh: 把打點移到相鄰的步，並把附近的打點複製到空步（預設 0%）。只作用在播放。
+    ja: 打点を隣のステップへ移し、近くの打点を空いたステップにコピーします（初期値 0%）。再生時のみ。
 - name: Swing
   type: param
   desc:
-    en: Swing amount (default 50%). Adjusts timing of off-beat notes.
-    zh: Swing 量（預設 50%）。調整 Off-beat 音符的時序。
-    ja: スウィング量（デフォルト50%）。オフビートノートのタイミングを調整。
+    en: Delays every second step by SWING x 40 ms, at most 0.95 step (default 50%). Only the timing changes.
+    zh: 把每兩步中的第二步往後延 SWING x 40 ms，最多 0.95 步（預設 50%）。只改時間點。
+    ja: 2 ステップごとの 2 番目を SWING x 40 ms 遅らせます（最大 0.95 ステップ、初期値 50%）。タイミングだけが変わります。
 - name: Rest
   type: param
   desc:
-    en: Rest probability with CV input. Removes hits from patterns probabilistically.
-    zh: 休止機率，帶 CV 輸入。以機率方式移除 Pattern 中的 Hit。
-    ja: 休符確率、CV入力対応。確率的にパターンからヒットを除去。
+    en: Removes whole steps; steps 1, 5, 9 and 13 are removed less often (default 0%). Playback only.
+    zh: 移除整步；第 1、5、9、13 步較少被移除（預設 0%）。只作用在播放。
+    ja: ステップ全体を取り除きます。1・5・9・13 ステップ目は取り除かれにくくなります（初期値 0%）。再生時のみ。
 - name: Fill
   type: param
   desc:
-    en: Combined fill probability and intensity (default 30%). Pre-determined at bar start.
-    zh: 結合 Fill 機率與強度（預設 30%）。在小節開始時預先決定。
-    ja: フィル確率+強度の統合パラメータ（デフォルト30%）。小節開始時に事前決定。
-- name: Articulation
-  type: param
-  desc:
-    en: Articulation amount. Enables Ghost, Accent, Rim, Flam, Drag, Buzz, Ruff articulations.
-    zh: Articulation 量。啟用 Ghost、Accent、Rim、Flam、Drag、Buzz、Ruff 演奏技法。
-    ja: アーティキュレーション量。Ghost、Accent、Rim、Flam、Drag、Buzz、Ruff技法を有効化。
+    en: Fill amount in bar 4 (default 50%). 0 / 25 / 50 / 75 / 100% = 0 / 1 / 2 / 4 / 8 beats. A higher value does not always give more hits. Turning it does not draw a new fill.
+    zh: 第 4 小節的過門量（預設 50%）。0 / 25 / 50 / 75 / 100% = 0 / 1 / 2 / 4 / 8 拍。調高不一定音更多。轉動時不重抽過門。
+    ja: 4 小節目のフィル量（初期値 50%）。0 / 25 / 50 / 75 / 100% = 0 / 1 / 2 / 4 / 8 拍。値を上げても打数が増えるとは限りません。回してもフィルは選び直されません。
 - name: Ghost Notes
   type: param
   desc:
-    en: Ghost note probability.
-    zh: Ghost Note 機率。
-    ja: ゴーストノート確率。
+    en: Adds quiet notes (velocity 35/127) on empty weak steps (default 0%). The steps are drawn again each time the phrase starts over.
+    zh: 在空的弱拍步加入小聲的音（力度 35/127，預設 0%）。每次樂句回到開頭時重新決定加在哪些步。
+    ja: 空いた弱拍のステップに小さな音（ベロシティ 35/127）を加えます（初期値 0%）。フレーズが先頭に戻るたびにステップを選び直します。
 - name: Accent
   type: param
   desc:
-    en: Accent probability.
-    zh: Accent 機率。
-    ja: アクセント確率。
+    en: Lowers the velocity of hits on weak steps (to half at 100%, default 0%), so the strong steps stand out.
+    zh: 降低弱拍步打點的力度（100% 時降為一半，預設 0%），讓強拍突出。
+    ja: 弱拍ステップの打点のベロシティを下げ（100% で半分、初期値 0%）、強拍を際立たせます。
 - name: Spread
   type: param
   desc:
-    en: Stereo spread for mix output (default 50%).
-    zh: Mix 輸出的 Stereo Spread（預設 50%）。
-    ja: ミックス出力のステレオスプレッド（デフォルト50%）。
+    en: Stereo width of MIX L/R (default 100%).
+    zh: MIX L/R 的立體聲寬度（預設 100%）。
+    ja: MIX L/R のステレオ幅（初期値 100%）。
 - name: Regenerate
   type: param
   desc:
-    en: Regenerate button. Generates new Patterns based on current settings.
-    zh: Regenerate 按鈕。依據目前設定生成新 Pattern。
-    ja: Regenerateボタン。現在の設定に基づいて新パターンを生成。
+    en: 'REGEN button: new patterns for all four roles and a new fill draw.'
+    zh: REGEN 按鈕：四個角色產生新節奏，並重抽過門。
+    ja: REGEN ボタン：4 ロールすべてに新しいパターンを生成し、フィルを選び直します。
 - name: Reset
   type: param
   desc:
-    en: Reset button. Returns all step counters to zero.
-    zh: Reset 按鈕。將所有步數計數器歸零。
-    ja: Resetボタン。全ステップカウンターをゼロに戻す。
+    en: 'RESET button: returns to the start of the phrase.'
+    zh: RESET 按鈕：回到樂句開頭。
+    ja: RESET ボタン：フレーズの先頭に戻ります。
 - name: Timeline Mix (Int/Ext)
   type: param
   desc:
-    en: Timeline role internal synth (0%) to external audio (100%).
-    zh: Timeline 角色內部合成（0%）至外部 Audio（100%）。
-    ja: Timelineロール内部シンセ（0%）から外部オーディオ（100%）。
+    en: 'Timeline mix: internal synth (0%) to external audio (100%), default 0%. Voice 2 has no external input, so at 100% its hits are silent.'
+    zh: Timeline 混合：內建合成（0%）到外部音訊（100%），預設 0%。第 2 聲沒有外部輸入，100% 時其打擊沒有聲音。
+    ja: Timeline のミックス：内部シンセ（0%）から外部オーディオ（100%）、初期値 0%。ボイス 2 には外部入力がないため、100% ではその打点は無音です。
 - name: Foundation Mix (Int/Ext)
   type: param
   desc:
-    en: Foundation role internal synth (0%) to external audio (100%).
-    zh: Foundation 角色內部合成（0%）至外部 Audio（100%）。
-    ja: Foundationロール内部シンセ（0%）から外部オーディオ（100%）。
+    en: 'Foundation mix: internal synth (0%) to external audio (100%), default 0%. Voice 2 has no external input, so at 100% its hits are silent.'
+    zh: Foundation 混合：內建合成（0%）到外部音訊（100%），預設 0%。第 2 聲沒有外部輸入，100% 時其打擊沒有聲音。
+    ja: Foundation のミックス：内部シンセ（0%）から外部オーディオ（100%）、初期値 0%。ボイス 2 には外部入力がないため、100% ではその打点は無音です。
 - name: Groove Mix (Int/Ext)
   type: param
   desc:
-    en: Groove role internal synth (0%) to external audio (100%).
-    zh: Groove 角色內部合成（0%）至外部 Audio（100%）。
-    ja: Grooveロール内部シンセ（0%）から外部オーディオ（100%）。
+    en: 'Groove mix: internal synth (0%) to external audio (100%), default 0%. Voice 2 has no external input, so at 100% its hits are silent.'
+    zh: Groove 混合：內建合成（0%）到外部音訊（100%），預設 0%。第 2 聲沒有外部輸入，100% 時其打擊沒有聲音。
+    ja: Groove のミックス：内部シンセ（0%）から外部オーディオ（100%）、初期値 0%。ボイス 2 には外部入力がないため、100% ではその打点は無音です。
 - name: Lead Mix (Int/Ext)
   type: param
   desc:
-    en: Lead role internal synth (0%) to external audio (100%).
-    zh: Lead 角色內部合成（0%）至外部 Audio（100%）。
-    ja: Leadロール内部シンセ（0%）から外部オーディオ（100%）。
+    en: 'Lead mix: internal synth (0%) to external audio (100%), default 0%. Voice 2 has no external input, so at 100% its hits are silent.'
+    zh: Lead 混合：內建合成（0%）到外部音訊（100%），預設 0%。第 2 聲沒有外部輸入，100% 時其打擊沒有聲音。
+    ja: Lead のミックス：内部シンセ（0%）から外部オーディオ（100%）、初期値 0%。ボイス 2 には外部入力がないため、100% ではその打点は無音です。
 - name: Clock
   type: input
   desc:
-    en: Clock input for Pattern playback.
-    zh: Pattern 播放用 Clock 輸入。
-    ja: パターン再生用クロック入力。
+    en: Clock input. The first pulse after a reset is bar 1, beat 1. Playback stops when the clock stops. PPQN is set in the right-click menu (default 4).
+    zh: Clock 輸入。重置後第一個脈衝 = 第 1 小節第 1 拍。clock 停止時播放也停止。PPQN 在右鍵選單設定（預設 4）。
+    ja: クロック入力。リセット後最初のパルス = 1 小節目 1 拍目。クロックが止まると再生も止まります。PPQN は右クリックメニューで設定（初期値 4）。
 - name: Reset
   type: input
   desc:
-    en: Reset Trigger input. Returns all step counters to zero.
-    zh: Reset Trigger 輸入。將所有步數計數器歸零。
-    ja: リセットトリガー入力。全ステップカウンターをゼロに戻す。
+    en: 'RESET trigger input: returns to the start of the phrase. A reset that arrives up to 1 ms after a clock pulse makes that pulse bar 1, beat 1.'
+    zh: RESET 觸發輸入：回到樂句開頭。比 clock 脈衝晚 1 ms 以內到達的重置，以該脈衝為第 1 小節第 1 拍。
+    ja: RESET トリガー入力：フレーズの先頭に戻ります。クロックパルスから 1 ms 以内に届いたリセットは、そのパルスを 1 小節目 1 拍目にします。
 - name: Regenerate
   type: input
   desc:
-    en: Regenerate Trigger input. Generates new Patterns based on current settings.
-    zh: Regenerate Trigger 輸入。依據目前設定生成新 Pattern。
-    ja: リジェネレートトリガー入力。現在の設定に基づいて新パターンを生成。
+    en: 'REGEN trigger input: new patterns for all four roles and a new fill draw.'
+    zh: REGEN 觸發輸入：四個角色產生新節奏，並重抽過門。
+    ja: REGEN トリガー入力：4 ロールすべてに新しいパターンを生成し、フィルを選び直します。
 - name: Rest CV
   type: input
   desc:
-    en: CV input for rest probability modulation.
-    zh: 休止機率調變 CV 輸入。
-    ja: 休符確率変調CV入力。
-- name: Fill Trigger
-  type: input
-  desc:
-    en: Trigger input for fill activation.
-    zh: Fill 啟動 Trigger 輸入。
-    ja: フィル発動トリガー入力。
+    en: REST CV, adds 10% per volt.
+    zh: REST CV，每伏特加 10%。
+    ja: REST CV、1V あたり 10% を加算。
 - name: Timeline Style CV
   type: input
   desc:
-    en: CV input for Timeline style modulation.
-    zh: Timeline 風格調變 CV 輸入。
-    ja: Timelineスタイル変調CV入力。
+    en: Timeline style CV, 1V = 1 style, added to the knob.
+    zh: Timeline 風格 CV，1V = 1 種風格，加在旋鈕值上。
+    ja: Timeline のスタイル CV、1V = 1 スタイル、ノブ値に加算。
 - name: Foundation Style CV
   type: input
   desc:
-    en: CV input for Foundation style modulation.
-    zh: Foundation 風格調變 CV 輸入。
-    ja: Foundationスタイル変調CV入力。
+    en: Foundation style CV, 1V = 1 style, added to the knob.
+    zh: Foundation 風格 CV，1V = 1 種風格，加在旋鈕值上。
+    ja: Foundation のスタイル CV、1V = 1 スタイル、ノブ値に加算。
 - name: Groove Style CV
   type: input
   desc:
-    en: CV input for Groove style modulation.
-    zh: Groove 風格調變 CV 輸入。
-    ja: Grooveスタイル変調CV入力。
+    en: Groove style CV, 1V = 1 style, added to the knob.
+    zh: Groove 風格 CV，1V = 1 種風格，加在旋鈕值上。
+    ja: Groove のスタイル CV、1V = 1 スタイル、ノブ値に加算。
 - name: Lead Style CV
   type: input
   desc:
-    en: CV input for Lead style modulation.
-    zh: Lead 風格調變 CV 輸入。
-    ja: Leadスタイル変調CV入力。
+    en: Lead style CV, 1V = 1 style, added to the knob.
+    zh: Lead 風格 CV，1V = 1 種風格，加在旋鈕值上。
+    ja: Lead のスタイル CV、1V = 1 スタイル、ノブ値に加算。
 - name: Timeline Density CV
   type: input
   desc:
-    en: CV input for Timeline density modulation.
-    zh: Timeline 密度調變 CV 輸入。
-    ja: Timeline密度変調CV入力。
+    en: Timeline density CV, 1V = 10%, added to the knob.
+    zh: Timeline 密度 CV，1V = 10%，加在旋鈕值上。
+    ja: Timeline の密度 CV、1V = 10%、ノブ値に加算。
 - name: Foundation Density CV
   type: input
   desc:
-    en: CV input for Foundation density modulation.
-    zh: Foundation 密度調變 CV 輸入。
-    ja: Foundation密度変調CV入力。
+    en: Foundation density CV, 1V = 10%, added to the knob.
+    zh: Foundation 密度 CV，1V = 10%，加在旋鈕值上。
+    ja: Foundation の密度 CV、1V = 10%、ノブ値に加算。
 - name: Groove Density CV
   type: input
   desc:
-    en: CV input for Groove density modulation.
-    zh: Groove 密度調變 CV 輸入。
-    ja: Groove密度変調CV入力。
+    en: Groove density CV, 1V = 10%, added to the knob.
+    zh: Groove 密度 CV，1V = 10%，加在旋鈕值上。
+    ja: Groove の密度 CV、1V = 10%、ノブ値に加算。
 - name: Lead Density CV
   type: input
   desc:
-    en: CV input for Lead density modulation.
-    zh: Lead 密度調變 CV 輸入。
-    ja: Lead密度変調CV入力。
+    en: Lead density CV, 1V = 10%, added to the knob.
+    zh: Lead 密度 CV，1V = 10%，加在旋鈕值上。
+    ja: Lead の密度 CV、1V = 10%、ノブ値に加算。
 - name: Timeline Freq CV
   type: input
   desc:
-    en: CV input for Timeline frequency modulation.
-    zh: Timeline 頻率調變 CV 輸入。
-    ja: Timeline周波数変調CV入力。
+    en: Timeline pitch CV, 1V = 0.2 octave.
+    zh: Timeline 音高 CV，1V = 0.2 八度。
+    ja: Timeline の音程 CV、1V = 0.2 オクターブ。
 - name: Foundation Freq CV
   type: input
   desc:
-    en: CV input for Foundation frequency modulation.
-    zh: Foundation 頻率調變 CV 輸入。
-    ja: Foundation周波数変調CV入力。
+    en: Foundation pitch CV, 1V = 0.2 octave.
+    zh: Foundation 音高 CV，1V = 0.2 八度。
+    ja: Foundation の音程 CV、1V = 0.2 オクターブ。
 - name: Groove Freq CV
   type: input
   desc:
-    en: CV input for Groove frequency modulation.
-    zh: Groove 頻率調變 CV 輸入。
-    ja: Groove周波数変調CV入力。
+    en: Groove pitch CV, 1V = 0.2 octave.
+    zh: Groove 音高 CV，1V = 0.2 八度。
+    ja: Groove の音程 CV、1V = 0.2 オクターブ。
 - name: Lead Freq CV
   type: input
   desc:
-    en: CV input for Lead frequency modulation.
-    zh: Lead 頻率調變 CV 輸入。
-    ja: Lead周波数変調CV入力。
+    en: Lead pitch CV, 1V = 0.2 octave.
+    zh: Lead 音高 CV，1V = 0.2 八度。
+    ja: Lead の音程 CV、1V = 0.2 オクターブ。
 - name: Timeline Decay CV
   type: input
   desc:
-    en: CV input for Timeline decay modulation.
-    zh: Timeline Decay 調變 CV 輸入。
-    ja: Timelineディケイ変調CV入力。
+    en: Timeline decay CV, 1V = 0.18x.
+    zh: Timeline 衰減 CV，1V = 0.18x。
+    ja: Timeline のディケイ CV、1V = 0.18x。
 - name: Foundation Decay CV
   type: input
   desc:
-    en: CV input for Foundation decay modulation.
-    zh: Foundation Decay 調變 CV 輸入。
-    ja: Foundationディケイ変調CV入力。
+    en: Foundation decay CV, 1V = 0.18x.
+    zh: Foundation 衰減 CV，1V = 0.18x。
+    ja: Foundation のディケイ CV、1V = 0.18x。
 - name: Groove Decay CV
   type: input
   desc:
-    en: CV input for Groove decay modulation.
-    zh: Groove Decay 調變 CV 輸入。
-    ja: Grooveディケイ変調CV入力。
+    en: Groove decay CV, 1V = 0.18x.
+    zh: Groove 衰減 CV，1V = 0.18x。
+    ja: Groove のディケイ CV、1V = 0.18x。
 - name: Lead Decay CV
   type: input
   desc:
-    en: CV input for Lead decay modulation.
-    zh: Lead Decay 調變 CV 輸入。
-    ja: Leadディケイ変調CV入力。
+    en: Lead decay CV, 1V = 0.18x.
+    zh: Lead 衰減 CV，1V = 0.18x。
+    ja: Lead のディケイ CV、1V = 0.18x。
 - name: Timeline Audio Input 1
   type: input
   desc:
-    en: Timeline role external Audio input 1 (Voice 1).
-    zh: Timeline 角色外部 Audio 輸入 1（Voice 1）。
-    ja: Timelineロール外部オーディオ入力1（Voice 1）。
+    en: 'Timeline EXT IN: external audio for voice 1 of the role, gated by a VCA on each hit.'
+    zh: Timeline EXT IN：該角色第 1 聲的外部音訊，每次打擊由 VCA 開啟。
+    ja: Timeline EXT IN：ロールのボイス 1 の外部オーディオ。打点ごとに VCA で開きます。
 - name: Foundation Audio Input 1
   type: input
   desc:
-    en: Foundation role external Audio input 1 (Voice 1).
-    zh: Foundation 角色外部 Audio 輸入 1（Voice 1）。
-    ja: Foundationロール外部オーディオ入力1（Voice 1）。
+    en: 'Foundation EXT IN: external audio for voice 1 of the role, gated by a VCA on each hit.'
+    zh: Foundation EXT IN：該角色第 1 聲的外部音訊，每次打擊由 VCA 開啟。
+    ja: Foundation EXT IN：ロールのボイス 1 の外部オーディオ。打点ごとに VCA で開きます。
 - name: Groove Audio Input 1
   type: input
   desc:
-    en: Groove role external Audio input 1 (Voice 1).
-    zh: Groove 角色外部 Audio 輸入 1（Voice 1）。
-    ja: Grooveロール外部オーディオ入力1（Voice 1）。
+    en: 'Groove EXT IN: external audio for voice 1 of the role, gated by a VCA on each hit.'
+    zh: Groove EXT IN：該角色第 1 聲的外部音訊，每次打擊由 VCA 開啟。
+    ja: Groove EXT IN：ロールのボイス 1 の外部オーディオ。打点ごとに VCA で開きます。
 - name: Lead Audio Input 1
   type: input
   desc:
-    en: Lead role external Audio input 1 (Voice 1).
-    zh: Lead 角色外部 Audio 輸入 1（Voice 1）。
-    ja: Leadロール外部オーディオ入力1（Voice 1）。
-- name: Timeline Audio Input 2
-  type: input
-  desc:
-    en: Timeline role external Audio input 2 (Voice 2).
-    zh: Timeline 角色外部 Audio 輸入 2（Voice 2）。
-    ja: Timelineロール外部オーディオ入力2（Voice 2）。
-- name: Foundation Audio Input 2
-  type: input
-  desc:
-    en: Foundation role external Audio input 2 (Voice 2).
-    zh: Foundation 角色外部 Audio 輸入 2（Voice 2）。
-    ja: Foundationロール外部オーディオ入力2（Voice 2）。
-- name: Groove Audio Input 2
-  type: input
-  desc:
-    en: Groove role external Audio input 2 (Voice 2).
-    zh: Groove 角色外部 Audio 輸入 2（Voice 2）。
-    ja: Grooveロール外部オーディオ入力2（Voice 2）。
-- name: Lead Audio Input 2
-  type: input
-  desc:
-    en: Lead role external Audio input 2 (Voice 2).
-    zh: Lead 角色外部 Audio 輸入 2（Voice 2）。
-    ja: Leadロール外部オーディオ入力2（Voice 2）。
+    en: 'Lead EXT IN: external audio for voice 1 of the role, gated by a VCA on each hit.'
+    zh: Lead EXT IN：該角色第 1 聲的外部音訊，每次打擊由 VCA 開啟。
+    ja: Lead EXT IN：ロールのボイス 1 の外部オーディオ。打点ごとに VCA で開きます。
 - name: Timeline Audio
   type: output
   desc:
-    en: Timeline role merged Audio output (sum of 2 Voices).
-    zh: Timeline 角色合併 Audio 輸出（2 Voice 總和）。
-    ja: Timelineロール統合オーディオ出力（2ボイス合計）。
+    en: Timeline audio, the sum of both voices. A new hit on one voice does not cut the other voice.
+    zh: Timeline 音訊，兩個聲部相加。一個聲部的新觸發不會切斷另一個聲部。
+    ja: Timeline のオーディオ、2 ボイスの合計。一方のボイスの新しいトリガーはもう一方を止めません。
 - name: Foundation Audio
   type: output
   desc:
-    en: Foundation role merged Audio output (sum of 2 Voices).
-    zh: Foundation 角色合併 Audio 輸出（2 Voice 總和）。
-    ja: Foundationロール統合オーディオ出力（2ボイス合計）。
+    en: Foundation audio, the sum of both voices. A new hit on one voice does not cut the other voice.
+    zh: Foundation 音訊，兩個聲部相加。一個聲部的新觸發不會切斷另一個聲部。
+    ja: Foundation のオーディオ、2 ボイスの合計。一方のボイスの新しいトリガーはもう一方を止めません。
 - name: Groove Audio
   type: output
   desc:
-    en: Groove role merged Audio output (sum of 2 Voices).
-    zh: Groove 角色合併 Audio 輸出（2 Voice 總和）。
-    ja: Grooveロール統合オーディオ出力（2ボイス合計）。
+    en: Groove audio, the sum of voices 1, 2 and the internal-synth third voice. A new hit on one voice does not cut the other voices.
+    zh: Groove 音訊，第 1、2 聲部與第 3 聲部（只有內建合成）相加。一個聲部的新觸發不會切斷其他聲部。
+    ja: Groove のオーディオ、ボイス 1・2 と 3 番目のボイス（内部シンセのみ）の合計。一方のボイスの新しいトリガーは他のボイスを止めません。
 - name: Lead Audio
   type: output
   desc:
-    en: Lead role merged Audio output (sum of 2 Voices).
-    zh: Lead 角色合併 Audio 輸出（2 Voice 總和）。
-    ja: Leadロール統合オーディオ出力（2ボイス合計）。
+    en: Lead audio, the sum of both voices. A new hit on one voice does not cut the other voice.
+    zh: Lead 音訊，兩個聲部相加。一個聲部的新觸發不會切斷另一個聲部。
+    ja: Lead のオーディオ、2 ボイスの合計。一方のボイスの新しいトリガーはもう一方を止めません。
 - name: Timeline Gate
   type: output
   desc:
-    en: Timeline role merged Gate/Trigger output (Primary priority).
-    zh: Timeline 角色合併 Gate/Trigger 輸出（Primary 優先）。
-    ja: Timelineロール統合ゲート/トリガー出力（プライマリ優先）。
+    en: 'Timeline gate: 1 ms, 10V trigger for each hit of either voice.'
+    zh: Timeline gate：任一聲部每次打擊 1 ms、10V 觸發。
+    ja: Timeline ゲート：どちらかのボイスの打点ごとに 1 ms、10V のトリガー。
 - name: Foundation Gate
   type: output
   desc:
-    en: Foundation role merged Gate/Trigger output (Primary priority).
-    zh: Foundation 角色合併 Gate/Trigger 輸出（Primary 優先）。
-    ja: Foundationロール統合ゲート/トリガー出力（プライマリ優先）。
+    en: 'Foundation gate: 1 ms, 10V trigger for each hit of either voice.'
+    zh: Foundation gate：任一聲部每次打擊 1 ms、10V 觸發。
+    ja: Foundation ゲート：どちらかのボイスの打点ごとに 1 ms、10V のトリガー。
 - name: Groove Gate
   type: output
   desc:
-    en: Groove role merged Gate/Trigger output (Primary priority).
-    zh: Groove 角色合併 Gate/Trigger 輸出（Primary 優先）。
-    ja: Grooveロール統合ゲート/トリガー出力（プライマリ優先）。
+    en: 'Groove gate: 1 ms, 10V trigger for each hit of either voice.'
+    zh: Groove gate：任一聲部每次打擊 1 ms、10V 觸發。
+    ja: Groove ゲート：どちらかのボイスの打点ごとに 1 ms、10V のトリガー。
 - name: Lead Gate
   type: output
   desc:
-    en: Lead role merged Gate/Trigger output (Primary priority).
-    zh: Lead 角色合併 Gate/Trigger 輸出（Primary 優先）。
-    ja: Leadロール統合ゲート/トリガー出力（プライマリ優先）。
+    en: 'Lead gate: 1 ms, 10V trigger for each hit of either voice.'
+    zh: Lead gate：任一聲部每次打擊 1 ms、10V 觸發。
+    ja: Lead ゲート：どちらかのボイスの打点ごとに 1 ms、10V のトリガー。
 - name: Timeline Pitch CV (1V/Oct, C4=0V)
   type: output
   desc:
-    en: Timeline role Pitch CV output (1V/Oct, C4=0V).
-    zh: Timeline 角色 Pitch CV 輸出（1V/Oct，C4=0V）。
-    ja: TimelineロールピッチCV出力（1V/Oct、C4=0V）。
+    en: Timeline pitch CV, 1V/Oct, C4 = 0V, from the voice triggered last.
+    zh: Timeline 音高 CV，1V/Oct，C4 = 0V，取自最後被觸發的聲部。
+    ja: Timeline のピッチ CV、1V/Oct、C4 = 0V、最後にトリガーされたボイスから。
 - name: Foundation Pitch CV (1V/Oct, C4=0V)
   type: output
   desc:
-    en: Foundation role Pitch CV output (1V/Oct, C4=0V).
-    zh: Foundation 角色 Pitch CV 輸出（1V/Oct，C4=0V）。
-    ja: FoundationロールピッチCV出力（1V/Oct、C4=0V）。
+    en: Foundation pitch CV, 1V/Oct, C4 = 0V, from the voice triggered last.
+    zh: Foundation 音高 CV，1V/Oct，C4 = 0V，取自最後被觸發的聲部。
+    ja: Foundation のピッチ CV、1V/Oct、C4 = 0V、最後にトリガーされたボイスから。
 - name: Groove Pitch CV (1V/Oct, C4=0V)
   type: output
   desc:
-    en: Groove role Pitch CV output (1V/Oct, C4=0V).
-    zh: Groove 角色 Pitch CV 輸出（1V/Oct，C4=0V）。
-    ja: GrooveロールピッチCV出力（1V/Oct、C4=0V）。
+    en: Groove pitch CV, 1V/Oct, C4 = 0V, from the voice triggered last.
+    zh: Groove 音高 CV，1V/Oct，C4 = 0V，取自最後被觸發的聲部。
+    ja: Groove のピッチ CV、1V/Oct、C4 = 0V、最後にトリガーされたボイスから。
 - name: Lead Pitch CV (1V/Oct, C4=0V)
   type: output
   desc:
-    en: Lead role Pitch CV output (1V/Oct, C4=0V).
-    zh: Lead 角色 Pitch CV 輸出（1V/Oct，C4=0V）。
-    ja: LeadロールピッチCV出力（1V/Oct、C4=0V）。
+    en: Lead pitch CV, 1V/Oct, C4 = 0V, from the voice triggered last.
+    zh: Lead 音高 CV，1V/Oct，C4 = 0V，取自最後被觸發的聲部。
+    ja: Lead のピッチ CV、1V/Oct、C4 = 0V、最後にトリガーされたボイスから。
 - name: Timeline Velocity Envelope
   type: output
   desc:
-    en: Timeline role velocity envelope CV output.
-    zh: Timeline 角色 Velocity Envelope CV 輸出。
-    ja: TimelineロールベロシティエンベロープCV出力。
+    en: Timeline velocity envelope, peak = velocity x 8V, decay follows DECAY.
+    zh: Timeline 力度包絡，峰值 = 力度 x 8V，衰減跟隨 DECAY。
+    ja: Timeline のベロシティエンベロープ、ピーク = ベロシティ x 8V、ディケイは DECAY に従います。
 - name: Foundation Velocity Envelope
   type: output
   desc:
-    en: Foundation role velocity envelope CV output.
-    zh: Foundation 角色 Velocity Envelope CV 輸出。
-    ja: FoundationロールベロシティエンベロープCV出力。
+    en: Foundation velocity envelope, peak = velocity x 8V, decay follows DECAY.
+    zh: Foundation 力度包絡，峰值 = 力度 x 8V，衰減跟隨 DECAY。
+    ja: Foundation のベロシティエンベロープ、ピーク = ベロシティ x 8V、ディケイは DECAY に従います。
 - name: Groove Velocity Envelope
   type: output
   desc:
-    en: Groove role velocity envelope CV output.
-    zh: Groove 角色 Velocity Envelope CV 輸出。
-    ja: GrooveロールベロシティエンベロープCV出力。
+    en: Groove velocity envelope, peak = velocity x 8V, decay follows DECAY.
+    zh: Groove 力度包絡，峰值 = 力度 x 8V，衰減跟隨 DECAY。
+    ja: Groove のベロシティエンベロープ、ピーク = ベロシティ x 8V、ディケイは DECAY に従います。
 - name: Lead Velocity Envelope
   type: output
   desc:
-    en: Lead role velocity envelope CV output.
-    zh: Lead 角色 Velocity Envelope CV 輸出。
-    ja: LeadロールベロシティエンベロープCV出力。
+    en: Lead velocity envelope, peak = velocity x 8V, decay follows DECAY.
+    zh: Lead 力度包絡，峰值 = 力度 x 8V，衰減跟隨 DECAY。
+    ja: Lead のベロシティエンベロープ、ピーク = ベロシティ x 8V、ディケイは DECAY に従います。
 - name: Mix L
   type: output
   desc:
-    en: Left Stereo Master Mix output (with Isolator, Drive, Spread).
-    zh: 左聲道 Stereo Master Mix 輸出（含 Isolator、Drive、Spread）。
-    ja: 左ステレオマスターミックス出力（アイソレーター、ドライブ、スプレッド適用済み）。
+    en: Stereo mix left.
+    zh: 立體聲混音左聲道。
+    ja: ステレオミックス左。
 - name: Mix R
   type: output
   desc:
-    en: Right Stereo Master Mix output (with Isolator, Drive, Spread).
-    zh: 右聲道 Stereo Master Mix 輸出（含 Isolator、Drive、Spread）。
-    ja: 右ステレオマスターミックス出力（アイソレーター、ドライブ、スプレッド適用済み）。
+    en: Stereo mix right.
+    zh: 立體聲混音右聲道。
+    ja: ステレオミックス右。
 - name: Poly Out (16ch for Portal)
   type: output
   desc:
-    en: 16-channel polyphonic output for Portal crossfading (4 roles x 4 channels).
-    zh: 16 聲道 Polyphonic 輸出，供 Portal Crossfading 使用（4 角色 x 4 聲道）。
-    ja: Portalクロスフェード用16チャンネルポリフォニック出力（4ロール×4チャンネル）。
+    en: '16-channel poly output for Portal: TIMELINE 1-4, FOUNDATION 5-8, GROOVE 9-12, LEAD 13-16 (Audio, Gate, Pitch, Velocity Envelope).'
+    zh: 給 Portal 的 16 聲道 Poly 輸出：TIMELINE 1-4、FOUNDATION 5-8、GROOVE 9-12、LEAD 13-16（Audio、Gate、Pitch、Velocity Envelope）。
+    ja: Portal 用 16 チャンネルポリ出力：TIMELINE 1〜4、FOUNDATION 5〜8、GROOVE 9〜12、LEAD 13〜16（Audio、Gate、Pitch、Velocity Envelope）。
 - name: Isolator Low
   type: param
   desc:
-    en: '3-band isolator low band (250Hz crossover). Bipolar: -1 = kill, 0 = unity, +1 = +12dB boost.'
-    zh: '3 頻段 Isolator 低頻（250Hz 分頻點）。雙極: -1 = Kill、0 = Unity、+1 = +12dB Boost。'
-    ja: '3バンドアイソレーター低域（250Hzクロスオーバー）。バイポーラ: -1 = Kill、0 = Unity、+1 = +12dBブースト。'
+    en: 'Low band below 250Hz: -1 = off, 0 = unchanged, +1 = about +12dB.'
+    zh: 250Hz 以下低頻段：-1 = 關閉，0 = 不變，+1 = 約 +12dB。
+    ja: 250Hz 以下の低域：-1 = オフ、0 = 変化なし、+1 = 約 +12dB。
 - name: Isolator Mid
   type: param
   desc:
-    en: 3-band isolator mid band (250Hz-4kHz). Same bipolar control.
-    zh: 3 頻段 Isolator 中頻（250Hz-4kHz）。相同雙極控制。
-    ja: 3バンドアイソレーター中域（250Hz-4kHz）。同じバイポーラコントロール。
+    en: 'Mid band 250Hz-4kHz: -1 = off, 0 = unchanged, +1 = about +12dB.'
+    zh: 250Hz-4kHz 中頻段：-1 = 關閉，0 = 不變，+1 = 約 +12dB。
+    ja: 250Hz〜4kHz の中域：-1 = オフ、0 = 変化なし、+1 = 約 +12dB。
 - name: Isolator High
   type: param
   desc:
-    en: 3-band isolator high band (4kHz crossover). Same bipolar control.
-    zh: 3 頻段 Isolator 高頻（4kHz 分頻點）。相同雙極控制。
-    ja: 3バンドアイソレーター高域（4kHzクロスオーバー）。同じバイポーラコントロール。
+    en: 'High band above 4kHz: -1 = off, 0 = unchanged, +1 = about +12dB.'
+    zh: 4kHz 以上高頻段：-1 = 關閉，0 = 不變，+1 = 約 +12dB。
+    ja: 4kHz 以上の高域：-1 = オフ、0 = 変化なし、+1 = 約 +12dB。
 - name: Master Drive
   type: param
   desc:
-    en: Asymmetric tube saturation (0-100%). Creates warm even harmonics with DC blocker.
-    zh: 非對稱 Tube Saturation（0-100%）。產生溫暖的偶次諧波，帶 DC Blocker。
-    ja: 非対称チューブサチュレーション（0-100%）。DCブロッカー付きの暖かい偶数倍音を生成。
+    en: Asymmetric tanh saturation on MIX L/R with level compensation (0-100%). Off below 1%.
+    zh: MIX L/R 的不對稱 tanh 飽和，含音量補償（0-100%）。低於 1% 時不作用。
+    ja: MIX L/R の非対称 tanh サチュレーション、レベル補正付き（0〜100%）。1% 未満では働きません。
 - name: Timeline Mix
   type: param
   desc:
-    en: Internal/External mix for Timeline role (0-1, default 0 = internal synth, 1 = external audio input)
-    zh: Timeline 聲部的 Internal/External 混音（0-1，預設 0 = 內部合成器，1 = 外部音訊輸入）
-    ja: Timelineロールの内部/外部ミックス（0-1、デフォルト0 = 内部シンセ、1 = 外部オーディオ入力）
+    en: 'Timeline mix: internal synth (0%) to external audio (100%), default 0%. Voice 2 has no external input, so at 100% its hits are silent.'
+    zh: Timeline 混合：內建合成（0%）到外部音訊（100%），預設 0%。第 2 聲沒有外部輸入，100% 時其打擊沒有聲音。
+    ja: Timeline のミックス：内部シンセ（0%）から外部オーディオ（100%）、初期値 0%。ボイス 2 には外部入力がないため、100% ではその打点は無音です。
 - name: Foundation Mix
   type: param
   desc:
-    en: Internal/External mix for Foundation role (0-1, default 0 = internal synth, 1 = external audio input)
-    zh: Foundation 聲部的 Internal/External 混音（0-1，預設 0 = 內部合成器，1 = 外部音訊輸入）
-    ja: Foundationロールの内部/外部ミックス（0-1、デフォルト0 = 内部シンセ、1 = 外部オーディオ入力）
+    en: 'Foundation mix: internal synth (0%) to external audio (100%), default 0%. Voice 2 has no external input, so at 100% its hits are silent.'
+    zh: Foundation 混合：內建合成（0%）到外部音訊（100%），預設 0%。第 2 聲沒有外部輸入，100% 時其打擊沒有聲音。
+    ja: Foundation のミックス：内部シンセ（0%）から外部オーディオ（100%）、初期値 0%。ボイス 2 には外部入力がないため、100% ではその打点は無音です。
 - name: Groove Mix
   type: param
   desc:
-    en: Internal/External mix for Groove role (0-1, default 0 = internal synth, 1 = external audio input)
-    zh: Groove 聲部的 Internal/External 混音（0-1，預設 0 = 內部合成器，1 = 外部音訊輸入）
-    ja: Grooveロールの内部/外部ミックス（0-1、デフォルト0 = 内部シンセ、1 = 外部オーディオ入力）
+    en: 'Groove mix: internal synth (0%) to external audio (100%), default 0%. Voice 2 has no external input, so at 100% its hits are silent.'
+    zh: Groove 混合：內建合成（0%）到外部音訊（100%），預設 0%。第 2 聲沒有外部輸入，100% 時其打擊沒有聲音。
+    ja: Groove のミックス：内部シンセ（0%）から外部オーディオ（100%）、初期値 0%。ボイス 2 には外部入力がないため、100% ではその打点は無音です。
 - name: Lead Mix
   type: param
   desc:
-    en: Internal/External mix for Lead role (0-1, default 0 = internal synth, 1 = external audio input)
-    zh: Lead 聲部的 Internal/External 混音（0-1，預設 0 = 內部合成器，1 = 外部音訊輸入）
-    ja: Leadロールの内部/外部ミックス（0-1、デフォルト0 = 内部シンセ、1 = 外部オーディオ入力）
+    en: 'Lead mix: internal synth (0%) to external audio (100%), default 0%. Voice 2 has no external input, so at 100% its hits are silent.'
+    zh: Lead 混合：內建合成（0%）到外部音訊（100%），預設 0%。第 2 聲沒有外部輸入，100% 時其打擊沒有聲音。
+    ja: Lead のミックス：内部シンセ（0%）から外部オーディオ（100%）、初期値 0%。ボイス 2 には外部入力がないため、100% ではその打点は無音です。

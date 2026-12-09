@@ -1,369 +1,495 @@
 slug: theKICK
 name: theKICK
-hp: 8
+hp: 16
 wide: false
 alt: theKICK
 description:
-  en: Kick drum synthesizer with pitch sweep, 4-mode waveshaper, sample-based phase modulation, self-feedback FM, 4-pole LPF, accent input, and 2x oversampling
-  zh: Kick Drum Synthesizer，具備 Pitch Sweep、4 模式 Waveshaper、Sample Phase Modulation、Self-feedback FM、4-pole LPF、Accent 輸入與 2x Oversampling
-  ja: ピッチスイープ、4モードウェーブシェイパー、サンプルベース位相変調、セルフフィードバックFM、4ポールLPF、アクセント入力、2xオーバーサンプリング搭載キックドラムシンセサイザー
+  en: Kick drum synthesizer with pitch sweep, a loaded WAV as modulation signal (PM / RM / EXP FM / SYNC), self-feedback FM, 4-pole LPF, accent input, waveform / oscilloscope display, and 2x oversampling
+  zh: Kick Drum Synthesizer，具備 Pitch Sweep、以載入的 WAV 作為調變訊號（PM / RM / EXP FM / SYNC）、Self-feedback FM、4-pole LPF、Accent 輸入、波形與示波器顯示與 2x Oversampling
+  ja: ピッチスイープ、読み込んだWAVによるモジュレーション（PM / RM / EXP FM / SYNC）、セルフフィードバックFM、4ポールLPF、アクセント入力、波形／オシロスコープ表示、2xオーバーサンプリング搭載キックドラムシンセサイザー
 features:
   en:
-  - Sine oscillator with exponential pitch sweep and adjustable bend curve
-  - '4 waveshaper modes: PM (Phase Modulation), RM (Ring Modulation), AM (Amplitude Modulation), SYNC (Hard Sync)'
-  - WAV sample loading for phase modulation with envelope-following FM index
+  - 'Sine oscillator with a 0–10 V exponential pitch envelope driving pitch at 1 V/Oct (Freq Amt: attenuverter -100% to +100%, ±100% = ±10 octaves, negative = starts below FREQ; F. Decay in ms)'
+  - '4 modulation modes selected in the mode dropdown at the top of the waveform display: PHASE MODULATION (PM), RING MODULATION (RM), EXPONENTIAL FM (EXP FM), HARD SYNC (SYNC, hard sync to the WAV)'
+  - 'Modulation signal = the loaded WAV played at its original speed × RATIO (0.25x–16x), looped, restarted from its start on every trigger; own M. DECAY envelope, depth set by MOD AMT; the WAV samples and their sample rate are saved in the patch'
   - Self-feedback phase modulation (DX-style, averaged two-sample history)
   - 4-pole 24dB/oct low-pass filter with frequency warping
   - Accent input sampled on trigger for velocity-style dynamics
-  - 2x oversampling via SST HalfRateFilter (togglable in right-click menu)
+  - Knob values smoothed per sample (10 ms); CV inputs are not smoothed
+  - 'Waveform display: two dropdowns along the top edge (modulation mode; load / clear the modulation WAV), the whole hit at rest, an oscilloscope of the real output while a hit plays, ZOOM bar from the whole hit down to 20 ms'
+  - 2x oversampling with a halfband decimation filter (on by default, togglable in the right-click menu)
   - CV inputs for all synthesis and timbre parameters
   zh:
-  - Sine Oscillator，指數 Pitch Sweep 與可調 Bend 曲線
-  - 4 種 Waveshaper 模式：PM（Phase Modulation）、RM（Ring Modulation）、AM（Amplitude Modulation）、SYNC（Hard Sync）
-  - WAV Sample 載入用於 Phase Modulation，FM Index 跟隨 Envelope
+  - Sine Oscillator，0–10 V 指數 Pitch Envelope 以 1 V/Oct 推音高（Freq Amt 為正負衰減器 -100% 到 +100%，±100% = ±10 個八度，負值 = 起點低於 FREQ；F. Decay 單位 ms）
+  - 4 種調變模式，於波形顯示框上緣的模式下拉選單選擇：PHASE MODULATION（PM）、RING MODULATION（RM）、EXPONENTIAL FM（EXP FM，指數 FM）、HARD SYNC（SYNC，對 WAV 的 Hard Sync）
+  - 調變訊號 = 載入的 WAV，以原速 × RATIO（0.25x–16x）循環播放，每次 Trigger 從頭開始；獨立的 M. DECAY 包絡，深度由 MOD AMT 設定；WAV 取樣與其取樣率存進 Patch
   - Self-feedback Phase Modulation（DX 風格，前兩個 Sample 平均）
   - 4-pole 24dB/oct Low-pass Filter，含頻率 Warping
   - Accent 輸入，Trigger 時取樣用於 Velocity 風格動態
-  - 2x Oversampling，透過 SST HalfRateFilter（右鍵選單切換）
+  - 旋鈕值每取樣平滑（10 ms）；CV 輸入不平滑
+  - 波形顯示：上緣兩個下拉選單（調變模式；載入／清除調變 WAV），平常顯示整段波形，播放中以示波器方式顯示實際輸出，ZOOM 細條可從整段縮到 20 ms
+  - 2x Oversampling，以 Halfband 降採樣濾波器處理（預設開啟，右鍵選單切換）
   - 所有合成與音色參數均有 CV 輸入
   ja:
-  - 指数ピッチスイープと調整可能ベンドカーブ付きサインオシレーター
-  - 4種ウェーブシェイパーモード：PM（Phase Modulation）、RM（Ring Modulation）、AM（Amplitude Modulation）、SYNC（Hard Sync）
-  - エンベロープ追従FMインデックス付きWAVサンプル位相変調
+  - 0–10 V指数ピッチエンベロープが1 V/Octでピッチを駆動するサインオシレーター（Freq Amtはアッテニュバーター-100%から+100%、±100% = ±10オクターブ、負の値 = 開始がFREQより低い、F. Decayはms）
+  - 波形表示枠の上端にあるモードのドロップダウンで選ぶ4種モジュレーションモード：PHASE MODULATION（PM、位相変調）、RING MODULATION（RM、リング変調）、EXPONENTIAL FM（EXP FM、エクスポネンシャルFM）、HARD SYNC（SYNC、WAVへのハードシンク）
+  - モジュレーション信号 = 読み込んだWAVを元の速度 × RATIO（0.25x–16x）でループ再生、トリガーごとに先頭から再開。独立したM. DECAYエンベロープ、深さはMOD AMTで設定。WAVのサンプルとサンプルレートはパッチに保存
   - セルフフィードバック位相変調（DXスタイル、2サンプル平均履歴）
   - 周波数ワーピング付き4ポール24dB/octローパスフィルター
   - トリガー時サンプリングのアクセント入力（ベロシティスタイル動態）
-  - SST HalfRateFilter経由の2xオーバーサンプリング（右クリックメニューで切替）
+  - ノブの値はサンプルごとに平滑化（10 ms）、CV入力は平滑化しない
+  - 波形表示：上端に2つのドロップダウン（モジュレーションモード、モジュレーションWAVの読み込み／クリア）、通常は1打全体、再生中は実際の出力をオシロスコープ表示、ZOOMバーで1打全体から20 msまで
+  - ハーフバンド間引きフィルターによる2xオーバーサンプリング（デフォルトでオン、右クリックメニューで切替）
   - 全合成・音色パラメータにCV入力対応
 manual_html_raw:
   en: |-
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Overview</h3>
-    <p style="margin-bottom: 1rem;">Kick drum synthesizer built around a sine oscillator with exponential pitch sweep. The timbre section offers four waveshaper modes, WAV sample-based phase modulation, self-feedback FM, and a 4-pole low-pass filter. An accent input allows external velocity control. Optional 2x oversampling reduces aliasing from the waveshaper and feedback stages.</p>
+    <p style="margin-bottom: 1rem;">Kick drum synthesizer built around a sine oscillator with exponential pitch sweep. The MOD section uses a loaded WAV as the modulation signal in four modes (PM, RM, EXP FM, SYNC). The OUTPUT section has self-feedback FM, a 4-pole low-pass filter, drive and the amplitude decay. An accent input allows external velocity control. The waveform display shows the whole hit at rest and the real output while a hit plays. 2x oversampling is on by default.</p>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Signal Flow</h3>
-    <p style="margin-bottom: 1rem;">Trigger &rarr; Pitch Envelope &rarr; Sine Oscillator (+ Feedback PM + Sample FM) &rarr; 4-pole LPF (Tone) &rarr; Drive (tanh saturation) &rarr; Amplitude Envelope &times; Accent &rarr; Output</p>
+    <p style="margin-bottom: 1rem;">Trigger &rarr; Pitch Envelope &rarr; Sine Oscillator (+ Feedback PM + WAV modulation in PM / RM / EXP FM / SYNC) &rarr; 4-pole LPF &rarr; Drive (tanh saturation) &rarr; Amplitude Envelope &rarr; 2x decimation (when on) &rarr; &times; Accent &rarr; &plusmn;10 V clip &rarr; Output</p>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Synthesis Section (Left Column)</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Panel</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>PITCH</b>: Base oscillator frequency, 20&ndash;200 Hz (default 47 Hz). CV input applies V/Oct scaling.</li>
-    <li><b>SWEEP</b>: Pitch envelope amount added to base frequency, 0&ndash;500 Hz (default 260 Hz). Decays exponentially from trigger. CV input adds &plusmn;50 Hz per volt.</li>
-    <li><b>BEND</b>: Controls how fast the pitch sweep decays. Higher values produce a faster, snappier sweep. Range 0.5&ndash;4.0 (default 0.88). CV input adds &plusmn;0.35 per volt.</li>
-    <li><b>DECAY</b>: Amplitude envelope decay time, 10&ndash;1000 ms (default 136 ms). Exponential decay shape. CV input adds &plusmn;100 ms per volt.</li>
+    <li>Below the title: waveform display across the full panel width. Along its top edge are two dropdowns: the modulation mode (left) and the modulation WAV (right).</li>
+    <li>Left 12HP area: three rows of knobs, each with its zone name (MAIN, MOD, OUTPUT) in large grey letters under the row.</li>
+    <li>MAIN row: FREQ, FREQ AMT, F. DECAY.</li>
+    <li>MOD row: RATIO, MOD AMT, M. DECAY.</li>
+    <li>OUTPUT row, left to right: DRIVE, FEEDBACK, LPF (small knobs) and DECAY (large knob).</li>
+    <li>Right side: all ten CV jacks in two columns, five rows, read left then right in each row: FREQ | FREQ AMT, F. DECAY | RATIO, MOD AMT | M. DECAY, DRIVE | FEEDBACK, LPF | DECAY. Every CV jack has the name of its knob above it.</li>
+    <li>Bottom white area, left / center / right: TRIG, ACCENT, OUT. Their names are in small pink letters inside the white area, above each jack.</li>
+    <li>The modulation mode and Load / Clear Modulation OSC are in the two dropdowns at the top of the waveform display (see Waveform Display and Display Dropdowns); they are not in the right-click menu.</li>
     </ul>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Timbre Section (Right Column)</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Waveform Display</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>FOLD</b>: Post-filter drive intensity, 0&ndash;10 (default 0.3). Below 0.01 the drive is bypassed. Uses tanh saturation with adjustable gain. Labeled DRIVE on the panel. CV input adds &plusmn;1 per volt.</li>
-    <li><b>MODE LED</b>: Click to cycle through four waveshaper types. Right-click to select directly.
-    <ul style="padding-left: 1.5rem; margin-top: 0.3rem;">
-    <li><span style="color: #e3bb0a;">Amber</span> &mdash; <b>PM</b>: Phase Modulation (classic FM synthesis). Modulates oscillator phase for harmonic complexity.</li>
-    <li><span style="color: #e3151a;">Rose</span> &mdash; <b>RM</b>: Ring Modulation. Multiplies signal with a secondary oscillator for metallic timbres.</li>
-    <li><span style="color: #15d121;">Green</span> &mdash; <b>AM</b>: Amplitude Modulation. Modulates signal amplitude for sidebands and tremolo effects.</li>
-    <li><span style="color: #1a21e3;">Blue</span> &mdash; <b>SYNC</b>: Hard Sync. Resets oscillator phase on zero crossings for aggressive harmonic textures.</li>
-    </ul></li>
-    <li><b>SAMPLE</b>: Phase modulation amount from loaded WAV sample, 0&ndash;10 (default 0). The sample is read at the oscillator frequency and its value modulates the sine phase. The FM index follows the pitch envelope, decaying with BEND. Has no effect when no sample is loaded. CV input adds &plusmn;1 per volt.</li>
-    <li><b>LOAD button</b>: Click to open a file dialog for loading a WAV sample. When loaded, displays the scrolling filename. Right-click to clear. The WAV is resampled to a 1024-point table.</li>
-    <li><b>FEEDBACK</b>: Self-feedback phase modulation amount, 0&ndash;1.0 (default 0). Uses the average of the previous two output samples fed back into the oscillator phase, following the Yamaha DX approach. Low values add subtle harmonics; higher values produce chaotic, metallic tones. CV input adds &plusmn;0.1 per volt.</li>
-    <li><b>TONE</b>: Low-pass filter cutoff, mapped logarithmically from 40 Hz to 20 kHz (knob range 0&ndash;10, default 10 = fully open). 4-pole cascaded one-pole filters with tan() frequency warping provide 24 dB/oct rolloff. CV input adds &plusmn;1 per volt.</li>
+    <li><b>Top dropdowns</b>: two dropdowns sit side by side in a band along the top edge of the frame. Left: the modulation mode, showing the full name of the current mode (PHASE MODULATION, RING MODULATION, EXPONENTIAL FM or HARD SYNC); click it to choose one of the four. Right: the loaded WAV's file name (a name too long for the box is shortened in the middle with "..."); with no WAV loaded it shows grey text "NO MODULATION OSC, MOD HAS NO EFFECT", or "NO MODULATION OSC" when the box is too narrow for the full sentence. Click it for Load Modulation OSC / Clear Modulation OSC. Details are in Display Dropdowns below. The waveform is drawn between this band and the ZOOM bar at the bottom.</li>
+    <li><b>At rest</b> (orange, filled shape with outline): one hit calculated from the knob values (CV inputs not included) at 48 kHz. The full length runs until the amplitude envelope reaches -60 dB (6.91 &times; DECAY), at most 7 seconds. The shape is scaled to the peak of the whole hit. It is recalculated when a knob, the Mode, the 2x Oversample setting, the loaded WAV or the ACCENT connection changes. With ACCENT connected it is calculated with 7.87 V (velocity 100 of 127 &times; 10 V); with ACCENT disconnected it has no accent. With ZOOM at the far left the whole hit is shown; otherwise the display shows the hit from 0 ms to the ZOOM visible length.</li>
+    <li><b>While a hit plays</b>: from each trigger until the full length above has passed in real time, the display works as an oscilloscope of the signal actually sent to OUT, including CV inputs and ACCENT. The window starts at an upward zero crossing of the output and is as long as the ZOOM visible length. The height scale is the peak of the calculated hit at full accent; louder parts are cut at the frame. When the hit has finished, the display returns to the rest view.</li>
+    <li><b>ZOOM</b>: thin bar in the time scale band at the bottom of the frame; the time labels are drawn on it and the filled part shows the setting. Press on the bar and drag left / right; the setting follows the pointer position. Far left = whole hit, far right = 20 ms, logarithmic in between; the left edge of the view stays at 0 ms. Double-click the ZOOM bar to return to the whole hit. ZOOM is a display setting only and is not saved in the patch. When the hit is 20 ms or shorter the whole hit is always shown.</li>
+    <li><b>Time scale</b>: vertical grid lines and labels in 1-2-5 steps (ms or s), following the visible length.</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">MAIN Section (First Row)</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>FREQ</b>: Base oscillator frequency, 20&ndash;200 Hz (default 47 Hz). CV input applies V/Oct scaling. Double-clicking the knob resets it to 47 Hz.</li>
+    <li><b>FREQ AMT</b>: Attenuverter for the pitch envelope, -100% to +100% (center = 0). Double-click returns the knob to 0; a newly added module and module Initialize start at about 27%. The pitch envelope is a 0&ndash;10 V signal that starts at 10 V on the trigger and decays exponentially with F. DECAY. The attenuated envelope moves the pitch exponentially at 1 V/Oct: frequency = FREQ &times; 2^(envelope &times; Amt), so +100% starts 10 octaves above FREQ and -100% starts 10 octaves below FREQ, then rises back to FREQ. Negative values give an upward pitch sweep. The frequency is limited to 0.45 &times; the processing rate (sample rate &times; oversampling factor); a downward sweep does not go below 1 Hz (or below FREQ, if FREQ is already under 1 Hz). ACCENT multiplies Amt by 1.0&ndash;1.8 (more depth in either direction). CV input adds &plusmn;10% per volt; knob plus CV is limited to &plusmn;100%. Patches saved with the earlier Hz-based Freq Amt are converted automatically to the same starting frequency.</li>
+    <li><b>F. DECAY</b>: Pitch envelope decay time constant in milliseconds, 3.75 ms to 500 ms, 80 ms at the knob's center position (default 17.05 ms). Higher values produce a longer, slower pitch drop; lower values a faster, snappier one. CV input moves the knob position by 1/10 of its travel per volt (&plusmn;5 V = &plusmn;half the travel; positive voltage = longer), limited to the knob range.</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">MOD Section (Second Row)</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>RATIO</b>: Playback speed of the WAV, 0.25x&ndash;16x of its original speed, logarithmic knob travel (default 1x). The WAV is played at its own sample rate &times; RATIO with linear interpolation, looped, and restarts from its first sample on every trigger. RATIO does not follow FREQ or the pitch envelope. CV input is 1 V/Oct (1 V doubles the ratio), limited to 0.25x&ndash;16x.</li>
+    <li><b>MOD AMT</b>: Modulation depth, 0&ndash;10 (default 0). Depth = MOD AMT / 10 &times; exp(&minus;t / M. DECAY), where t is the time since the trigger. In PM, RM and EXP FM, without a loaded WAV or with MOD AMT at 0.01 or below, there is no modulation and the oscillator is a plain sine (with feedback). In SYNC the hard sync stays on at every MOD AMT, including 0; it needs a loaded WAV. The knob and its CV jack are dimmed when no WAV is loaded, and the knob cannot be turned then. CV input adds &plusmn;1 per volt, limited to 0&ndash;10.</li>
+    <li><b>M. DECAY</b>: Decay time constant of the modulation envelope, 5 ms to 500 ms, 80 ms at the knob's center position (default 136 ms). The modulation envelope restarts at 1 on every trigger and is independent of F. DECAY and DECAY. CV input moves the knob position by 1/10 of its travel per volt (&plusmn;5 V = &plusmn;half the travel; positive voltage = longer), limited to the knob range. Patches from the previous version keep the same time in ms (values under 5 ms become 5 ms).</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">OUTPUT Section (Third Row, Left to Right)</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>DRIVE</b>: Post-filter drive intensity, 0&ndash;10 (default 0.3). Below 0.01 the drive is bypassed. tanh saturation with gain (1 + DRIVE &times; 0.5) &times; accent, divided by tanh(gain) for unity peak level. The parameter tooltip and the CV input name call it Fold. CV input adds &plusmn;1 per volt, limited to 0&ndash;10.</li>
+    <li><b>FEEDBACK</b>: Self-feedback phase modulation amount, 0&ndash;1.0 (default 0). Uses the average of the previous two oscillator samples fed back into the oscillator phase, following the Yamaha DX approach. Low values add subtle harmonics; higher values produce chaotic, metallic tones. CV input adds &plusmn;0.1 per volt, limited to 0&ndash;1.0.</li>
+    <li><b>LPF</b>: Low-pass filter cutoff, mapped logarithmically from 40 Hz to 20 kHz (knob range 0&ndash;10, default 10 = fully open). 4-pole cascaded one-pole filters with tan() frequency warping provide 24 dB/oct rolloff. CV input adds &plusmn;1 per volt, limited to 0&ndash;10.</li>
+    <li><b>DECAY</b>: Amplitude envelope decay time, 10&ndash;1000 ms (default 136 ms). Exponential decay shape. CV input adds &plusmn;100 ms per volt; knob plus CV is limited to 10&ndash;2000 ms.</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Knob Smoothing</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li>The values of all ten knobs are smoothed every sample with a 10 ms one-pole smoother, so turning a knob changes the sound gradually. CV is added after the smoothing and is not smoothed.</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Inputs</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>TRIG</b>: Trigger input. Schmitt trigger detection (0.1V low, 2V high). Resets all envelopes, oscillator phase, and filter state.</li>
-    <li><b>ACCENT</b>: Velocity-style input (0&ndash;10V). Voltage is sampled at the moment of trigger and scaled to 0&ndash;1, then multiplied with the output amplitude. When disconnected, defaults to 1.0 (full level).</li>
-    <li><b>PITCH CV</b>: V/Oct pitch modulation. 1V doubles the frequency.</li>
-    <li><b>SWEEP CV</b>: Sweep amount modulation (&plusmn;50 Hz/V).</li>
-    <li><b>BEND CV</b>: Bend curve modulation (&plusmn;0.35/V).</li>
-    <li><b>DECAY CV</b>: Decay time modulation (&plusmn;100 ms/V).</li>
-    <li><b>FOLD CV</b>: Waveshaper drive modulation (&plusmn;1/V).</li>
-    <li><b>SAMPLE CV</b>: Sample PM amount modulation (&plusmn;1/V).</li>
-    <li><b>FB CV</b>: Feedback amount modulation (&plusmn;0.1/V).</li>
-    <li><b>TONE CV</b>: Filter cutoff modulation (&plusmn;1/V).</li>
+    <li><b>TRIG</b> (bottom, left): Trigger input. Schmitt trigger detection (0.1V low, 2V high). Resets all envelopes, oscillator phase, filter state, the oversampling filter and the WAV playback position.</li>
+    <li><b>ACCENT</b> (bottom, center): Velocity-style input (0&ndash;10V). Voltage is sampled at the moment of trigger. 0 V to 10 V sets output level 0.5&ndash;1.0 (6 dB range), multiplies FREQ AMT by 1.0&ndash;1.8, and multiplies drive gain by 1.0&ndash;1.26. When disconnected, output level is 1.0 with no pitch envelope or drive boost.</li>
+    <li><b>FREQ CV</b>: V/Oct pitch modulation. 1V doubles the frequency.</li>
+    <li><b>FREQ AMT CV</b>: Pitch envelope attenuverter modulation (&plusmn;10%/V, knob plus CV limited to &plusmn;100%).</li>
+    <li><b>F. DECAY CV</b>: Pitch envelope decay modulation (1/10 of the knob travel per volt, positive voltage = longer).</li>
+    <li><b>DECAY CV</b>: Decay time modulation (&plusmn;100 ms/V, knob plus CV limited to 10&ndash;2000 ms).</li>
+    <li><b>DRIVE CV</b> (named Fold CV): Drive modulation (&plusmn;1/V).</li>
+    <li><b>MOD AMT CV</b>: Modulation depth (&plusmn;1/V).</li>
+    <li><b>RATIO CV</b>: WAV playback ratio, 1 V/Oct (1 V doubles the ratio).</li>
+    <li><b>M. DECAY CV</b>: Modulation envelope decay (1/10 of the knob travel per volt, positive voltage = longer).</li>
+    <li><b>FEEDBACK CV</b>: Feedback amount modulation (&plusmn;0.1/V).</li>
+    <li><b>LPF CV</b>: Filter cutoff modulation (&plusmn;1/V).</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Output</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>OUT</b>: Kick drum audio output (&plusmn;5V peak).</li>
+    <li><b>OUT</b> (bottom, right): Kick drum audio output (&plusmn;10V peak, hard-clipped at &plusmn;10V).</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Display Dropdowns</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Modulation OSC dropdown</b> (top right of the waveform display): shows the loaded file name; with no WAV loaded it shows grey text "NO MODULATION OSC, MOD HAS NO EFFECT" (or "NO MODULATION OSC" when the box is too narrow). Click it to open a menu headed MODULATION OSC. <b>Load Modulation OSC</b> opens a file dialog (16-bit or 24-bit WAV, first channel, whole file at its own sample rate). The WAV is peak normalized to &plusmn;1. <b>Clear Modulation OSC</b> removes it; it is greyed out and cannot be chosen when no WAV is loaded. The WAV samples are saved inside the patch file (patch storage) and the sample rate in the patch, so the patch reopens without the original file. Presets and copy / paste carry only a 2048-point table made from the start of the WAV; there that table is used as the modulation signal. Patches from earlier versions have no stored sample rate; 48 kHz is used for them.</li>
+    <li><b>Mode dropdown</b> (top left of the waveform display): shows the full name of the current mode. Click it to open a menu headed MODE with the four full names; the current one is checked. Selects how the WAV acts on the oscillator (default PHASE MODULATION). m = WAV value (&minus;1 to +1), d = depth (MOD AMT section). <b>PHASE MODULATION (PM)</b>: sin(2&pi; &times; phase + feedback + 4&pi; &times; d &times; m), phase modulation with index up to 4&pi;. <b>RING MODULATION (RM)</b>: oscillator &times; ((1 &minus; d) + d &times; m); at full depth this is pure ring modulation. <b>EXPONENTIAL FM (EXP FM)</b>: oscillator frequency &times; 2^(5 &times; d &times; m), i.e. the WAV as &plusmn;5 V audio into a 1 V/Oct input, scaled by d. <b>HARD SYNC (SYNC)</b>: hard sync; the oscillator phase restarts at 0 at every upward zero crossing of the WAV, placed between samples at the crossing time. The oscillator frequency is multiplied by 2^(10 &times; d), up to 10 octaves at the start of the hit and falling with M. DECAY; the output is the oscillator only. SYNC syncs at MOD AMT 0 too, as long as a WAV is loaded. In every mode the oscillator frequency is limited to 0.45 &times; the processing rate. Patches saved with the removed AM mode load as RM.</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Right-Click Menu</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>2x Oversample</b>: Toggle 2x oversampling. When enabled, the DSP core runs at double the sample rate and is downsampled via SST HalfRateFilter. Reduces aliasing from waveshaping and feedback at the cost of higher CPU usage.</li>
+    <li><b>2x Oversample</b>: Toggle 2x oversampling (on by default). When enabled, the sound is calculated at twice the sample rate and brought back to the sample rate with a halfband filter. The output level is the same with and without oversampling. Reduces aliasing from the pitch sweep, modulation, feedback and drive at the cost of higher CPU usage.</li>
     <li><b>Panel theme and contrast</b>: Standard MADZINE theme settings.</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Technical Specifications</h3>
     <ul style="padding-left: 1.5rem;">
-    <li>Module width: 8HP</li>
-    <li>Oscillator: Sine with phase modulation</li>
-    <li>Pitch range: 20&ndash;200 Hz base, up to 700 Hz with sweep</li>
-    <li>Waveshaper: 4 selectable transfer functions</li>
+    <li>Module width: 16HP</li>
+    <li>Oscillator: Sine with feedback phase modulation</li>
+    <li>Pitch range: 20&ndash;200 Hz base; pitch envelope up to &plusmn;10 octaves (1 V/Oct), limited to 0.45 &times; processing rate, 1 Hz minimum</li>
+    <li>Modulation modes: PM, RM, EXP FM, SYNC</li>
+    <li>Modulation signal: loaded WAV at its own sample rate &times; RATIO (0.25x&ndash;16x), linear interpolation, looped</li>
     <li>Filter: 4-pole 24 dB/oct LPF (40 Hz&ndash;20 kHz)</li>
-    <li>Sample table: 1024 points, linear interpolation</li>
-    <li>Oversampling: 1x or 2x (block size 8)</li>
-    <li>Output level: &plusmn;5V peak</li>
+    <li>Knob smoothing: one-pole, 10 ms, per sample</li>
+    <li>Oversampling: 1x or 2x (default 2x), halfband decimation filter</li>
+    <li>Output level: &plusmn;10V peak</li>
     <li>Trigger threshold: 0.1V low / 2V high</li>
     <li>Processing: 32-bit floating point</li>
-    <li><b>FM Mode</b>: FM interaction mode selector. Click to cycle through 4 modes: PM (phase modulation), RM (ring modulation), AM (amplitude modulation), SYNC (hard sync).</li>
     </ul>
   zh: |-
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">概述</h3>
-    <p style="margin-bottom: 1rem;">以 Sine Oscillator 搭配指數 Pitch Sweep 為核心的 Kick Drum Synthesizer。音色區提供四種 Waveshaper 模式、WAV Sample Phase Modulation、Self-feedback FM 與 4-pole Low-pass Filter。Accent 輸入可由外部控制力度。選配的 2x Oversampling 可減少 Waveshaper 與 Feedback 階段的混疊。</p>
+    <p style="margin-bottom: 1rem;">以 Sine Oscillator 搭配指數 Pitch Sweep 為核心的 Kick Drum Synthesizer。MOD 區以載入的 WAV 作為調變訊號，有四種模式（PM、RM、EXP FM、SYNC）。OUTPUT 區有 Self-feedback FM、4-pole Low-pass Filter、Drive 與振幅 Decay。Accent 輸入可由外部控制力度。波形顯示平常顯示整段波形，播放中顯示實際輸出。2x Oversampling 預設開啟。</p>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">訊號流程</h3>
-    <p style="margin-bottom: 1rem;">Trigger &rarr; Pitch Envelope &rarr; Sine Oscillator（+ Feedback PM + Sample FM）&rarr; 4-pole LPF（Tone）&rarr; Drive（tanh saturation）&rarr; Amplitude Envelope &times; Accent &rarr; Output</p>
+    <p style="margin-bottom: 1rem;">Trigger &rarr; Pitch Envelope &rarr; Sine Oscillator（+ Feedback PM + WAV 調變 PM / RM / EXP FM / SYNC）&rarr; 4-pole LPF &rarr; Drive（tanh saturation）&rarr; Amplitude Envelope &rarr; 2x 降採樣（開啟時）&rarr; &times; Accent &rarr; &plusmn;10 V 削波 &rarr; Output</p>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">合成區（左欄）</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">面板</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>PITCH</b>: Oscillator 基頻，20&ndash;200 Hz（預設 47 Hz）。CV 輸入以 V/Oct 方式縮放。</li>
-    <li><b>SWEEP</b>: 加至基頻的 Pitch Envelope 量，0&ndash;500 Hz（預設 260 Hz）。從 Trigger 起指數衰減。CV 輸入每伏特 &plusmn;50 Hz。</li>
-    <li><b>BEND</b>: 控制 Pitch Sweep 衰減速度。數值越高衰減越快。範圍 0.5&ndash;4.0（預設 0.88）。CV 輸入每伏特 &plusmn;0.35。</li>
-    <li><b>DECAY</b>: 振幅 Envelope Decay 時間，10&ndash;1000 ms（預設 136 ms）。指數 Decay 形狀。CV 輸入每伏特 &plusmn;100 ms。</li>
+    <li>標題下方：波形顯示區，橫跨整個面板寬度。框內上緣有兩個下拉選單：調變模式（左）與調變 WAV（右）。</li>
+    <li>左側 12HP 區：三列旋鈕，每列下方以灰色大字標示區名（MAIN、MOD、OUTPUT）。</li>
+    <li>MAIN 列：FREQ、FREQ AMT、F. DECAY。</li>
+    <li>MOD 列：RATIO、MOD AMT、M. DECAY。</li>
+    <li>OUTPUT 列由左到右：DRIVE、FEEDBACK、LPF（小旋鈕）與 DECAY（大旋鈕）。</li>
+    <li>右側：十個 CV 孔全部排成兩直排、五列，每列先左後右：FREQ｜FREQ AMT、F. DECAY｜RATIO、MOD AMT｜M. DECAY、DRIVE｜FEEDBACK、LPF｜DECAY。每個 CV 孔上方標有對應旋鈕的名稱。</li>
+    <li>底部白色區左、中、右：TRIG、ACCENT、OUT。名稱以粉紅小字標在白色區內、各孔上方。</li>
+    <li>調變模式與 Load／Clear Modulation OSC 在波形顯示框上緣的兩個下拉選單（見「波形顯示」與「顯示框下拉選單」），右鍵選單裡沒有這些項目。</li>
     </ul>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">音色區（右欄）</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">波形顯示</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>FOLD</b>: Post-filter Drive 強度，0&ndash;10（預設 0.3）。低於 0.01 時 Drive 被旁通。使用可調增益的 tanh Saturation。面板標籤為 DRIVE。CV 輸入每伏特 &plusmn;1。</li>
-    <li><b>MODE LED</b>: 點按循環切換四種 Waveshaper 類型。右鍵可直接選擇。
-    <ul style="padding-left: 1.5rem; margin-top: 0.3rem;">
-    <li><span style="color: #e3bb0a;">琥珀色</span> &mdash; <b>PM</b>: Phase Modulation（經典 FM 合成）。調變 Oscillator 相位產生豐富 Harmonic。</li>
-    <li><span style="color: #e3151a;">玫瑰色</span> &mdash; <b>RM</b>: Ring Modulation。與次要 Oscillator 相乘產生金屬質感音色。</li>
-    <li><span style="color: #15d121;">綠色</span> &mdash; <b>AM</b>: Amplitude Modulation。調變訊號振幅產生邊帶與顫音效果。</li>
-    <li><span style="color: #1a21e3;">藍色</span> &mdash; <b>SYNC</b>: Hard Sync。於零交越點重置 Oscillator 相位，產生激進 Harmonic 質感。</li>
-    </ul></li>
-    <li><b>SAMPLE</b>: 載入 WAV Sample 的 Phase Modulation 量，0&ndash;10（預設 0）。Sample 以 Oscillator 頻率讀取，其值調變 Sine Phase。FM Index 跟隨 Pitch Envelope，隨 BEND 衰減。未載入 Sample 時無效果。CV 輸入每伏特 &plusmn;1。</li>
-    <li><b>LOAD button</b>: 點按開啟檔案對話框載入 WAV Sample。載入後顯示捲動檔案名稱。右鍵清除。WAV 被重新取樣為 1024 點 Table。</li>
-    <li><b>FEEDBACK</b>: Self-feedback Phase Modulation 量，0&ndash;1.0（預設 0）。使用前兩個輸出 Sample 的平均值回饋至 Oscillator 相位，遵循 Yamaha DX 方式。低值加入微妙 Harmonic；高值產生混沌的金屬音色。CV 輸入每伏特 &plusmn;0.1。</li>
-    <li><b>TONE</b>: Low-pass Filter 截止頻率，對數映射從 40 Hz 至 20 kHz（旋鈕範圍 0&ndash;10，預設 10 = 全開）。4-pole 串接 One-pole Filter 含 tan() 頻率 Warping，提供 24 dB/oct Rolloff。CV 輸入每伏特 &plusmn;1。</li>
+    <li><b>上緣下拉選單</b>：框內上緣的一條帶狀區並排兩個下拉選單。左：調變模式，顯示目前模式的全名（PHASE MODULATION、RING MODULATION、EXPONENTIAL FM 或 HARD SYNC），點一下從四個中選一個。右：已載入 WAV 的檔名（太長放不下時中間以「...」省略）；未載入 WAV 時顯示灰字「NO MODULATION OSC, MOD HAS NO EFFECT」，框寬放不下整句時只顯示「NO MODULATION OSC」。點一下出現 Load Modulation OSC／Clear Modulation OSC。詳見下方「顯示框下拉選單」。波形畫在這條帶狀區與底部 ZOOM 細條之間。</li>
+    <li><b>平常</b>（橘色，填滿形狀加外框）：以旋鈕值（不含 CV 輸入）在 48 kHz 計算出的一下 kick。完整長度到振幅包絡衰減至 -60 dB 為止（6.91 &times; DECAY），最長 7 秒。形狀以整段的峰值縮放。旋鈕、Mode、2x Oversample 設定、載入的 WAV 或 ACCENT 接線有變動時重新計算。ACCENT 有接線時以 7.87 V 計算（力度 100 / 127 &times; 10 V）；ACCENT 未接線時不含 Accent。ZOOM 在最左時顯示整段；其他位置顯示從 0 ms 到 ZOOM 可見長度的部分。</li>
+    <li><b>播放中</b>：每次 Trigger 起，到上述完整長度的實際時間經過為止，顯示區以示波器方式畫出實際送到 OUT 的訊號，包含 CV 輸入與 ACCENT。視窗起點為輸出往上的過零點，長度等於 ZOOM 可見長度。高度刻度以計算出的一下 kick 在 Accent 全開時的峰值為準，超出的部分在框邊截掉。播完後回到平常的顯示。</li>
+    <li><b>ZOOM</b>：框內底部時間刻度帶裡的細條，時間標示畫在細條上，填滿的部分表示設定值。在細條上按住左右拖曳，設定值跟著游標位置。最左 = 整段，最右 = 20 ms，中間為對數；顯示的左端固定在 0 ms。在 ZOOM 細條點兩下回到整段。ZOOM 只是顯示設定，不存進 Patch。一下 kick 在 20 ms 以下時永遠顯示整段。</li>
+    <li><b>時間刻度</b>：直向格線與標示，間隔為 1-2-5 級距（ms 或 s），跟著可見長度變化。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">MAIN 區（第一列）</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>FREQ</b>: Oscillator 基頻，20&ndash;200 Hz（預設 47 Hz）。CV 輸入以 V/Oct 方式縮放。在旋鈕上點兩下回到 47 Hz。</li>
+    <li><b>FREQ AMT</b>: Pitch Envelope 的正負衰減器（Attenuverter），-100% 到 +100%（中間位置 = 0）。雙擊旋鈕回到 0；新放入的模組與模組 Initialize 時初始值約 27%。Pitch Envelope 是 0&ndash;10 V 的訊號，Trigger 時從 10 V 開始，依 F. DECAY 指數衰減。經衰減後的包絡以 1 V/Oct 指數方式改變音高：頻率 = FREQ &times; 2^(包絡 &times; Amt)，+100% 時起點比 FREQ 高 10 個八度；-100% 時起點比 FREQ 低 10 個八度，再往上回到 FREQ。負值得到往上的音高掃動。頻率上限為處理取樣率（Sample Rate &times; Oversampling 倍率）的 0.45 倍；往下掃動時不低於 1 Hz（FREQ 本身已低於 1 Hz 時以 FREQ 為下限）。ACCENT 將 Amt 乘以 1.0&ndash;1.8（正負方向都放大幅度）。CV 輸入每伏特 &plusmn;10%，旋鈕加 CV 限制在 &plusmn;100%。以舊版 Hz 單位 Freq Amt 儲存的 Patch 載入時自動換算為相同的起點頻率。</li>
+    <li><b>F. DECAY</b>: Pitch Envelope 衰減時間常數，單位毫秒，3.75 ms 到 500 ms，旋鈕正中間為 80 ms（預設 17.05 ms）。數值越大音高下降越長越慢；數值越小越快越緊。CV 輸入每伏特移動旋鈕行程的十分之一（&plusmn;5 V = &plusmn;半個行程；正電壓 = 更長），不超出旋鈕範圍。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">MOD 區（第二列）</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>RATIO</b>: WAV 的播放速度，原速的 0.25x&ndash;16x，旋鈕行程為對數（預設 1x）。WAV 以自身取樣率 &times; RATIO 播放，線性插值，循環，每次 Trigger 從第一個取樣重新開始。RATIO 不跟隨 FREQ 或 Pitch Envelope。CV 輸入為 1 V/Oct（1V 使倍率加倍），限制在 0.25x&ndash;16x。</li>
+    <li><b>MOD AMT</b>: 調變深度，0&ndash;10（預設 0）。深度 = MOD AMT / 10 &times; exp(&minus;t / M. DECAY)，t 為 Trigger 後經過的時間。PM、RM、EXP FM 模式下，未載入 WAV 或 MOD AMT 在 0.01 以下時沒有調變，Oscillator 為單純的 Sine（含 Feedback）。SYNC 模式下 MOD AMT 為任何值（包括 0）都維持硬同步，需已載入 WAV。未載入 WAV 時旋鈕與其 CV 孔變暗，旋鈕無法轉動。CV 輸入每伏特 &plusmn;1，限制在 0&ndash;10。</li>
+    <li><b>M. DECAY</b>: 調變包絡的衰減時間常數，5 ms 到 500 ms，旋鈕正中間為 80 ms（預設 136 ms）。每次 Trigger 從 1 重新開始，與 F. DECAY 及 DECAY 互相獨立。CV 輸入每伏特移動旋鈕行程的十分之一（&plusmn;5 V = &plusmn;半個行程；正電壓 = 更長），不超出旋鈕範圍。上一版的 Patch 載入時保持相同的 ms 值（低於 5 ms 的變成 5 ms）。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">OUTPUT 區（第三列，由左到右）</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>DRIVE</b>: Post-filter Drive 強度，0&ndash;10（預設 0.3）。低於 0.01 時 Drive 被旁通。tanh Saturation，增益 = (1 + DRIVE &times; 0.5) &times; Accent，再除以 tanh(增益) 使峰值維持單位電平。參數提示與 CV 輸入名稱稱為 Fold。CV 輸入每伏特 &plusmn;1，限制在 0&ndash;10。</li>
+    <li><b>FEEDBACK</b>: Self-feedback Phase Modulation 量，0&ndash;1.0（預設 0）。使用 Oscillator 前兩個 Sample 的平均值回饋至 Oscillator 相位，遵循 Yamaha DX 方式。低值加入微妙 Harmonic；高值產生混沌的金屬音色。CV 輸入每伏特 &plusmn;0.1，限制在 0&ndash;1.0。</li>
+    <li><b>LPF</b>: Low-pass Filter 截止頻率，對數映射從 40 Hz 至 20 kHz（旋鈕範圍 0&ndash;10，預設 10 = 全開）。4-pole 串接 One-pole Filter 含 tan() 頻率 Warping，提供 24 dB/oct Rolloff。CV 輸入每伏特 &plusmn;1，限制在 0&ndash;10。</li>
+    <li><b>DECAY</b>: 振幅 Envelope Decay 時間，10&ndash;1000 ms（預設 136 ms）。指數 Decay 形狀。CV 輸入每伏特 &plusmn;100 ms，旋鈕加 CV 限制在 10&ndash;2000 ms。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">旋鈕平滑</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li>十個旋鈕的值每個取樣都經過 10 ms 的一階平滑，轉動旋鈕時聲音逐漸變化。CV 在平滑之後才加上，本身不平滑。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">輸入</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>TRIG</b>: Trigger 輸入。Schmitt Trigger 偵測（0.1V 低、2V 高）。重置所有 Envelope、Oscillator 相位與 Filter 狀態。</li>
-    <li><b>ACCENT</b>: Velocity 風格輸入（0&ndash;10V）。Trigger 瞬間取樣電壓，縮放至 0&ndash;1 後乘以輸出振幅。未連接時預設 1.0（全音量）。</li>
-    <li><b>PITCH CV</b>: V/Oct Pitch 調變。1V 使頻率加倍。</li>
-    <li><b>SWEEP CV</b>: Sweep 量調變（&plusmn;50 Hz/V）。</li>
-    <li><b>BEND CV</b>: Bend 曲線調變（&plusmn;0.35/V）。</li>
-    <li><b>DECAY CV</b>: Decay 時間調變（&plusmn;100 ms/V）。</li>
-    <li><b>FOLD CV</b>: Waveshaper Drive 調變（&plusmn;1/V）。</li>
-    <li><b>SAMPLE CV</b>: Sample PM 量調變（&plusmn;1/V）。</li>
-    <li><b>FB CV</b>: Feedback 量調變（&plusmn;0.1/V）。</li>
-    <li><b>TONE CV</b>: Filter 截止頻率調變（&plusmn;1/V）。</li>
+    <li><b>TRIG</b>（底部左）：Trigger 輸入。Schmitt Trigger 偵測（0.1V 低、2V 高）。重置所有 Envelope、Oscillator 相位、Filter 狀態、Oversampling 濾波器與 WAV 播放位置。</li>
+    <li><b>ACCENT</b>（底部中）：Velocity 風格輸入（0&ndash;10V）。Trigger 瞬間取樣電壓。0 V 到 10 V 使輸出音量 0.5&ndash;1.0（6 dB 範圍）、FREQ AMT 乘以 1.0&ndash;1.8、Drive 增益乘以 1.0&ndash;1.26。未連接時輸出音量 1.0，Pitch Envelope 與 Drive 不加乘。</li>
+    <li><b>FREQ CV</b>: V/Oct Pitch 調變。1V 使頻率加倍。</li>
+    <li><b>FREQ AMT CV</b>: Pitch Envelope 正負衰減器調變（&plusmn;10%/V，旋鈕加 CV 限制在 &plusmn;100%）。</li>
+    <li><b>F. DECAY CV</b>: Pitch Envelope 衰減時間調變（每伏特旋鈕行程十分之一，正電壓 = 更長）。</li>
+    <li><b>DECAY CV</b>: Decay 時間調變（&plusmn;100 ms/V，旋鈕加 CV 限制在 10&ndash;2000 ms）。</li>
+    <li><b>DRIVE CV</b>（名稱為 Fold CV）：Drive 調變（&plusmn;1/V）。</li>
+    <li><b>MOD AMT CV</b>: 調變深度（&plusmn;1/V）。</li>
+    <li><b>RATIO CV</b>: WAV 播放倍率，1 V/Oct（1V 使倍率加倍）。</li>
+    <li><b>M. DECAY CV</b>: 調變包絡衰減時間（每伏特旋鈕行程十分之一，正電壓 = 更長）。</li>
+    <li><b>FEEDBACK CV</b>: Feedback 量調變（&plusmn;0.1/V）。</li>
+    <li><b>LPF CV</b>: Filter 截止頻率調變（&plusmn;1/V）。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">輸出</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>OUT</b>: Kick Drum Audio 輸出（&plusmn;5V Peak）。</li>
+    <li><b>OUT</b>（底部右）：Kick Drum Audio 輸出（&plusmn;10V Peak，超過 &plusmn;10V 硬削波）。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">顯示框下拉選單</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Modulation OSC 下拉選單</b>（波形顯示框上緣右側）：顯示已載入的檔名；未載入 WAV 時顯示灰字「NO MODULATION OSC, MOD HAS NO EFFECT」（框寬不夠時為「NO MODULATION OSC」）。點一下開啟標題為 MODULATION OSC 的選單。<b>Load Modulation OSC</b> 開啟檔案對話框（16-bit 或 24-bit WAV，取第一聲道，整個檔案，保留其取樣率）。WAV 以峰值正規化到 &plusmn;1。<b>Clear Modulation OSC</b> 將其移除；未載入 WAV 時此項變灰，無法選取。WAV 取樣存進 Patch 檔內（Patch Storage），取樣率存進 Patch，重開 Patch 不需原始檔。Preset 與複製貼上只帶一張由 WAV 開頭做成的 2048 點 Table，此時以該 Table 作為調變訊號。舊版 Patch 沒有存取樣率，載入時以 48 kHz 計。</li>
+    <li><b>模式下拉選單</b>（波形顯示框上緣左側）：顯示目前模式的全名。點一下開啟標題為 MODE 的選單，列出四個全名，目前的模式打勾。選擇 WAV 作用在 Oscillator 的方式（預設 PHASE MODULATION）。m = WAV 的值（&minus;1 到 +1），d = 深度（見 MOD AMT）。<b>PHASE MODULATION（PM）</b>：sin(2&pi; &times; 相位 + Feedback + 4&pi; &times; d &times; m)，相位調變，Index 最大 4&pi;。<b>RING MODULATION（RM）</b>：Oscillator &times; ((1 &minus; d) + d &times; m)，深度最大時為純 Ring Modulation。<b>EXPONENTIAL FM（EXP FM）</b>：Oscillator 頻率 &times; 2^(5 &times; d &times; m)，等於把 WAV 當成 &plusmn;5 V 音訊送進 1 V/Oct 輸入，再乘以 d。<b>HARD SYNC（SYNC）</b>：硬同步；WAV 每次往上過零時 Oscillator 相位從 0 重新開始，重新開始的時間點落在取樣之間的實際過零時刻。Oscillator 頻率乘以 2^(10 &times; d)，Trigger 時最多高 10 個八度，隨 M. DECAY 下降；輸出只有 Oscillator。只要已載入 WAV，MOD AMT 為 0 時 SYNC 也會同步。所有模式的 Oscillator 頻率上限為處理取樣率的 0.45 倍。以已移除的 AM 模式儲存的 Patch 載入時變成 RM。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">右鍵選單</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>2x Oversample</b>: 切換 2x Oversampling。啟用時 DSP 核心以雙倍 Sample Rate 運行，透過 SST HalfRateFilter 降採樣。減少 Waveshaping 與 Feedback 的混疊，CPU 使用量較高。</li>
+    <li><b>2x Oversample</b>: 切換 2x Oversampling（預設開啟）。啟用時聲音以兩倍 Sample Rate 計算，再以 Halfband 濾波器降回原取樣率。開與關的輸出音量相同。減少 Pitch Sweep、調變、Feedback 與 Drive 產生的混疊，CPU 使用量較高。</li>
     <li><b>Panel theme and contrast</b>: 標準 MADZINE 主題設定。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">技術規格</h3>
     <ul style="padding-left: 1.5rem;">
-    <li>模組寬度: 8HP</li>
-    <li>Oscillator: 含 Phase Modulation 的 Sine</li>
-    <li>Pitch 範圍: 基頻 20&ndash;200 Hz，含 Sweep 最高 700 Hz</li>
-    <li>Waveshaper: 4 種可選 Transfer Function</li>
+    <li>模組寬度: 16HP</li>
+    <li>Oscillator: 含 Feedback Phase Modulation 的 Sine</li>
+    <li>Pitch 範圍: 基頻 20&ndash;200 Hz；Pitch Envelope 最多 ±10 個八度（1 V/Oct），上限為處理取樣率的 0.45 倍，下限 1 Hz</li>
+    <li>調變模式: PM、RM、EXP FM、SYNC</li>
+    <li>調變訊號: 載入的 WAV，以自身取樣率 &times; RATIO（0.25x&ndash;16x）播放，線性插值，循環</li>
     <li>Filter: 4-pole 24 dB/oct LPF（40 Hz&ndash;20 kHz）</li>
-    <li>Sample Table: 1024 點，線性插值</li>
-    <li>Oversampling: 1x 或 2x（Block Size 8）</li>
-    <li>輸出電平: &plusmn;5V Peak</li>
+    <li>旋鈕平滑: 一階，10 ms，每取樣</li>
+    <li>Oversampling: 1x 或 2x（預設 2x），Halfband 降採樣濾波器</li>
+    <li>輸出電平: &plusmn;10V Peak</li>
     <li>Trigger 閾值: 0.1V 低 / 2V 高</li>
     <li>處理: 32-bit 浮點數</li>
-    <li><b>FM Mode</b>: FM 交互模式選擇器。點擊循環 4 種模式：PM（相位調變）、RM（環形調變）、AM（振幅調變）、SYNC（硬同步）。</li>
     </ul>
   ja: |-
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">概要</h3>
-    <p style="margin-bottom: 1rem;">指数ピッチスイープ付きサインオシレーターを核とするキックドラムシンセサイザー。ティンバーセクションは4種のウェーブシェイパーモード、WAVサンプルベース位相変調、セルフフィードバックFM、4ポールローパスフィルターを提供。アクセント入力で外部からベロシティ制御が可能。オプションの2xオーバーサンプリングでウェーブシェイパーとフィードバック段のエイリアシングを低減。</p>
+    <p style="margin-bottom: 1rem;">指数ピッチスイープ付きサインオシレーターを核とするキックドラムシンセサイザー。MODセクションは読み込んだWAVをモジュレーション信号として4モード（PM、RM、EXP FM、SYNC）で使用。OUTPUTセクションはセルフフィードバックFM、4ポールローパスフィルター、ドライブ、振幅ディケイ。アクセント入力で外部からベロシティ制御が可能。波形表示は通常は1打全体、再生中は実際の出力を表示。2xオーバーサンプリングはデフォルトでオン。</p>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">信号フロー</h3>
-    <p style="margin-bottom: 1rem;">トリガー &rarr; ピッチエンベロープ &rarr; サインオシレーター（+ フィードバックPM + サンプルFM）&rarr; 4ポールLPF（Tone）&rarr; ドライブ（tanhサチュレーション）&rarr; 振幅エンベロープ &times; アクセント &rarr; 出力</p>
+    <p style="margin-bottom: 1rem;">トリガー &rarr; ピッチエンベロープ &rarr; サインオシレーター（+ フィードバックPM + WAVモジュレーション PM / RM / EXP FM / SYNC）&rarr; 4ポールLPF &rarr; ドライブ（tanhサチュレーション）&rarr; 振幅エンベロープ &rarr; 2x間引き（オン時）&rarr; &times; アクセント &rarr; &plusmn;10 Vクリップ &rarr; 出力</p>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">合成セクション（左列）</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">パネル</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>PITCH</b>: オシレーター基本周波数、20&ndash;200 Hz（デフォルト47 Hz）。CV入力はV/Octスケーリング。</li>
-    <li><b>SWEEP</b>: 基本周波数に加算されるピッチエンベロープ量、0&ndash;500 Hz（デフォルト260 Hz）。トリガーから指数減衰。CV入力は1Vあたり&plusmn;50 Hz。</li>
-    <li><b>BEND</b>: ピッチスイープの減衰速度を制御。高い値ほど速くシャープなスイープ。範囲0.5&ndash;4.0（デフォルト0.88）。CV入力は1Vあたり&plusmn;0.35。</li>
-    <li><b>DECAY</b>: 振幅エンベロープディケイ時間、10&ndash;1000 ms（デフォルト136 ms）。指数ディケイ形状。CV入力は1Vあたり&plusmn;100 ms。</li>
+    <li>タイトルの下：パネル全幅の波形表示エリア。枠内の上端に2つのドロップダウン：モジュレーションモード（左）とモジュレーションWAV（右）。</li>
+    <li>左側12HPエリア：3列のノブ。各列の下にグレーの大きな文字でゾーン名（MAIN、MOD、OUTPUT）を表示。</li>
+    <li>MAIN列：FREQ、FREQ AMT、F. DECAY。</li>
+    <li>MOD列：RATIO、MOD AMT、M. DECAY。</li>
+    <li>OUTPUT列（左から右）：DRIVE、FEEDBACK、LPF（小ノブ）とDECAY（大ノブ）。</li>
+    <li>右側：10個のCVジャックすべてを2列・5段に配置、各段は左、右の順：FREQ｜FREQ AMT、F. DECAY｜RATIO、MOD AMT｜M. DECAY、DRIVE｜FEEDBACK、LPF｜DECAY。各CVジャックの上に対応するノブの名前を表示。</li>
+    <li>下部の白いエリア（左・中央・右）：TRIG、ACCENT、OUT。名前は白いエリア内、各ジャックの上にピンクの小さな文字で表示。</li>
+    <li>モジュレーションモードとLoad／Clear Modulation OSCは波形表示枠の上端にある2つのドロップダウンにある（「波形表示」と「表示枠のドロップダウン」を参照）。右クリックメニューにはない。</li>
     </ul>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">ティンバーセクション（右列）</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">波形表示</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>FOLD</b>: ポストフィルタードライブ強度、0&ndash;10（デフォルト0.3）。0.01未満でドライブはバイパス。調整可能ゲインのtanhサチュレーションを使用。パネル上のラベルはDRIVE。CV入力は1Vあたり&plusmn;1。</li>
-    <li><b>MODE LED</b>: クリックで4種のウェーブシェイパータイプを順次切替。右クリックで直接選択。
-    <ul style="padding-left: 1.5rem; margin-top: 0.3rem;">
-    <li><span style="color: #e3bb0a;">アンバー</span> &mdash; <b>PM</b>: Phase Modulation（クラシックFM合成）。オシレーター位相を変調しハーモニックの複雑さを生成。</li>
-    <li><span style="color: #e3151a;">ローズ</span> &mdash; <b>RM</b>: Ring Modulation。信号を副オシレーターと乗算しメタリックな音色を生成。</li>
-    <li><span style="color: #15d121;">グリーン</span> &mdash; <b>AM</b>: Amplitude Modulation。信号振幅を変調しサイドバンドとトレモロ効果を生成。</li>
-    <li><span style="color: #1a21e3;">ブルー</span> &mdash; <b>SYNC</b>: Hard Sync。ゼロクロッシングでオシレーター位相をリセットしアグレッシブなハーモニックテクスチャを生成。</li>
-    </ul></li>
-    <li><b>SAMPLE</b>: 読み込んだWAVサンプルからの位相変調量、0&ndash;10（デフォルト0）。サンプルはオシレーター周波数で読み取り、その値でサイン位相を変調。FMインデックスはピッチエンベロープに追従し、BENDに従い減衰。サンプル未読み込み時は効果なし。CV入力は1Vあたり&plusmn;1。</li>
-    <li><b>LOAD button</b>: クリックでWAVサンプル読み込みダイアログを開く。読み込み後はスクロールファイル名を表示。右クリックでクリア。WAVは1024ポイントテーブルにリサンプリング。</li>
-    <li><b>FEEDBACK</b>: セルフフィードバック位相変調量、0&ndash;1.0（デフォルト0）。前2サンプルの出力平均をオシレーター位相にフィードバック（ヤマハDX方式）。低値は微妙なハーモニクスを追加、高値はカオスで金属的な音色を生成。CV入力は1Vあたり&plusmn;0.1。</li>
-    <li><b>TONE</b>: ローパスフィルターカットオフ、40 Hz&ndash;20 kHzの対数マッピング（ノブ範囲0&ndash;10、デフォルト10 = 全開）。tan()周波数ワーピング付き4ポールカスケードワンポールフィルターで24 dB/octロールオフ。CV入力は1Vあたり&plusmn;1。</li>
+    <li><b>上端のドロップダウン</b>：枠内上端の帯に2つのドロップダウンが並ぶ。左：モジュレーションモード、現在のモードの正式名（PHASE MODULATION、RING MODULATION、EXPONENTIAL FM、HARD SYNC）を表示し、クリックで4つから1つを選ぶ。右：読み込んだWAVのファイル名（長すぎる名前は中央を「...」で省略）。WAV未読み込み時はグレーの文字で「NO MODULATION OSC, MOD HAS NO EFFECT」、枠の幅に収まらない場合は「NO MODULATION OSC」を表示。クリックでLoad Modulation OSC／Clear Modulation OSC。詳細は下の「表示枠のドロップダウン」を参照。波形はこの帯と下部のZOOMバーの間に描かれる。</li>
+    <li><b>通常時</b>（オレンジ、塗りつぶし形状と輪郭線）：ノブの値（CV入力を含まない）から48 kHzで計算した1打分のキック。全長は振幅エンベロープが-60 dBに達するまで（6.91 &times; DECAY）、最長7秒。形状は1打全体のピークでスケーリング。ノブ、Mode、2x Oversample設定、読み込んだWAV、ACCENTの接続が変わると再計算。ACCENT接続時は7.87 V（ベロシティ100 / 127 &times; 10 V）で計算、ACCENT未接続時はアクセントなし。ZOOMが左端のときは1打全体、それ以外は0 msからZOOMの表示長までを表示。</li>
+    <li><b>再生中</b>：トリガーから上記の全長が実時間で経過するまで、OUTに実際に送られる信号（CV入力とACCENTを含む）をオシロスコープとして表示。ウィンドウの開始点は出力の上向きゼロクロス、長さはZOOMの表示長。高さの基準は計算した1打のアクセント最大時のピーク、超えた部分は枠で切れる。再生が終わると通常の表示に戻る。</li>
+    <li><b>ZOOM</b>：枠内下部の時間目盛り帯にある細いバー。時間ラベルはバーの上に描かれ、塗られた部分が設定値を示す。バーを押して左右にドラッグすると、設定値がポインターの位置に従う。左端 = 1打全体、右端 = 20 ms、その間は対数。表示の左端は0 msに固定。ZOOMバーをダブルクリックで1打全体に戻る。ZOOMは表示設定のみで、パッチには保存されない。1打が20 ms以下の場合は常に全体を表示。</li>
+    <li><b>時間目盛り</b>：縦のグリッド線とラベル、間隔は1-2-5刻み（msまたはs）、表示長に追従。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">MAINセクション（1列目）</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>FREQ</b>: オシレーター基本周波数、20&ndash;200 Hz（デフォルト47 Hz）。CV入力はV/Octスケーリング。ノブのダブルクリックで47 Hzに戻る。</li>
+    <li><b>FREQ AMT</b>: ピッチエンベロープのアッテニュバーター、-100%から+100%（中央 = 0）。ダブルクリックでノブは0に戻る。新しく追加したモジュールとモジュールのInitialize時は約27%から始まる。ピッチエンベロープは0&ndash;10 Vの信号で、トリガー時に10 Vから始まりF. DECAYに従い指数減衰。減衰後のエンベロープは1 V/Octで指数的にピッチを動かす：周波数 = FREQ &times; 2^(エンベロープ &times; Amt)、+100%で開始時にFREQより10オクターブ高く、-100%で開始時にFREQより10オクターブ低く、そこからFREQへ上がって戻る。負の値で上向きのピッチスイープになる。周波数の上限は処理レート（サンプルレート &times; オーバーサンプリング倍率）の0.45倍、下向きスイープでは1 Hz未満にならない（FREQ自体が1 Hz未満の場合はFREQが下限）。ACCENTはAmtに1.0&ndash;1.8を乗算（正負どちらの方向も深くなる）。CV入力は1Vあたり&plusmn;10%、ノブとCVの合計は&plusmn;100%に制限。旧版のHz単位Freq Amtで保存されたパッチは読み込み時に同じ開始周波数へ自動換算。</li>
+    <li><b>F. DECAY</b>: ピッチエンベロープの減衰時定数（ミリ秒）、3.75 msから500 ms、ノブ中央で80 ms（デフォルト17.05 ms）。高い値ほど長くゆっくりしたピッチ下降、低い値ほど速くシャープ。CV入力は1Vあたりノブ可動域の1/10だけ位置を動かす（&plusmn;5 Vで&plusmn;可動域の半分、正電圧で長くなる）。ノブの範囲内に制限。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">MODセクション（2列目）</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>RATIO</b>: WAVの再生速度、元の速度の0.25x&ndash;16x、ノブ可動域は対数（デフォルト1x）。WAVは自身のサンプルレート &times; RATIOで線形補間により再生、ループし、トリガーごとに最初のサンプルから再開。RATIOはFREQやピッチエンベロープに追従しない。CV入力は1 V/Oct（1Vで比が2倍）、0.25x&ndash;16xに制限。</li>
+    <li><b>MOD AMT</b>: モジュレーションの深さ、0&ndash;10（デフォルト0）。深さ = MOD AMT / 10 &times; exp(&minus;t / M. DECAY)、tはトリガーからの経過時間。PM、RM、EXP FMでは、WAV未読み込み、またはMOD AMTが0.01以下の場合はモジュレーションなしで、オシレーターは単純なサイン（フィードバック含む）。SYNCではMOD AMTがどの値でも（0を含む）ハードシンクが続く。WAVの読み込みが必要。WAV未読み込み時はノブとそのCVジャックが暗く表示され、ノブは回せない。CV入力は1Vあたり&plusmn;1、0&ndash;10に制限。</li>
+    <li><b>M. DECAY</b>: モジュレーションエンベロープの減衰時定数、5 msから500 ms、ノブ中央で80 ms（デフォルト136 ms）。トリガーごとに1から再開し、F. DECAYやDECAYとは独立。CV入力は1Vあたりノブ可動域の1/10だけ位置を動かす（&plusmn;5 Vで&plusmn;可動域の半分、正電圧で長くなる）。ノブの範囲内に制限。前バージョンのパッチは同じms値を保つ（5 ms未満は5 msになる）。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">OUTPUTセクション（3列目、左から右）</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>DRIVE</b>: ポストフィルタードライブ強度、0&ndash;10（デフォルト0.3）。0.01未満でドライブはバイパス。tanhサチュレーション、ゲイン = (1 + DRIVE &times; 0.5) &times; アクセント、tanh(ゲイン)で割りピークを単位レベルに保つ。パラメーターのツールチップとCV入力名ではFold。CV入力は1Vあたり&plusmn;1、0&ndash;10に制限。</li>
+    <li><b>FEEDBACK</b>: セルフフィードバック位相変調量、0&ndash;1.0（デフォルト0）。オシレーターの前2サンプルの平均をオシレーター位相にフィードバック（ヤマハDX方式）。低値は微妙なハーモニクスを追加、高値はカオスで金属的な音色を生成。CV入力は1Vあたり&plusmn;0.1、0&ndash;1.0に制限。</li>
+    <li><b>LPF</b>: ローパスフィルターカットオフ、40 Hz&ndash;20 kHzの対数マッピング（ノブ範囲0&ndash;10、デフォルト10 = 全開）。tan()周波数ワーピング付き4ポールカスケードワンポールフィルターで24 dB/octロールオフ。CV入力は1Vあたり&plusmn;1、0&ndash;10に制限。</li>
+    <li><b>DECAY</b>: 振幅エンベロープディケイ時間、10&ndash;1000 ms（デフォルト136 ms）。指数ディケイ形状。CV入力は1Vあたり&plusmn;100 ms、ノブとCVの合計は10&ndash;2000 msに制限。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">ノブの平滑化</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li>10個のノブの値はサンプルごとに10 msの1次平滑化を通り、ノブを回すと音は徐々に変化する。CVは平滑化の後に加算され、CV自体は平滑化しない。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">入力</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>TRIG</b>: トリガー入力。シュミットトリガー検出（0.1V低、2V高）。全エンベロープ、オシレーター位相、フィルター状態をリセット。</li>
-    <li><b>ACCENT</b>: ベロシティスタイル入力（0&ndash;10V）。トリガーの瞬間に電圧をサンプリングし0&ndash;1にスケーリング、出力振幅に乗算。未接続時はデフォルト1.0（フルレベル）。</li>
-    <li><b>PITCH CV</b>: V/Octピッチ変調。1Vで周波数が2倍。</li>
-    <li><b>SWEEP CV</b>: スイープ量変調（&plusmn;50 Hz/V）。</li>
-    <li><b>BEND CV</b>: ベンドカーブ変調（&plusmn;0.35/V）。</li>
-    <li><b>DECAY CV</b>: ディケイ時間変調（&plusmn;100 ms/V）。</li>
-    <li><b>FOLD CV</b>: ウェーブシェイパードライブ変調（&plusmn;1/V）。</li>
-    <li><b>SAMPLE CV</b>: サンプルPM量変調（&plusmn;1/V）。</li>
-    <li><b>FB CV</b>: フィードバック量変調（&plusmn;0.1/V）。</li>
-    <li><b>TONE CV</b>: フィルターカットオフ変調（&plusmn;1/V）。</li>
+    <li><b>TRIG</b>（下部左）：トリガー入力。シュミットトリガー検出（0.1V低、2V高）。全エンベロープ、オシレーター位相、フィルター状態、オーバーサンプリングフィルター、WAV再生位置をリセット。</li>
+    <li><b>ACCENT</b>（下部中央）：ベロシティスタイル入力（0&ndash;10V）。トリガーの瞬間に電圧をサンプリング。0 Vから10 Vで出力レベル0.5&ndash;1.0（6 dB幅）、FREQ AMTに1.0&ndash;1.8を乗算、ドライブゲインに1.0&ndash;1.26を乗算。未接続時は出力レベル1.0、ピッチエンベロープとドライブの増強なし。</li>
+    <li><b>FREQ CV</b>: V/Octピッチ変調。1Vで周波数が2倍。</li>
+    <li><b>FREQ AMT CV</b>: ピッチエンベロープアッテニュバーター変調（&plusmn;10%/V、ノブとCVの合計は&plusmn;100%に制限）。</li>
+    <li><b>F. DECAY CV</b>: ピッチエンベロープ減衰時間変調（1Vあたりノブ可動域の1/10、正電圧で長くなる）。</li>
+    <li><b>DECAY CV</b>: ディケイ時間変調（&plusmn;100 ms/V、ノブとCVの合計は10&ndash;2000 msに制限）。</li>
+    <li><b>DRIVE CV</b>（名前はFold CV）：ドライブ変調（&plusmn;1/V）。</li>
+    <li><b>MOD AMT CV</b>: モジュレーションの深さ（&plusmn;1/V）。</li>
+    <li><b>RATIO CV</b>: WAV再生比、1 V/Oct（1Vで比が2倍）。</li>
+    <li><b>M. DECAY CV</b>: モジュレーションエンベロープ減衰時間（1Vあたりノブ可動域の1/10、正電圧で長くなる）。</li>
+    <li><b>FEEDBACK CV</b>: フィードバック量変調（&plusmn;0.1/V）。</li>
+    <li><b>LPF CV</b>: フィルターカットオフ変調（&plusmn;1/V）。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">出力</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>OUT</b>: キックドラムオーディオ出力（&plusmn;5Vピーク）。</li>
+    <li><b>OUT</b>（下部右）：キックドラムオーディオ出力（&plusmn;10Vピーク、&plusmn;10Vを超える部分はハードクリップ）。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">表示枠のドロップダウン</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Modulation OSCドロップダウン</b>（波形表示枠の上端右側）：読み込んだファイル名を表示。WAV未読み込み時はグレーの文字で「NO MODULATION OSC, MOD HAS NO EFFECT」（枠の幅が足りない場合は「NO MODULATION OSC」）。クリックで見出しMODULATION OSCのメニューを開く。<b>Load Modulation OSC</b>でファイルダイアログを開く（16-bitまたは24-bit WAV、第1チャンネル、ファイル全体、元のサンプルレートのまま）。WAVはピークで&plusmn;1に正規化。<b>Clear Modulation OSC</b>で削除。WAV未読み込み時はこの項目がグレー表示になり選べない。WAVのサンプルはパッチファイル内（Patch Storage）に、サンプルレートはパッチに保存され、元ファイルなしでパッチを開き直せる。プリセットとコピー＆ペーストはWAVの先頭から作った2048ポイントのテーブルのみを持ち、その場合はそのテーブルをモジュレーション信号として使う。旧バージョンのパッチはサンプルレートを保存していないため、48 kHzとして扱う。</li>
+    <li><b>モードのドロップダウン</b>（波形表示枠の上端左側）：現在のモードの正式名を表示。クリックで見出しMODEのメニューを開き、4つの正式名が並び、現在のモードにチェックが付く。WAVがオシレーターに作用する方式を選択（デフォルトPHASE MODULATION）。m = WAVの値（&minus;1から+1）、d = 深さ（MOD AMT参照）。<b>PHASE MODULATION（PM）</b>：sin(2&pi; &times; 位相 + フィードバック + 4&pi; &times; d &times; m)、位相変調、インデックス最大4&pi;。<b>RING MODULATION（RM）</b>：オシレーター &times; ((1 &minus; d) + d &times; m)、深さ最大で純粋なリング変調。<b>EXPONENTIAL FM（EXP FM）</b>：オシレーター周波数 &times; 2^(5 &times; d &times; m)、WAVを&plusmn;5 Vのオーディオとして1 V/Oct入力に送り、dを掛けたもの。<b>HARD SYNC（SYNC）</b>：ハードシンク。WAVが上向きにゼロクロスするたびにオシレーター位相が0から再開し、再開の時点はサンプル間の実際のゼロクロス時刻に置かれる。オシレーター周波数は2^(10 &times; d)倍、トリガー時に最大10オクターブ高く、M. DECAYに従い下がる。出力はオシレーターのみ。WAVが読み込まれていれば、MOD AMTが0でもSYNCは同期する。全モードでオシレーター周波数の上限は処理レートの0.45倍。削除されたAMモードで保存されたパッチはRMとして読み込まれる。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">右クリックメニュー</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>2x Oversample</b>: 2xオーバーサンプリングの切替。有効時はDSPコアがダブルサンプルレートで動作し、SST HalfRateFilterでダウンサンプリング。ウェーブシェイピングとフィードバックのエイリアシングを低減、CPU使用量は増加。</li>
+    <li><b>2x Oversample</b>: 2xオーバーサンプリングの切替（デフォルトでオン）。有効時は音をダブルサンプルレートで計算し、ハーフバンドフィルターで元のサンプルレートに戻す。オンとオフで出力レベルは同じ。ピッチスイープ、モジュレーション、フィードバック、ドライブによるエイリアシングを低減、CPU使用量は増加。</li>
     <li><b>Panel theme and contrast</b>: 標準MADZINEテーマ設定。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">技術仕様</h3>
     <ul style="padding-left: 1.5rem;">
-    <li>モジュール幅: 8HP</li>
-    <li>オシレーター: 位相変調付きサイン</li>
-    <li>ピッチ範囲: 基本20&ndash;200 Hz、スイープ込み最大700 Hz</li>
-    <li>ウェーブシェイパー: 4種選択可能トランスファー関数</li>
+    <li>モジュール幅: 16HP</li>
+    <li>オシレーター: フィードバック位相変調付きサイン</li>
+    <li>ピッチ範囲: 基本20&ndash;200 Hz、ピッチエンベロープ最大±10オクターブ（1 V/Oct）、上限は処理レートの0.45倍、下限1 Hz</li>
+    <li>モジュレーションモード: PM、RM、EXP FM、SYNC</li>
+    <li>モジュレーション信号: 読み込んだWAV、自身のサンプルレート &times; RATIO（0.25x&ndash;16x）、線形補間、ループ</li>
     <li>フィルター: 4ポール24 dB/oct LPF（40 Hz&ndash;20 kHz）</li>
-    <li>サンプルテーブル: 1024ポイント、線形補間</li>
-    <li>オーバーサンプリング: 1xまたは2x（ブロックサイズ8）</li>
-    <li>出力レベル: &plusmn;5Vピーク</li>
+    <li>ノブ平滑化: 1次、10 ms、サンプルごと</li>
+    <li>オーバーサンプリング: 1xまたは2x（デフォルト2x）、ハーフバンド間引きフィルター</li>
+    <li>出力レベル: &plusmn;10Vピーク</li>
     <li>トリガー閾値: 0.1V低 / 2V高</li>
     <li>処理: 32ビット浮動小数点</li>
-    <li><b>FM Mode</b>: FM相互作用モードセレクター。クリックで4モードを切替: PM（位相変調）、RM（リング変調）、AM（振幅変調）、SYNC（ハードシンク）。</li>
     </ul>
 controls:
-- name: Pitch
+- name: Freq
   type: param
   desc:
     en: Base oscillator frequency, 20–200 Hz (default 47 Hz). CV input applies V/Oct scaling.
     zh: Oscillator 基頻，20–200 Hz（預設 47 Hz）。CV 輸入以 V/Oct 方式縮放。
     ja: オシレーター基本周波数、20–200 Hz（デフォルト47 Hz）。CV入力はV/Octスケーリング。
-- name: Sweep
+- name: Freq Amt
   type: param
   desc:
-    en: Pitch envelope amount added to base frequency, 0–500 Hz (default 260 Hz). Decays exponentially from trigger. CV input adds ±50 Hz per volt.
-    zh: 加至基頻的 Pitch Envelope 量，0–500 Hz（預設 260 Hz）。從 Trigger 起指數衰減。CV 輸入每伏特 ±50 Hz。
-    ja: 基本周波数に加算されるピッチエンベロープ量、0–500 Hz（デフォルト260 Hz）。トリガーから指数減衰。CV入力は1Vあたり±50 Hz。
-- name: Bend
+    en: Attenuverter for the pitch envelope, -100% to +100% (center = 0). Double-click returns the knob to 0; a newly added module and module Initialize start at about 27%. The pitch envelope is a 0–10 V signal that starts at 10 V on the trigger and decays exponentially with F. DECAY. The attenuated envelope moves the pitch exponentially at 1 V/Oct, frequency = FREQ × 2^(envelope × Amt), so +100% starts 10 octaves above FREQ and -100% starts 10 octaves below FREQ, then rises back to FREQ. Negative values give an upward pitch sweep. The frequency is limited to 0.45 × the processing rate (sample rate × oversampling factor); a downward sweep does not go below 1 Hz (or below FREQ, if FREQ is already under 1 Hz). ACCENT multiplies Amt by 1.0–1.8 (more depth in either direction). CV input adds ±10% per volt; knob plus CV is limited to ±100%. Patches saved with the earlier Hz-based Freq Amt are converted automatically to the same starting frequency.
+    zh: Pitch Envelope 的正負衰減器（Attenuverter），-100% 到 +100%（中間位置 = 0）。雙擊旋鈕回到 0；新放入的模組與模組 Initialize 時初始值約 27%。Pitch Envelope 是 0–10 V 的訊號，Trigger 時從 10 V 開始，依 F. DECAY 指數衰減。經衰減後的包絡以 1 V/Oct 指數方式改變音高：頻率 = FREQ × 2^(包絡 × Amt)，+100% 時起點比 FREQ 高 10 個八度；-100% 時起點比 FREQ 低 10 個八度，再往上回到 FREQ。負值得到往上的音高掃動。頻率上限為處理取樣率（Sample Rate × Oversampling 倍率）的 0.45 倍；往下掃動時不低於 1 Hz（FREQ 本身已低於 1 Hz 時以 FREQ 為下限）。ACCENT 將 Amt 乘以 1.0–1.8（正負方向都放大幅度）。CV 輸入每伏特 ±10%，旋鈕加 CV 限制在 ±100%。以舊版 Hz 單位 Freq Amt 儲存的 Patch 載入時自動換算為相同的起點頻率。
+    ja: ピッチエンベロープのアッテニュバーター、-100%から+100%（中央 = 0）。ダブルクリックでノブは0に戻る。新しく追加したモジュールとモジュールのInitialize時は約27%から始まる。ピッチエンベロープは0–10 Vの信号で、トリガー時に10 Vから始まりF. DECAYに従い指数減衰。減衰後のエンベロープは1 V/Octで指数的にピッチを動かす：周波数 = FREQ × 2^(エンベロープ × Amt)、+100%で開始時にFREQより10オクターブ高く、-100%で開始時にFREQより10オクターブ低く、そこからFREQへ上がって戻る。負の値で上向きのピッチスイープになる。周波数の上限は処理レート（サンプルレート × オーバーサンプリング倍率）の0.45倍、下向きスイープでは1 Hz未満にならない（FREQ自体が1 Hz未満の場合はFREQが下限）。ACCENTはAmtに1.0–1.8を乗算（正負どちらの方向も深くなる）。CV入力は1Vあたり±10%、ノブとCVの合計は±100%に制限。旧版のHz単位Freq Amtで保存されたパッチは読み込み時に同じ開始周波数へ自動換算。
+- name: F. Decay
   type: param
   desc:
-    en: Controls how fast the pitch sweep decays. Higher values produce a faster, snappier sweep. Range 0.5–4.0 (default 0.88). CV input adds ±0.35 per volt.
-    zh: 控制 Pitch Sweep 衰減速度。數值越高衰減越快。範圍 0.5–4.0（預設 0.88）。CV 輸入每伏特 ±0.35。
-    ja: ピッチスイープの減衰速度を制御。高い値ほど速くシャープなスイープ。範囲0.5–4.0（デフォルト0.88）。CV入力は1Vあたり±0.35。
+    en: Pitch envelope decay time constant in milliseconds, 3.75 ms to 500 ms, 80 ms at the knob's center position (default 17.05 ms). Higher values produce a longer, slower pitch drop; lower values a faster, snappier one. CV input moves the knob position by 1/10 of its travel per volt (±5 V = ±half the travel; positive voltage = longer), limited to the knob range.
+    zh: Pitch Envelope 衰減時間常數，單位毫秒，3.75 ms 到 500 ms，旋鈕正中間為 80 ms（預設 17.05 ms）。數值越大音高下降越長越慢；數值越小越快越緊。CV 輸入每伏特移動旋鈕行程的十分之一（±5 V = ±半個行程；正電壓 = 更長），不超出旋鈕範圍。
+    ja: ピッチエンベロープの減衰時定数（ミリ秒）、3.75 msから500 ms、ノブ中央で80 ms（デフォルト17.05 ms）。高い値ほど長くゆっくりしたピッチ下降、低い値ほど速くシャープ。CV入力は1Vあたりノブ可動域の1/10だけ位置を動かす（±5 Vで±可動域の半分、正電圧で長くなる）。ノブの範囲内に制限。
 - name: Decay
   type: param
   desc:
-    en: Amplitude envelope decay time, 10–1000 ms (default 136 ms). Exponential decay shape. CV input adds ±100 ms per volt.
-    zh: 振幅 Envelope Decay 時間，10–1000 ms（預設 136 ms）。指數 Decay 形狀。CV 輸入每伏特 ±100 ms。
-    ja: 振幅エンベロープディケイ時間、10–1000 ms（デフォルト136 ms）。指数ディケイ形状。CV入力は1Vあたり±100 ms。
+    en: Amplitude envelope decay time, 10–1000 ms (default 136 ms). Exponential decay shape. CV input adds ±100 ms per volt; knob plus CV is limited to 10–2000 ms.
+    zh: 振幅 Envelope Decay 時間，10–1000 ms（預設 136 ms）。指數 Decay 形狀。CV 輸入每伏特 ±100 ms，旋鈕加 CV 限制在 10–2000 ms。
+    ja: 振幅エンベロープディケイ時間、10–1000 ms（デフォルト136 ms）。指数ディケイ形状。CV入力は1Vあたり±100 ms、ノブとCVの合計は10–2000 msに制限。
 - name: Fold
   type: param
   desc:
-    en: Post-filter drive intensity, 0–10 (default 0.3). Below 0.01 the drive is bypassed. Uses tanh saturation with adjustable gain. Labeled DRIVE on the panel. CV input adds ±1 per volt.
-    zh: Post-filter Drive 強度，0–10（預設 0.3）。低於 0.01 時 Drive 被旁通。使用可調增益的 tanh Saturation。面板標籤為 DRIVE。CV 輸入每伏特 ±1。
-    ja: ポストフィルタードライブ強度、0–10（デフォルト0.3）。0.01未満でドライブはバイパス。調整可能ゲインのtanhサチュレーションを使用。パネル上のラベルはDRIVE。CV入力は1Vあたり±1。
-- name: Sample
+    en: Post-filter drive intensity, 0–10 (default 0.3). Below 0.01 the drive is bypassed. Uses tanh saturation with adjustable gain. Labeled DRIVE on the panel. CV input adds ±1 per volt, limited to 0–10.
+    zh: Post-filter Drive 強度，0–10（預設 0.3）。低於 0.01 時 Drive 被旁通。使用可調增益的 tanh Saturation。面板標籤為 DRIVE。CV 輸入每伏特 ±1，限制在 0–10。
+    ja: ポストフィルタードライブ強度、0–10（デフォルト0.3）。0.01未満でドライブはバイパス。調整可能ゲインのtanhサチュレーションを使用。パネル上のラベルはDRIVE。CV入力は1Vあたり±1、0–10に制限。
+- name: Mod Amt
   type: param
   desc:
-    en: Phase modulation amount from loaded WAV sample, 0–10 (default 0). The sample is read at the oscillator frequency and its value modulates the sine phase. The FM index follows the pitch envelope, decaying with BEND. Has no effect when no sample is loaded. CV input adds ±1 per volt.
-    zh: 載入 WAV Sample 的 Phase Modulation 量，0–10（預設 0）。Sample 以 Oscillator 頻率讀取，其值調變 Sine Phase。FM Index 跟隨 Pitch Envelope，隨 BEND 衰減。未載入 Sample 時無效果。CV 輸入每伏特 ±1。
-    ja: 読み込んだWAVサンプルからの位相変調量、0–10（デフォルト0）。サンプルはオシレーター周波数で読み取り、その値でサイン位相を変調。FMインデックスはピッチエンベロープに追従し、BENDに従い減衰。サンプル未読み込み時は効果なし。CV入力は1Vあたり±1。
+    en: Modulation depth, 0–10 (default 0). Depth = MOD AMT / 10 × exp(−t / M. DECAY), t = time since the trigger. In PM, RM and EXP FM there is no modulation without a loaded WAV or at 0.01 or below. SYNC stays synced at every value, including 0, when a WAV is loaded. CV input adds ±1 per volt, limited to 0–10.
+    zh: 調變深度，0–10（預設 0）。深度 = MOD AMT / 10 × exp(−t / M. DECAY)，t = Trigger 後經過的時間。PM、RM、EXP FM 在未載入 WAV 或 0.01 以下時沒有調變。已載入 WAV 時 SYNC 在任何值（包括 0）都維持同步。CV 輸入每伏特 ±1，限制在 0–10。
+    ja: モジュレーションの深さ、0–10（デフォルト0）。深さ = MOD AMT / 10 × exp(−t / M. DECAY)、t = トリガーからの経過時間。PM、RM、EXP FMではWAV未読み込み、または0.01以下でモジュレーションなし。WAV読み込み時、SYNCはどの値でも（0を含む）同期を保つ。CV入力は1Vあたり±1、0–10に制限。
 - name: Feedback
   type: param
   desc:
-    en: Self-feedback phase modulation amount, 0–1.0 (default 0). Uses the average of the previous two output samples fed back into the oscillator phase, following the Yamaha DX approach. Low values add subtle harmonics; higher values produce chaotic, metallic tones. CV input adds ±0.1 per volt.
-    zh: Self-feedback Phase Modulation 量，0–1.0（預設 0）。使用前兩個輸出 Sample 的平均值回饋至 Oscillator 相位，遵循 Yamaha DX 方式。低值加入微妙 Harmonic；高值產生混沌的金屬音色。CV 輸入每伏特 ±0.1。
-    ja: セルフフィードバック位相変調量、0–1.0（デフォルト0）。前2サンプルの出力平均をオシレーター位相にフィードバック（ヤマハDX方式）。低値は微妙なハーモニクスを追加、高値はカオスで金属的な音色を生成。CV入力は1Vあたり±0.1。
-- name: Tone
+    en: Self-feedback phase modulation amount, 0–1.0 (default 0). Uses the average of the previous two oscillator samples fed back into the oscillator phase, following the Yamaha DX approach. Low values add subtle harmonics; higher values produce chaotic, metallic tones. CV input adds ±0.1 per volt, limited to 0–1.0.
+    zh: Self-feedback Phase Modulation 量，0–1.0（預設 0）。使用 Oscillator 前兩個 Sample 的平均值回饋至 Oscillator 相位，遵循 Yamaha DX 方式。低值加入微妙 Harmonic；高值產生混沌的金屬音色。CV 輸入每伏特 ±0.1，限制在 0–1.0。
+    ja: セルフフィードバック位相変調量、0–1.0（デフォルト0）。オシレーターの前2サンプルの平均をオシレーター位相にフィードバック（ヤマハDX方式）。低値は微妙なハーモニクスを追加、高値はカオスで金属的な音色を生成。CV入力は1Vあたり±0.1、0–1.0に制限。
+- name: LPF
   type: param
   desc:
-    en: Low-pass filter cutoff, mapped logarithmically from 40 Hz to 20 kHz (knob range 0–10, default 10 = fully open). 4-pole cascaded one-pole filters with tan() frequency warping provide 24 dB/oct rolloff. CV input adds ±1 per volt.
-    zh: Low-pass Filter 截止頻率，對數映射從 40 Hz 至 20 kHz（旋鈕範圍 0–10，預設 10 = 全開）。4-pole 串接 One-pole Filter 含 tan() 頻率 Warping，提供 24 dB/oct Rolloff。CV 輸入每伏特 ±1。
-    ja: ローパスフィルターカットオフ、40 Hz–20 kHzの対数マッピング（ノブ範囲0–10、デフォルト10 = 全開）。tan()周波数ワーピング付き4ポールカスケードワンポールフィルターで24 dB/octロールオフ。CV入力は1Vあたり±1。
-- name: FM Mode
+    en: Low-pass filter cutoff, mapped logarithmically from 40 Hz to 20 kHz (knob range 0–10, default 10 = fully open). 4-pole cascaded one-pole filters with tan() frequency warping provide 24 dB/oct rolloff. CV input adds ±1 per volt, limited to 0–10.
+    zh: Low-pass Filter 截止頻率，對數映射從 40 Hz 至 20 kHz（旋鈕範圍 0–10，預設 10 = 全開）。4-pole 串接 One-pole Filter 含 tan() 頻率 Warping，提供 24 dB/oct Rolloff。CV 輸入每伏特 ±1，限制在 0–10。
+    ja: ローパスフィルターカットオフ、40 Hz–20 kHzの対数マッピング（ノブ範囲0–10、デフォルト10 = 全開）。tan()周波数ワーピング付き4ポールカスケードワンポールフィルターで24 dB/octロールオフ。CV入力は1Vあたり±1、0–10に制限。
+- name: Mod Mode
   type: param
   desc:
-    en: 'FM interaction mode selector. Click to cycle through 4 modes: PM (phase modulation), RM (ring modulation), AM (amplitude modulation), SYNC (hard sync).'
-    zh: FM 交互模式選擇器。點擊循環 4 種模式：PM（相位調變）、RM（環形調變）、AM（振幅調變）、SYNC（硬同步）。
-    ja: 'FM相互作用モードセレクター。クリックで4モードを切替: PM（位相変調）、RM（リング変調）、AM（振幅変調）、SYNC（ハードシンク）。'
+    en: 'Modulation mode, selected in the mode dropdown at the top left of the waveform display: PHASE MODULATION (PM), RING MODULATION (RM), EXPONENTIAL FM (EXP FM, oscillator frequency × 2^(5 × depth × WAV)), HARD SYNC (SYNC: oscillator phase restarts at every upward zero crossing of the WAV, frequency × 2^(10 × depth)). Patches saved with the removed AM mode load as RM.'
+    zh: 調變模式，於波形顯示框上緣左側的模式下拉選單選擇：PHASE MODULATION（PM，相位調變）、RING MODULATION（RM，環形調變）、EXPONENTIAL FM（EXP FM，Oscillator 頻率 × 2^(5 × 深度 × WAV)）、HARD SYNC（SYNC，硬同步：WAV 每次往上過零時 Oscillator 相位重新開始，頻率 × 2^(10 × 深度)）。以已移除的 AM 模式儲存的 Patch 載入時變成 RM。
+    ja: 'モジュレーションモード、波形表示枠の上端左側にあるモードのドロップダウンで選択: PHASE MODULATION（PM、位相変調）、RING MODULATION（RM、リング変調）、EXPONENTIAL FM（EXP FM、オシレーター周波数 × 2^(5 × 深さ × WAV)）、HARD SYNC（SYNC、ハードシンク: WAVの上向きゼロクロスごとにオシレーター位相が再開、周波数 × 2^(10 × 深さ)）。削除されたAMモードで保存されたパッチはRMとして読み込まれる。'
+- name: Ratio
+  type: param
+  desc:
+    en: WAV playback speed, 0.25x–16x of its original speed, logarithmic (default 1x). The WAV loops and restarts on every trigger; RATIO does not follow FREQ or the pitch envelope.
+    zh: WAV 播放速度，原速的 0.25x–16x，對數（預設 1x）。WAV 循環播放，每次 Trigger 從頭開始；RATIO 不跟隨 FREQ 或 Pitch Envelope。
+    ja: WAVの再生速度、元の速度の0.25x–16x、対数（デフォルト1x）。WAVはループ再生しトリガーごとに先頭から再開。RATIOはFREQやピッチエンベロープに追従しない。
+- name: M. Decay
+  type: param
+  desc:
+    en: Modulation envelope decay time constant, 5 ms to 500 ms, 80 ms at the knob's center position (default 136 ms). Restarts on every trigger, independent of F. DECAY and DECAY.
+    zh: 調變包絡衰減時間常數，5 ms 到 500 ms，旋鈕正中間為 80 ms（預設 136 ms）。每次 Trigger 重新開始，與 F. DECAY 及 DECAY 互相獨立。
+    ja: モジュレーションエンベロープの減衰時定数、5 msから500 ms、ノブ中央で80 ms（デフォルト136 ms）。トリガーごとに再開、F. DECAYやDECAYとは独立。
 - name: Trigger
   type: input
   desc:
-    en: Trigger input. Schmitt trigger detection (0.1V low, 2V high). Resets all envelopes, oscillator phase, and filter state.
-    zh: Trigger 輸入。Schmitt Trigger 偵測（0.1V 低、2V 高）。重置所有 Envelope、Oscillator 相位與 Filter 狀態。
-    ja: トリガー入力。シュミットトリガー検出（0.1V低、2V高）。全エンベロープ、オシレーター位相、フィルター状態をリセット。
-- name: Pitch CV (V/Oct)
+    en: Trigger input. Schmitt trigger detection (0.1V low, 2V high). Resets all envelopes, oscillator phase, filter state and the WAV playback position.
+    zh: Trigger 輸入。Schmitt Trigger 偵測（0.1V 低、2V 高）。重置所有 Envelope、Oscillator 相位、Filter 狀態與 WAV 播放位置。
+    ja: トリガー入力。シュミットトリガー検出（0.1V低、2V高）。全エンベロープ、オシレーター位相、フィルター状態、WAV再生位置をリセット。
+- name: Freq CV (V/Oct)
   type: input
   desc:
     en: V/Oct pitch modulation. 1V doubles the oscillator frequency.
     zh: V/Oct Pitch 調變。1V 使 Oscillator 頻率加倍。
     ja: V/Octピッチ変調。1Vでオシレーター周波数が2倍。
-- name: Sweep CV
+- name: Freq Amt CV
   type: input
   desc:
-    en: Sweep amount modulation (±50 Hz/V).
-    zh: Sweep 量調變（±50 Hz/V）。
-    ja: スイープ量変調（±50 Hz/V）。
-- name: Bend CV
+    en: Pitch envelope attenuverter modulation (±10%/V, knob plus CV limited to ±100%).
+    zh: Pitch Envelope 正負衰減器調變（±10%/V，旋鈕加 CV 限制在 ±100%）。
+    ja: ピッチエンベロープアッテニュバーター変調（±10%/V、ノブとCVの合計は±100%に制限）。
+- name: F. Decay CV
   type: input
   desc:
-    en: Bend curve modulation (±0.35/V).
-    zh: Bend 曲線調變（±0.35/V）。
-    ja: ベンドカーブ変調（±0.35/V）。
+    en: Pitch envelope decay modulation (1/10 of the knob travel per volt, positive voltage = longer).
+    zh: Pitch Envelope 衰減時間調變（每伏特旋鈕行程十分之一，正電壓 = 更長）。
+    ja: ピッチエンベロープ減衰時間変調（1Vあたりノブ可動域の1/10、正電圧で長くなる）。
 - name: Decay CV
   type: input
   desc:
-    en: Decay time modulation (±100 ms/V).
-    zh: Decay 時間調變（±100 ms/V）。
-    ja: ディケイ時間変調（±100 ms/V）。
+    en: Decay time modulation (±100 ms/V, knob plus CV limited to 10–2000 ms).
+    zh: Decay 時間調變（±100 ms/V，旋鈕加 CV 限制在 10–2000 ms）。
+    ja: ディケイ時間変調（±100 ms/V、ノブとCVの合計は10–2000 msに制限）。
 - name: Fold CV
   type: input
   desc:
-    en: Waveshaper drive modulation (±1/V).
-    zh: Waveshaper Drive 調變（±1/V）。
-    ja: ウェーブシェイパードライブ変調（±1/V）。
+    en: Drive modulation (±1/V).
+    zh: Drive 調變（±1/V）。
+    ja: ドライブ変調（±1/V）。
 - name: Feedback CV
   type: input
   desc:
     en: Feedback amount modulation (±0.1/V).
     zh: Feedback 量調變（±0.1/V）。
     ja: フィードバック量変調（±0.1/V）。
-- name: Tone CV
+- name: LPF CV
   type: input
   desc:
     en: Filter cutoff modulation (±1/V).
     zh: Filter 截止頻率調變（±1/V）。
     ja: フィルターカットオフ変調（±1/V）。
-- name: Sample CV
+- name: Mod Amt CV
   type: input
   desc:
-    en: Sample PM amount modulation (±1/V).
-    zh: Sample PM 量調變（±1/V）。
-    ja: サンプルPM量変調（±1/V）。
+    en: Modulation depth (±1/V).
+    zh: 調變深度（±1/V）。
+    ja: モジュレーションの深さ（±1/V）。
 - name: Accent
   type: input
   desc:
-    en: Velocity-style input (0–10V). Voltage is sampled at the moment of trigger and scaled to 0–1, then multiplied with the output amplitude. When disconnected, defaults to 1.0 (full level).
-    zh: Velocity 風格輸入（0–10V）。Trigger 瞬間取樣電壓，縮放至 0–1 後乘以輸出振幅。未連接時預設 1.0（全音量）。
-    ja: ベロシティスタイル入力（0–10V）。トリガーの瞬間に電圧をサンプリングし0–1にスケーリング、出力振幅に乗算。未接続時はデフォルト1.0（フルレベル）。
+    en: Velocity-style input (0–10V). Voltage is sampled at the moment of trigger. 0 V to 10 V sets output level 0.5–1.0 (6 dB range), multiplies FREQ AMT by 1.0–1.8, and multiplies drive gain by 1.0–1.26. When disconnected, output level is 1.0 with no pitch envelope or drive boost.
+    zh: Velocity 風格輸入（0–10V）。Trigger 瞬間取樣電壓。0 V 到 10 V 使輸出音量 0.5–1.0（6 dB 範圍）、FREQ AMT 乘以 1.0–1.8、Drive 增益乘以 1.0–1.26。未連接時輸出音量 1.0，Pitch Envelope 與 Drive 不加乘。
+    ja: ベロシティスタイル入力（0–10V）。トリガーの瞬間に電圧をサンプリング。0 Vから10 Vで出力レベル0.5–1.0（6 dB幅）、FREQ AMTに1.0–1.8を乗算、ドライブゲインに1.0–1.26を乗算。未接続時は出力レベル1.0、ピッチエンベロープとドライブの増強なし。
+- name: Ratio CV (1V/Oct)
+  type: input
+  desc:
+    en: WAV playback ratio, 1 V/Oct (1 V doubles the ratio), limited to 0.25x–16x.
+    zh: WAV 播放倍率，1 V/Oct（1V 使倍率加倍），限制在 0.25x–16x。
+    ja: WAV再生比、1 V/Oct（1Vで比が2倍）、0.25x–16xに制限。
+- name: M. Decay CV
+  type: input
+  desc:
+    en: Modulation envelope decay (1/10 of the knob travel per volt, positive voltage = longer).
+    zh: 調變包絡衰減時間（每伏特旋鈕行程十分之一，正電壓 = 更長）。
+    ja: モジュレーションエンベロープ減衰時間（1Vあたりノブ可動域の1/10、正電圧で長くなる）。
 - name: Kick Output
   type: output
   desc:
-    en: Kick drum audio output (±8V peak, tanh Saturation applied post-filter).
-    zh: Kick Drum 音訊輸出（±8V Peak，tanh Saturation 於 Filter 後套用）。
-    ja: キックドラムオーディオ出力（±8Vピーク、tanhサチュレーションはフィルター後に適用）。
+    en: Kick drum audio output (±10V peak, hard-clipped at ±10V; tanh drive after the filter when DRIVE is above 0.01).
+    zh: Kick Drum 音訊輸出（±10V Peak，超過 ±10V 硬削波；DRIVE 高於 0.01 時於 Filter 後套用 tanh Drive）。
+    ja: キックドラムオーディオ出力（±10Vピーク、±10Vを超える部分はハードクリップ。DRIVEが0.01より大きい時はフィルター後にtanhドライブ）。

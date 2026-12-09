@@ -1,3 +1,6 @@
+[VERSION NOTE] This file is version 1.0. It has been superseded by version 2.0 (2026-12), src/Microtuning/Microtuning_Research_Paper.md. Values and sources in version 2.0 take precedence.
+2026-12: clear errors in this file were corrected (koron/sori values, directional preset list, two-octave column, name of the Rast seventh degree, publisher of Uehara). All other content is the unchanged version 1.0 text.
+
 ================================================================================
 MICROTUNING SYSTEMS OF THE WORLD
 A Technical Analysis for Digital Implementation
@@ -46,7 +49,7 @@ Formula: cents = 1200 x log2(f2/f1)
 The modern Western standard, dividing the octave into 12 equal semitones.
 All keys are equivalent, facilitating modulation.
 
-Requires two octaves: NO
+Requires two octaves (version 1.0 judgment): NO
 
 2.2 Just Intonation
 
@@ -66,14 +69,14 @@ A       5/3      884.4    -15.6
 A#      9/5      1017.6   +17.6
 B       15/8     1088.3   -11.7
 
-Requires two octaves: NO
+Requires two octaves (version 1.0 judgment): NO
 
 2.3 Pythagorean Tuning
 
 Uses only pure fifths (3:2) stacked to generate all notes.
 Perfect fifths but sharp thirds (Pythagorean comma = 23.46 cents).
 
-Requires two octaves: NO
+Requires two octaves (version 1.0 judgment): NO
 
 --------------------------------------------------------------------------------
 3. MIDDLE EASTERN SCALE SYSTEMS
@@ -94,7 +97,7 @@ Cents: 0  150  300  500  700  850  1000  1200
 
 In some Maqamat, the upper octave intervals may differ from the lower octave.
 
-Requires two octaves: YES (for some Maqamat)
+Requires two octaves (version 1.0 judgment): YES (for some Maqamat)
 
 3.2 Turkish Makam System
 
@@ -108,28 +111,30 @@ Key feature: "Floating notes"
 - DESCENDING: the same notes lower slightly
 
 Makam Rast example:
-Ascending: G - A - B(+1) - C - D - E - F#(Irak) - G
+Ascending: G - A - B(+1) - C - D - E - F#(Evic) - G
 Descending: G - F(Acem) - E - D - C - B(-1) - A - G
 
-Note: Ascending uses F# (Irak), descending uses F (Acem).
+Note: Ascending uses F# (Evic, 48 commas), descending uses F (Acem, 44 commas).
+(2026-12 correction: originally Irak. Per the English Wikipedia Turkish makam pitch table, the Rast seventh degree is Evic.)
 
 Seyir (melodic direction):
 1. Cikici (ascending type): starts from tonic upward
 2. Inici (descending type): starts from high notes downward
 3. Inici-Cikici (mixed type): combines both
 
-Requires two octaves: YES (ascending/descending differences)
+Requires two octaves (version 1.0 judgment): YES (ascending/descending differences)
 
 3.3 Persian Dastgah System
 
 Persian music uses Dastgah (modal system), with 7 main Dastgah and 5 auxiliary
 Avaz. Features include:
-- Koron: lowered approx. 50-60 cents
-- Sori: raised approx. 50-60 cents
+- Koron: lowered approx. 50-65 cents (this module uses -50)
+- Sori: raised approx. 40 cents (LilyPond; not used in this module)
+(2026-12 correction: originally both approx. 50-60 cents, no source found.)
 
 Similar to Turkish, Persian music has subtle ascending/descending differences.
 
-Requires two octaves: YES
+Requires two octaves (version 1.0 judgment): YES
 
 --------------------------------------------------------------------------------
 4. SOUTH ASIAN SCALE SYSTEMS
@@ -162,7 +167,7 @@ Indian music spans three octaves:
 - Madhya Saptak (middle octave)
 - Tar Saptak (high octave)
 
-Requires two octaves: YES (Aroha/Avaroha differences)
+Requires two octaves (version 1.0 judgment): YES (Aroha/Avaroha differences)
 
 --------------------------------------------------------------------------------
 5. EAST ASIAN SCALE SYSTEMS
@@ -177,9 +182,8 @@ Uehara Rokushiro's Theory (1895):
 
 Miyako-bushi Scale (In-sen) - Descending character:
 Descending form (basic): E - F - A - B - C - E
-Ascending form: E - F - A - B - D - E
-                              ^
-                    minor 6th(C) -> minor 7th(D)
+Ascending form: E - F - A - B - D - E (minor 6th C replaced by minor 7th D)
+(2026-12 note: the Miyako-bushi ascending form is a version 1.0 view with no authoritative source; see version 2.0, section 6.1.2.)
 
 Yo Scale:
 Notes: D - E - G - A - B
@@ -190,7 +194,7 @@ Koizumi Fumio's theory divides Japanese scales into:
 - Descending scales: Miyako-bushi, Ritsu (notes change when ascending)
 - Ascending scales: Min'yo, Ryukyu (more stable)
 
-Requires two octaves: YES (Miyako-bushi/Ritsu have ascending/descending differences)
+Requires two octaves (version 1.0 judgment): YES (Miyako-bushi/Ritsu have ascending/descending differences)
 
 5.2 Ryukyu Scale (Okinawan)
 
@@ -201,7 +205,8 @@ Ascending/descending difference:
 Ascending: C - E - F - G - B - C (pentatonic)
 Descending: C - B - G - F - E - D - C (D added as passing tone)
 
-Requires two octaves: YES (descending adds passing tone)
+Requires two octaves (version 1.0 judgment): YES (descending adds passing tone)
+(2026-12 note: the program's Ryukyu preset has no ascending/descending variant.)
 
 5.3 Chinese Scale System
 
@@ -209,7 +214,7 @@ Five-note scale (Gong Shang Jue Zhi Yu):
 Gong: C - D - E - G - A
 Cents: 0 - 200 - 400 - 700 - 900
 
-Requires two octaves: NO
+Requires two octaves (version 1.0 judgment): NO
 
 --------------------------------------------------------------------------------
 6. SOUTHEAST ASIAN SCALE SYSTEMS
@@ -228,7 +233,7 @@ One common form: 0 - 120 - 270 - 540 - 670 - 800 - 1050
 Each gamelan ensemble has unique tuning, not standardized.
 Ombak (vibrato): paired instruments tuned slightly different for beating effect.
 
-Requires two octaves: NO (but highly individualized)
+Requires two octaves (version 1.0 judgment): NO (but highly individualized)
 
 6.2 Thai Scale
 
@@ -236,7 +241,7 @@ Thai traditional music uses 7-TET (7 equal divisions):
 Cents: 0 - 171 - 343 - 514 - 686 - 857 - 1029
 Each step approx. 171 cents.
 
-Requires two octaves: NO
+Requires two octaves (version 1.0 judgment): NO
 
 --------------------------------------------------------------------------------
 7. TECHNICAL IMPLEMENTATION
@@ -244,13 +249,15 @@ Requires two octaves: NO
 
 7.1 Systems Requiring Two Octaves - Summary
 
-System              Requires 2-Oct   Reason
+(2026-12 note: the two-octave column is a version 1.0 judgment. In the program every preset has identical values in both octaves. The only directional presets are Turkish Rast, Arabic Hijaz and Miyako-bushi.)
+
+System              2-Oct (v1.0)     Reason
 -----------------   --------------   --------------------------------
 Arabic Maqam        YES              Upper/lower octave may differ
 Turkish Makam       YES              Floating notes (asc/desc diff)
 Persian Dastgah     YES              Similar to Turkish
 Indian Raga         YES              Aroha/Avaroha completely different
-Japanese Miyako     YES              minor 6th -> minor 7th when ascending
+Japanese Miyako     YES              minor 6th replaced by minor 7th ascending
 Ryukyu              YES              Passing tone added when descending
 Japanese Yo/Min'yo  NO               Ascending character, stable
 12-TET              NO               Octave equivalence
@@ -277,7 +284,7 @@ The MADZINE Quantizer module implements:
 - 24 note toggles (two octaves)
 - 24 microtune sliders (-50 to +50 cents)
 - Automatic direction detection for directional presets
-- Preset categories with two-octave/directional indicators
+- Preset categories with directional indicators (every preset has identical values in both octaves)
 
 --------------------------------------------------------------------------------
 8. CONCLUSION
@@ -292,28 +299,28 @@ The MADZINE Quantizer module implements:
 
 8.2 Preset Categories
 
-Western (no 2-octave needed):
+Western:
 - Equal Temperament, Just Intonation, Pythagorean, Quarter-tone
 
-Arabic Maqam (2-octave):
+Arabic Maqam:
 - Rast, Bayati, Hijaz, Saba, Nahawand, Kurd
 
-Turkish Makam (ascending/descending):
+Turkish Makam (only Rast also has a directional preset):
 - Rast, Ussak, Hicaz, Segah
 
-Persian Dastgah (ascending/descending):
+Persian Dastgah:
 - Shur, Segah
 
-Indian Raga (ascending/descending):
+Indian Raga:
 - Shruti, Bhairav, Yaman, Bhairavi
 
 Japanese (mixed):
-- Gagaku, In Scale (asc/desc), Yo Scale, Ryukyu (asc/desc)
+- Gagaku, In Scale, Yo Scale, Ryukyu
 
-Southeast Asian (no 2-octave needed):
+Southeast Asian:
 - Slendro, Pelog, Thai 7-TET
 
-Chinese (no 2-octave needed):
+Chinese:
 - Pentatonic
 
 Directional (auto asc/desc detection):
@@ -338,7 +345,8 @@ Academic Resources - South Asian:
 
 Academic Resources - East Asian:
 - Uehara, R. (1895). Zokugaku Senritsu Ko [Thinking about the Melodies of
-  Common Music]. Tokyo: Iwanami Shoten. [Pentatonic scale theory, miyako-bushi]
+  Common Music]. Tokyo: Kinkodo. [Pentatonic scale theory, miyako-bushi]
+  (2026-12 correction: originally Iwanami Shoten; page numbers still missing.)
 - Koizumi, F. (1958). Nihon Dentou Ongaku no Kenkyu [Research on Japanese
   Traditional Music]. Tokyo: Ongaku no Tomo Sha. [Tetrachord theory,
   nuclear tones concept]

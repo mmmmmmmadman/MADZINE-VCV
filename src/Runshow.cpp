@@ -515,7 +515,7 @@ struct Runshow : Module {
 
 // Time Code Display Widget
 struct TimeCodeDisplay : LedDisplay {
-    Runshow* module;
+    Runshow* module = nullptr;
     std::string timeString = "00:00:00";
     std::string barString = "001:1:1";
 
@@ -572,7 +572,7 @@ struct TimeCodeDisplay : LedDisplay {
 
 // Six Vertical Progress Bars Widget (LedDisplay-based for Meta Module compatibility)
 struct FourProgressBars : LedDisplay {
-    Runshow* module;
+    Runshow* module = nullptr;
     std::string maxMinLabel = "5m";
 
     // Drag state for max line

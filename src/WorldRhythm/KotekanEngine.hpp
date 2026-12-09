@@ -35,12 +35,12 @@ enum class KotekanType {
 };
 
 struct KotekanDefinition {
-    KotekanType type;
+    KotekanType type{};
     std::string name;
     std::string description;
-    int minSubdivision;     // Minimum subdivisions per beat
-    float polosDensity;     // Typical density for polos
-    float sangsihDensity;   // Typical density for sangsih
+    int minSubdivision = 0;     // Minimum subdivisions per beat
+    float polosDensity = 0.f;     // Typical density for polos
+    float sangsihDensity = 0.f;   // Typical density for sangsih
 };
 
 // ========================================
@@ -108,7 +108,7 @@ struct KotekanPair {
     Pattern polos;
     Pattern sangsih;
     Pattern combined;   // What it sounds like together
-    KotekanType type;
+    KotekanType type{};
     float density = 1.0f;
 };
 

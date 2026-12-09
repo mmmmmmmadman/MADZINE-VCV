@@ -53,3 +53,17 @@ sst-basic-blocks
   https://github.com/surge-synthesizer/sst-basic-blocks
 
 GPL-3.0. Full license text in sst-basic-blocks/LICENSE.md.
+
+
+-------------------------------------------------------------------------------
+VCV Fundamental — Quantizer
+-------------------------------------------------------------------------------
+
+The quantization core of Quanti2er (src/Quantizer.cpp: slot mapping in
+process() and updateRanges()) is adapted from VCV Fundamental's Quantizer.
+Modified by MADZINE: extended to 24 notes over two octaves, with per-note
+microtuning and ascending/descending presets.
+
+  https://github.com/VCVRack/Fundamental
+
+Copyright (C) VCV. GPL-3.0-or-later. Full license text in LICENSE.txt.

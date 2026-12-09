@@ -364,6 +364,24 @@ bool accent = primaryPattern.accents[useStep % primaryPattern.length];
 
 ---
 
+### ISSUE-F002: theKICK / weiiidocumenta WAV 載入未檢查讀取結果 [FIXED 2026-10-03]
+
+**修復版本**: v2.7.0 重新送審（commit 5766689）
+**修復日期**: 2026-10-03
+**來源**: VCV Library 送審靜態分析報告（MADZINE-VCV issue #10）
+
+**問題描述**:
+- 檔頭的聲道數或位元深度為 0（或 data 區塊前沒有 fmt 區塊）時整數除以零。
+- data 長度大於檔案實際大小時，讀取失敗後使用未初始化的值，載入垃圾音訊。
+- weiiidocumenta 在讀取前就清除錄音層，中途失敗會留下垃圾內容。
+
+**修復方案**:
+每個 fread/fseek 檢查回傳值，檔頭欄位驗證，資料長度與檔案大小比對；weiiidocumenta 先解碼到暫存緩衝，成功後才覆蓋錄音層。
+
+詳見 `CLAUDE.md` 的「VCV Library 送審靜態分析」章節。
+
+---
+
 ## 佈局問題（非崩潰）
 
 ### LAYOUT-001: TWNC 區段標題顏色 [WONTFIX]

@@ -1,3 +1,10 @@
+// The quantization core (slot mapping in process() and updateRanges()) is
+// adapted from VCV Fundamental Quantizer, Copyright (C) VCV,
+// licensed under the GNU General Public License v3.0 or later.
+//   https://github.com/VCVRack/Fundamental
+// Modified by MADZINE: extended to 24 notes over two octaves, with
+// per-note microtuning and ascending/descending presets.
+
 #include "plugin.hpp"
 #include "widgets/Knobs.hpp"
 #include "widgets/PanelTheme.hpp"
@@ -141,6 +148,9 @@ struct Quantizer : Module {
     }
 
     void onRandomize() override {
+        // 隨機化音符等同使用者改音階，離開上下行模式。
+        // Rack 已先隨機化參數，這裡只關模式，不補下行值以免覆寫隨機結果。
+        hasDirectional = false;
         for (int i = 0; i < 24; i++)
             enabledNotes[i] = random::uniform() < 0.5f;
         updateRanges();
@@ -241,12 +251,41 @@ struct Quantizer : Module {
                 descCents[i] = desc[i];
             }
             for (int i = 0; i < 24; i++)
-                params[MICROTUNE_PARAM + i].setValue(asc[i % 12]);
+                params[MICROTUNE_PARAM + i].setValue(clamp(asc[i % 12], -50.f, 50.f));
+            // 上下行預設必須搭配對應音階，否則移鍵的音會在半音全開時打亂順序
+            static const int DIRECTIONAL_SCALE[DIRECTIONAL_COUNT] = {1, 13, 14}; // Major, Arabic (Hijaz), Japanese (In)
+            // 用內部版本套音階：使用者版 applyScale 會離開上下行模式
+            applyScaleInternal(DIRECTIONAL_SCALE[idx]);
+            // 參數與音階都寫好之後才開啟模式，process 不會讀到半套狀態
             hasDirectional = true;
         }
     }
 
+    // 使用者手動改滑桿、改音階、開關音符或隨機化時離開上下行模式，讓滑桿值生效。
+    // 超出 ±50 的移鍵值無法用滑桿表示：下行值在範圍內就改用下行值；
+    // 下行值也超出範圍時保持該滑桿目前的值（不設 0），避免舊存檔在動別的滑桿時音高突跳。
+    void exitDirectional() {
+        if (!hasDirectional) return;
+        for (int i = 0; i < 24; i++) {
+            float a = ascCents[i % 12];
+            if (std::fabs(a) > 50.f) {
+                float d = descCents[i % 12];
+                if (std::fabs(d) <= 50.f)
+                    params[MICROTUNE_PARAM + i].setValue(d);
+            }
+        }
+        // 參數改完才關閉模式
+        hasDirectional = false;
+    }
+
+    // 使用者套音階（選單）：離開上下行模式後套用
     void applyScale(int idx) {
+        exitDirectional();
+        applyScaleInternal(idx);
+    }
+
+    // 內部套音階：不改變上下行模式（applyDirectional 使用）
+    void applyScaleInternal(int idx) {
         if (idx >= 0 && idx < 16) {
             for (int i = 0; i < 24; i++)
                 enabledNotes[i] = SCALES[idx][i % 12];
@@ -313,13 +352,13 @@ struct Quantizer : Module {
         json_t* ascJ = json_object_get(rootJ, "ascCents");
         if (ascJ) {
             for (int i = 0; i < 12; i++)
-                if (json_t* n = json_array_get(ascJ, i)) ascCents[i] = json_real_value(n);
+                if (json_t* n = json_array_get(ascJ, i)) ascCents[i] = json_number_value(n);
         }
 
         json_t* descJ = json_object_get(rootJ, "descCents");
         if (descJ) {
             for (int i = 0; i < 12; i++)
-                if (json_t* n = json_array_get(descJ, i)) descCents[i] = json_real_value(n);
+                if (json_t* n = json_array_get(descJ, i)) descCents[i] = json_number_value(n);
         }
 
         updateRanges();
@@ -340,10 +379,10 @@ const bool Quantizer::SCALES[16][12] = {
     {1,1,0,1,0,1,1,0,1,0,1,0}, // Locrian
     {1,0,0,0,1,0,0,1,0,0,0,0}, // Major Triad
     {1,0,0,1,0,0,0,1,0,0,0,0}, // Minor Triad
-    {1,0,1,1,0,1,0,1,1,0,1,1}, // Blues
-    {1,1,0,1,1,0,1,1,1,0,1,1}, // Arabic
-    {1,0,1,1,1,0,1,1,0,1,1,0}, // Japanese
-    {1,0,1,0,1,1,1,1,0,1,0,1}  // Whole Tone
+    {1,0,0,1,0,1,1,1,0,0,1,0}, // Blues: C Eb F F# G Bb
+    {1,1,0,0,1,1,0,1,1,0,1,0}, // Arabic (Hijaz): C Db E F G Ab Bb
+    {1,1,0,0,0,1,0,1,1,0,0,0}, // Japanese (In / Miyako-bushi): C Db F G Ab
+    {1,0,1,0,1,0,1,0,1,0,1,0}  // Whole Tone: C D E F# G# A#
 };
 
 // ============================================================================
@@ -382,6 +421,7 @@ struct NoteToggle : OpaqueWidget {
     void onButton(const event::Button& e) override {
         if (e.button == GLFW_MOUSE_BUTTON_LEFT && e.action == GLFW_PRESS) {
             if (module) {
+                module->exitDirectional();
                 module->enabledNotes[noteIdx] ^= true;
                 module->updateRanges();
             }
@@ -394,6 +434,7 @@ struct NoteToggle : OpaqueWidget {
         if (e.button == GLFW_MOUSE_BUTTON_LEFT) {
             if (auto* origin = dynamic_cast<NoteToggle*>(e.origin)) {
                 if (module) {
+                    module->exitDirectional();
                     module->enabledNotes[noteIdx] = module->enabledNotes[origin->noteIdx];
                     module->updateRanges();
                 }
@@ -440,7 +481,7 @@ struct MicrotuneSlider : OpaqueWidget {
         // Value indicator - vertical line only (no dot)
         if (enabled) {
             float centerX = box.size.x / 2.f;
-            float lineX = centerX + (value / 50.f) * (box.size.x / 2.f - 2.f);
+            float lineX = centerX + (clamp(value, -50.f, 50.f) / 50.f) * (box.size.x / 2.f - 2.f);
 
             // Position line
             nvgBeginPath(args.vg);
@@ -454,6 +495,8 @@ struct MicrotuneSlider : OpaqueWidget {
 
     void onDragStart(const event::DragStart& e) override {
         if (e.button == GLFW_MOUSE_BUTTON_LEFT && module) {
+            // 先離開上下行模式，再讀起點：起點是離開後滑桿的實際值，拖曳不跳值
+            module->exitDirectional();
             dragStartValue = module->params[Quantizer::MICROTUNE_PARAM + noteIdx].getValue();
         }
         OpaqueWidget::onDragStart(e);
@@ -471,6 +514,7 @@ struct MicrotuneSlider : OpaqueWidget {
 
     void onDoubleClick(const event::DoubleClick& e) override {
         if (module) {
+            module->exitDirectional();
             module->params[Quantizer::MICROTUNE_PARAM + noteIdx].setValue(0.f);
         }
         OpaqueWidget::onDoubleClick(e);
@@ -596,7 +640,7 @@ struct QuantizerWidget : ModuleWidget {
         const char* scaleNames[16] = {
             "Chromatic", "Major", "Minor", "Penta Major", "Penta Minor",
             "Dorian", "Phrygian", "Lydian", "Mixolydian", "Locrian",
-            "Major Triad", "Minor Triad", "Blues", "Arabic", "Japanese", "Whole Tone"
+            "Major Triad", "Minor Triad", "Blues", "Arabic (Hijaz)", "Japanese (In)", "Whole Tone"
         };
         menu->addChild(createSubmenuItem("Scale Presets", "", [=](Menu* sub) {
             for (int i = 0; i < 16; i++)
@@ -607,11 +651,11 @@ struct QuantizerWidget : ModuleWidget {
         menu->addChild(createSubmenuItem("Microtune Presets", "", [=](Menu* sub) {
             const char* names[] = {
                 "Equal Temperament", "Just Intonation", "Pythagorean", "Quarter-tone",
-                "Maqam Rast (2-Oct)", "Maqam Bayati (2-Oct)", "Maqam Hijaz (2-Oct)", "Maqam Saba (2-Oct)", "Maqam Nahawand (2-Oct)", "Maqam Kurd (2-Oct)",
-                "Makam Rast (2-Oct)", "Makam Ussak (2-Oct)", "Makam Hicaz (2-Oct)", "Makam Segah (2-Oct)",
-                "Dastgah Shur (2-Oct)", "Dastgah Segah (2-Oct)",
-                "Shruti (2-Oct)", "Raga Bhairav (2-Oct)", "Raga Yaman (2-Oct)", "Raga Bhairavi (2-Oct)",
-                "Gagaku (2-Oct)", "In Scale (2-Oct)", "Yo Scale (2-Oct)", "Ryukyu (2-Oct)",
+                "Maqam Rast", "Maqam Bayati", "Maqam Hijaz", "Maqam Saba", "Maqam Nahawand", "Maqam Kurd",
+                "Makam Rast", "Makam Ussak", "Makam Hicaz", "Makam Segah",
+                "Dastgah Shur", "Dastgah Segah",
+                "Shruti", "Raga Bhairav", "Raga Yaman", "Raga Bhairavi",
+                "Gagaku", "In Scale", "Yo Scale", "Ryukyu",
                 "Slendro", "Pelog", "Thai 7-TET",
                 "Chinese Pentatonic"
             };
@@ -626,7 +670,7 @@ struct QuantizerWidget : ModuleWidget {
             }
             sub->addChild(new MenuSeparator);
             sub->addChild(createMenuLabel("Directional (Asc/Desc)"));
-            const char* dirNames[] = {"Turkish Rast ↑↓", "Arabic Hijaz ↑↓", "Miyako-bushi ↑↓"};
+            const char* dirNames[] = {"Turkish Rast (Asc/Desc)", "Arabic Hijaz (Asc/Desc)", "Miyako-bushi (Asc/Desc)"};
             for (int i = 0; i < 3; i++)
                 sub->addChild(createMenuItem(dirNames[i], "", [=]() { m->applyDirectional(i); m->currentPreset = 100 + i; }));
         }));

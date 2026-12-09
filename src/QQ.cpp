@@ -411,8 +411,8 @@ struct CVConnectionLine : Widget {
 // HiddenAttenuatorKnob 現在從 widgets/Knobs.hpp 引入
 
 struct QQScopeDisplay : LedDisplay {
-    QQ* module;
-    ModuleWidget* moduleWidget;
+    QQ* module = nullptr;
+    ModuleWidget* moduleWidget = nullptr;
     
     QQScopeDisplay() {
         box.size = Vec(60, 51);
