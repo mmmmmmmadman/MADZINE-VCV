@@ -1,17 +1,16 @@
 # Manual YAML Schema
 
-單一真相來源。每個模組一個 `modules/{slug}.yaml`，取代原本的 TSV + JSON 雙軌。
+單一真相來源。每個模組一個 `modules_yaml/{slug}.yaml`，取代原本的 TSV + JSON 雙軌。
 
 ## 檔案位置
 
 ```
 Manual/
-  modules/
-    WeiiiDocumenta.yaml      # 新格式（slug 為檔名，一目了然）
+  modules_yaml/
+    WeiiiDocumenta.yaml      # slug 為檔名
     ...
-  generate.py                # YAML → hpp + HTML + website HTML
-  template/
-    manual.html.j2           # HTML template（OKLCH 配色）
+  generate.py                # YAML → src/ManualHelpData.hpp
+  verify.py / verify_cpp.py  # 驗證 yaml 與程式參數名一致
 ```
 
 ## Schema
@@ -35,7 +34,7 @@ features:                       # 卡片 feature list
   zh: [...]
   ja: [...]
 
-manual:                         # 長 HTML 說明（HTML manual 頁用）
+manual:                         # 長說明（原供 HTML 說明書；現為官網手動同步的來源）
   en:
     - heading: "Overview"
       html: |
@@ -65,13 +64,15 @@ controls:                       # 參數/輸入/輸出（hover tooltip 用）
 
 從 `description` + `controls` 生成。格式不變，與現有消費端 `Manual.cpp` 相容。
 
-### 2. `Manual/madzine_modules_compact_v{N}.html`（VCV 內附 HTML 說明書）
+generate.py 目前只產生上面這一個檔。
 
-從 `name/hp/description/features/manual` 生成。用 OKLCH 低彩度紫主題。
+### VCV 內附 HTML 說明書（已停用）
 
-### 3. `madzine-website/modules.html`（網站）
+原 `Manual/madzine_modules_compact_v{N}.html` 已不再產生。
 
-同樣 template，輸出到網站資料夾。單一資料源，避免分岔。
+### `madzine-website/modules.html`（官網，手動維護）
+
+不由 generate.py 產生。yaml 改動需手動同步到官網三語 i18n 鍵，改完以 `node --check` 驗證 script。
 
 ## 配色（OKLCH）
 
@@ -98,24 +99,24 @@ controls:                       # 參數/輸入/輸出（hover tooltip 用）
 
 ```bash
 # 編輯 YAML
-vim Manual/modules/WeiiiDocumenta.yaml
+vim Manual/modules_yaml/WeiiiDocumenta.yaml
 
-# 生成全部輸出
+# 生成 src/ManualHelpData.hpp
 python3 Manual/generate.py
 
 # 驗證
 python3 Manual/verify.py
 
 # 編譯 + 安裝
-make && make install
+RACK_DIR=/Users/madzine/MADZINE/Documents/Tools/Rack-SDK make -j8 install
 ```
 
-## Migration
+## Migration（已完成，僅留紀錄）
 
-一次性：`migrate_to_yaml.py`
+一次性：`migrate_to_yaml.py`（已執行完畢，程式已於 2026-12-09 刪除，需要時從 git 歷史取回）
 - 讀 `src/ManualHelpData.hpp`（controls 來源）
 - 讀 `Manual/modules/*.json`（manual HTML 來源）
-- 合併輸出到 `Manual/modules/*.yaml`
+- 合併輸出到 yaml（現位於 `Manual/modules_yaml/`）
 - 舊 TSV/JSON 改到 `Manual/_archive/`
 
 ## 優先順序

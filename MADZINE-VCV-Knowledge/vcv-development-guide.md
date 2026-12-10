@@ -4,8 +4,8 @@
 > It captures development experience, conventions, and lessons learned from the MADZINE VCV Rack plugin project.
 > All paths use placeholders — replace them with your actual project directories.
 
-Version: 2.5.2
-Last Updated: 2026-02-21
+Version: 2.8.0
+Last Updated: 2026-12-09
 
 ---
 
@@ -56,14 +56,14 @@ Agent tool with subagent_type="vcv-layout"
 
 ## Manual Documentation Update Rules
 
-**Important**: After modifying `Manual/modules/*.json`, you **MUST immediately run in order**:
+**Important**: The single source of the manual is `Manual/modules_yaml/*.yaml` (EN / ZH / JA). After modifying it, you **MUST immediately run**:
 
 ```bash
-python3 Manual/generate_help_data.py   # Update VCV in-module tooltips
-cd Manual && python3 build_manual.py   # Update HTML documentation
+python3 Manual/generate.py   # yaml -> src/ManualHelpData.hpp (VCV tooltips / Manual module)
 ```
 
-This applies to any JSON content change: adding translations, modifying descriptions, etc. Verify output has no errors before continuing.
+- The VCV-side HTML manual is deprecated. The website manual (madzine-website/modules.html) is maintained by hand: sync yaml changes there (all three languages) and run `node --check` on its script.
+- The old `Manual/modules/*.json` + `generate_help_data.py` + `build_manual.py` workflow no longer exists; the `Manual/modules/` panel-image folder was removed on 2026-12-10 (unused by the plugin and the website).
 
 ---
 
@@ -71,8 +71,8 @@ This applies to any JSON content change: adding translations, modifying descript
 
 ### Standard Workflow
 ```bash
-export RACK_DIR=<RACK_SDK_DIR>
-make clean && make && make install
+cd <VCV_PROJECT_DIR>
+RACK_DIR=<RACK_SDK_DIR> make -j8 install
 ```
 
 ### Common Commands
@@ -105,7 +105,7 @@ make dist
 |   |   +-- PanelTheme.hpp      # Theme system
 |   +-- [ModuleName].cpp        # Individual module implementations
 +-- res/                        # SVG panels
-+-- Manual/                     # Interactive documentation (JSON + HTML)
++-- Manual/                     # modules_yaml/*.yaml (manual source) + generate.py
 +-- plugin.json                 # Module registry
 +-- Makefile
 +-- MADZINE_DESIGN_SPECIFICATION.md
@@ -168,11 +168,13 @@ Update location: `"version"` field in `plugin.json`
 
 ## Release Process
 
-1. Test all functionality
-2. Update version in `plugin.json`
-3. `make dist`
-4. Push to GitHub
-5. Wait for VCV Library automated build
+1. Run the three static-analysis scripts in `tools/static_analysis/` (cppcheck, clang-tidy clang-analyzer-*, manifest check)
+2. Update the version in `plugin.json` (the only place), README version and changelog; re-check plugin.json descriptions of changed modules
+3. Commit and push to GitHub
+4. Post `Version:` and `SHA:` (full 40-character commit hash) plus a change summary in the VCV Library submission thread
+5. If the reviewer opens an issue, fix it and reply there with the new SHA
+
+Past rejections (issues #1-#10): invalid plugin.json tags, URL 404, SVG filename case mismatch (twice, Linux is case-sensitive), manifest module not defined in code (twice), build warnings, 109 static-analysis findings.
 
 ---
 
@@ -188,52 +190,14 @@ Update location: `"version"` field in `plugin.json`
 
 ## Known Issues & Notes
 
-### Manual HTML Click Functionality Disappearing
+### Website Manual (modules.html) Editing Notes
 
-**Problem**: When modifying the HTML manual, clicking small cards to open large cards can break due to JavaScript syntax errors.
-
-**Root Causes**:
-1. Deleting HTML elements while their corresponding JavaScript still references them, causing `null` errors
-2. Removing code blocks while accidentally dropping opening/closing braces `{}`
-3. Translation strings with multiline content must use `\n` instead of actual newlines
-
-**Prevention**:
-- After modifying HTML structure, always sync the corresponding JavaScript
-- After each modification, run JavaScript syntax validation:
-  ```bash
-  awk 'NR>=3122 && NR<=3887' manual_file.html > /tmp/js.js && node --check /tmp/js.js
-  ```
-- Translation strings must remain single-line format
-
-### Manual HTML Dual-Card CSS Stacking Issue
-
-**Problem**: When switching between Manual (red) and Quick Reference (blue) dual cards, the bottom card's size and hover effects are inconsistent.
-
-**Root Causes**:
-1. **CSS specificity**: `.card-stack.has-quickref .stacked-card.card-front` (0,0,4,0) is higher than `.stacked-card.card-front.inactive` (0,0,3,0), causing style overrides
-2. **transform property conflict**: Setting only `translate()` on hover without `scale()` overrides the base state scaling, causing the card to suddenly enlarge
-
-**Solution**:
-1. Red card (card-front) when on bottom:
-   - Base: `transform: scale(0.92) translate(3px, 3px)`
-   - Hover: `transform: scale(0.92) translate(25px, 25px)`
-   - Must use `.card-stack.has-quickref .stacked-card.card-front.inactive` selector for higher specificity
-2. Blue card (card-back) when on bottom:
-   - Base: `transform: translate(5px, 5px)`
-   - Hover: `transform: translate(15px, 15px)`
-
-**Key**: When modifying hover transforms, always retain all transform functions from the base state (scale, translate, etc.)
-
-### Manual Version Number Updates
-
-**Important**: Update version number after each Manual content modification to avoid overwriting older versions.
-
-**Update location**: End of `Manual/build_manual.py`
-```python
-with open('module_manual_vX.X.html', 'w', encoding='utf-8') as f:
-    ...
-print("Generated: module_manual_vX.X.html")
-```
+The VCV-side HTML manual and the `build_manual.py` version-number workflow are retired. These lessons still apply to the hand-maintained website manual:
+- When deleting HTML elements, also delete the JavaScript that references them; a `null` error breaks all click handling.
+- When removing code blocks, keep braces `{}` paired.
+- Translation strings stay single-line; use `\n` for line breaks.
+- After each edit, extract the script section and run `node --check`.
+- Dual cards (Manual red / Quick Reference blue): hover transforms must keep every base-state function (write `scale()` and `translate()` together); the bottom-card selector needs higher specificity.
 
 ### UniversalRhythm Array Out-of-Bounds Crash (Fixed in v2.3.7)
 

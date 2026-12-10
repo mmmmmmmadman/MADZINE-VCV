@@ -1,6 +1,6 @@
 # MADZINE Modules for VCV Rack
 
-**Version 2.7.0**
+**Version 2.8.0**
 
 A collection of creative modules for VCV Rack, focusing on rhythm generation, mixing, and experimental sound design.
 
@@ -8,7 +8,7 @@ A collection of creative modules for VCV Rack, focusing on rhythm generation, mi
 
 ### Signature Series
 - **weiii documenta** (12 HP) - 8-layer recording sampler with chaotic parameter morphing, feedback matrix and slice engine
-- **Universal Rhythm** (40 HP) - Cross-cultural rhythm generator based on ethnomusicological principles with 10 world music styles
+- **Universal Rhythm** (40 HP) - Cross-cultural rhythm generator based on ethnomusicological principles with 9 world music styles
 - **Uni Rhythm** (32 HP) - Compact 4-track rhythm generator with Primary-priority merged outputs, derived from Universal Rhythm
 - **Launchpad** (40 HP) - 8x8 grid CV/audio looper with session mode, per-cell recording, and send/return mixer
 
@@ -28,7 +28,7 @@ A collection of creative modules for VCV Rack, focusing on rhythm generation, mi
 
 ### Drum Synthesis
 - **Drummmmmmer** (8 HP) - 4-voice world drum synthesizer with style presets and spread control
-- **theKICK** (8 HP) - Kick drum synthesizer with pitch sweep, bend curve and tanh waveshaper
+- **theKICK** (16 HP) - Kick drum synthesizer with pitch envelope, PM/RM/EXP FM/SYNC modulation oscillator and waveform display
 
 ### Envelope Chain
 - **MAD REPEATER** (6 HP) - 6HP single-stage envelope generator with clock sync, chainable to the right with F expanders for multi-stage envelopes
@@ -71,9 +71,19 @@ Available in the [VCV Rack Library](https://library.vcvrack.com/?brand=MADZINE)
 
 ## Manual
 
-See [https://linktr.ee/madzine](https://linktr.ee/madzine) for the interactive module manual.
+See [https://madzine.work/modules.html](https://madzine.work/modules.html) for the interactive module manual.
 
 ## Changelog
+
+### v2.8.0
+- **Universal Rhythm**, **Uni Rhythm**: phrase engine ported from the Universal Rhythm AU
+  - 9 styles (Jazz removed); LENGTH = steps in one bar (1–16); GROOVE third voice
+  - Timing, RESET, PPQN and preset-load fixes; pattern regeneration moved off the audio thread
+  - Uni Rhythm output limiting and corrected Tube Drive DC blocker
+- **Quantizer**: microtuning preset corrections
+- **theKICK**: 16 HP panel, pitch envelope, modulation oscillator (PM / RM / EXP FM / SYNC) and waveform display
+- **Launchpad**: right-click Load WAV
+- Fixed static analysis findings from the VCV Library review
 
 ### v2.7.0
 - **U8**, **SHINJUKU**, **ALEXANDERPLATZ**: DUCK sidechain inputs now pass through an envelope follower
