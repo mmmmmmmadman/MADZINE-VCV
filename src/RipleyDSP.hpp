@@ -42,182 +42,145 @@ struct ChaosGenerator {
 // 從 EllenRipley.cpp 提取
 // ============================================================
 struct ReverbProcessor {
-    // True-stereo Freeverb-style reverb: each channel (one instance per side) runs its own
-    // eight parallel feedback combs and four series allpasses. Left and right use different
-    // lengths, so the two sides are decorrelated in every band, including the lows.
-    //
-    // Length choice:
-    // - Both sides use eight combs spread over the same range (~23-35 ms at 48 kHz), with
-    //   nearly equal mean length, so neither side is denser or rings longer on average.
-    // - No comb length is close to a whole number of periods of any note C2-C6 (fundamental
-    //   and 3rd harmonic, 44.1 and 48 kHz). The old length 1557 was 12.0 periods of F#4 at
-    //   48 kHz, which made one side up to ~28 dB louder on that note.
-    // - Among such lengths, the L/R sets were searched so that the per-note L/R level
-    //   difference over C2-C6 (sine and triangle, several room/damping/decay settings) has
-    //   no overall bias and small worst cases. Lengths only; no frequency-dependent gain.
-    // - Right allpasses are prime lengths about 13% longer than the left ones; this offsets
-    //   the low-frequency phase between the sides so short reverbs are decorrelated too.
-    static constexpr int NUM_COMBS = 8;
-    static constexpr int NUM_ALLPASS = 4;
-    static constexpr int COMB_SIZES_L[NUM_COMBS] = {1663, 1570, 1480, 1396, 1328, 1246, 1217, 1082};
-    static constexpr int COMB_SIZES_R[NUM_COMBS] = {1614, 1585, 1451, 1411, 1316, 1258, 1189, 1149};
-    static constexpr int ALLPASS_SIZES_L[NUM_ALLPASS] = {556, 441, 341, 225};
-    static constexpr int ALLPASS_SIZES_R[NUM_ALLPASS] = {613, 503, 389, 257};
-    static constexpr int COMB_MAX_SIZE = 1663;
-    static constexpr int ALLPASS_MAX_SIZE = 613;
+    // Freeverb-style parallel comb filters + series allpass
+    static constexpr int COMB_1_SIZE = 1557;
+    static constexpr int COMB_2_SIZE = 1617;
+    static constexpr int COMB_3_SIZE = 1491;
+    static constexpr int COMB_4_SIZE = 1422;
+    static constexpr int COMB_5_SIZE = 1277;
+    static constexpr int COMB_6_SIZE = 1356;
+    static constexpr int COMB_7_SIZE = 1188;
+    static constexpr int COMB_8_SIZE = 1116;
 
-    float combBuffer[NUM_COMBS][COMB_MAX_SIZE];
-    int combIndex[NUM_COMBS] = {0, 0, 0, 0, 0, 0, 0, 0};
-    // Lowpass filters in comb feedback loops
-    float combLp[NUM_COMBS] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    float combBuffer1[COMB_1_SIZE];
+    float combBuffer2[COMB_2_SIZE];
+    float combBuffer3[COMB_3_SIZE];
+    float combBuffer4[COMB_4_SIZE];
+    float combBuffer5[COMB_5_SIZE];
+    float combBuffer6[COMB_6_SIZE];
+    float combBuffer7[COMB_7_SIZE];
+    float combBuffer8[COMB_8_SIZE];
 
-    float allpassBuffer[NUM_ALLPASS][ALLPASS_MAX_SIZE];
-    int allpassIndex[NUM_ALLPASS] = {0, 0, 0, 0};
+    int combIndex1 = 0, combIndex2 = 0, combIndex3 = 0, combIndex4 = 0;
+    int combIndex5 = 0, combIndex6 = 0, combIndex7 = 0, combIndex8 = 0;
 
-    // Highpass filter for reverb output (to remove sub-100Hz)
+    float combLp1 = 0.0f, combLp2 = 0.0f, combLp3 = 0.0f, combLp4 = 0.0f;
+    float combLp5 = 0.0f, combLp6 = 0.0f, combLp7 = 0.0f, combLp8 = 0.0f;
+
     float hpState = 0.0f;
 
-    // Room reflection taps: same comb slots, offsets and gains on both sides.
-    static constexpr int NUM_TAPS = 4;
-    static constexpr int TAP_COMB[NUM_TAPS] = {0, 1, 4, 5};
-    static constexpr float TAP_OFFSET[NUM_TAPS] = {400.0f, 350.0f, 380.0f, 420.0f};
-    static constexpr float TAP_CHAOS[NUM_TAPS] = {50.0f, 40.0f, 45.0f, 55.0f};
-    static constexpr float TAP_GAIN[NUM_TAPS] = {0.15f, 0.12f, 0.13f, 0.11f};
+    static constexpr int ALLPASS_1_SIZE = 556;
+    static constexpr int ALLPASS_2_SIZE = 441;
+    static constexpr int ALLPASS_3_SIZE = 341;
+    static constexpr int ALLPASS_4_SIZE = 225;
 
-    // Each comb's feedback is scaled to its length so all combs decay at the same rate per
-    // second (equal tail decay on both sides), and its output is normalized so steady-state
-    // energy stays the same as at the reference length.
-    static constexpr float COMB_REF_SIZE = 1378.0f;
-    // Comb sum scale: keeps the overall output level of the previous versions (white noise).
-    static constexpr float COMB_OUT_SCALE = 0.4433f;
-    float cachedFeedback = -1.0f;
-    float cachedDamping = -1.0f;
-    bool cachedLeft = true;
-    float combFb[NUM_COMBS] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
-    float combNorm[NUM_COMBS] = {1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f, 1.0f};
+    float allpassBuffer1[ALLPASS_1_SIZE];
+    float allpassBuffer2[ALLPASS_2_SIZE];
+    float allpassBuffer3[ALLPASS_3_SIZE];
+    float allpassBuffer4[ALLPASS_4_SIZE];
 
-    // White-noise power gain of a feedback comb with one-pole lowpass (coeff d) in the loop:
-    // mean over frequency of 1 / (1 - g^2 |H(w)|^2), closed form.
-    static float combEnergy(float g, float d) {
-        // b^2 - 4a^2 factored as d^2 (1 - g^2)(b + 2a) to avoid float cancellation near g = 1
-        float a = 1.0f - d;
-        float b = 1.0f + a * a - g * g * d * d;
-        float denom = std::sqrt(std::max((1.0f - g * g) * (b + 2.0f * a), 1e-12f));
-        return 1.0f + g * g * d / denom;
-    }
-
-    void updateCombCoeffs(float feedback, float dampingCoeff, bool isLeftChannel) {
-        if (feedback == cachedFeedback && dampingCoeff == cachedDamping && isLeftChannel == cachedLeft) return;
-        cachedFeedback = feedback;
-        cachedDamping = dampingCoeff;
-        cachedLeft = isLeftChannel;
-        const int* sizes = isLeftChannel ? COMB_SIZES_L : COMB_SIZES_R;
-        float refEnergy = combEnergy(feedback, dampingCoeff);
-        for (int i = 0; i < NUM_COMBS; i++) {
-            float g = std::pow(feedback, (float)sizes[i] / COMB_REF_SIZE);
-            combFb[i] = g;
-            combNorm[i] = std::sqrt(refEnergy / combEnergy(g, dampingCoeff));
-        }
-    }
+    int allpassIndex1 = 0, allpassIndex2 = 0, allpassIndex3 = 0, allpassIndex4 = 0;
 
     ReverbProcessor() { reset(); }
 
     void reset() {
-        for (int c = 0; c < NUM_COMBS; c++) {
-            for (int i = 0; i < COMB_MAX_SIZE; i++) combBuffer[c][i] = 0.0f;
-            combIndex[c] = 0;
-            combLp[c] = 0.0f;
-        }
-        for (int a = 0; a < NUM_ALLPASS; a++) {
-            for (int i = 0; i < ALLPASS_MAX_SIZE; i++) allpassBuffer[a][i] = 0.0f;
-            allpassIndex[a] = 0;
-        }
+        for (int i = 0; i < COMB_1_SIZE; i++) combBuffer1[i] = 0.0f;
+        for (int i = 0; i < COMB_2_SIZE; i++) combBuffer2[i] = 0.0f;
+        for (int i = 0; i < COMB_3_SIZE; i++) combBuffer3[i] = 0.0f;
+        for (int i = 0; i < COMB_4_SIZE; i++) combBuffer4[i] = 0.0f;
+        for (int i = 0; i < COMB_5_SIZE; i++) combBuffer5[i] = 0.0f;
+        for (int i = 0; i < COMB_6_SIZE; i++) combBuffer6[i] = 0.0f;
+        for (int i = 0; i < COMB_7_SIZE; i++) combBuffer7[i] = 0.0f;
+        for (int i = 0; i < COMB_8_SIZE; i++) combBuffer8[i] = 0.0f;
+
+        for (int i = 0; i < ALLPASS_1_SIZE; i++) allpassBuffer1[i] = 0.0f;
+        for (int i = 0; i < ALLPASS_2_SIZE; i++) allpassBuffer2[i] = 0.0f;
+        for (int i = 0; i < ALLPASS_3_SIZE; i++) allpassBuffer3[i] = 0.0f;
+        for (int i = 0; i < ALLPASS_4_SIZE; i++) allpassBuffer4[i] = 0.0f;
+
+        combIndex1 = combIndex2 = combIndex3 = combIndex4 = 0;
+        combIndex5 = combIndex6 = combIndex7 = combIndex8 = 0;
+        allpassIndex1 = allpassIndex2 = allpassIndex3 = allpassIndex4 = 0;
+
+        combLp1 = combLp2 = combLp3 = combLp4 = 0.0f;
+        combLp5 = combLp6 = combLp7 = combLp8 = 0.0f;
         hpState = 0.0f;
-        cachedFeedback = -1.0f;
-        cachedDamping = -1.0f;
     }
 
-    static float processComb(float input, float* buffer, int size, int& index, float feedback, float& lp, float damping) {
-        if (index >= size) index = 0;
+    float processComb(float input, float* buffer, int size, int& index, float feedback, float& lp, float damping) {
         float output = buffer[index];
-        // Apply lowpass filter to feedback signal
         lp = lp + (output - lp) * damping;
-        // Write input + filtered feedback
         buffer[index] = input + lp * feedback;
-        if (++index >= size) index = 0;
+        index = (index + 1) % size;
         return output;
     }
 
-    // True Schroeder allpass: H(z) = (-g + z^-N) / (1 - g z^-N), |H| = 1 at all frequencies,
-    // so different L/R allpass lengths change phase/time structure but not level.
-    static float processAllpass(float input, float* buffer, int size, int& index, float gain) {
-        if (index >= size) index = 0;
+    float processAllpass(float input, float* buffer, int size, int& index, float gain) {
         float delayed = buffer[index];
-        float w = input + delayed * gain;
-        float output = delayed - w * gain;
-        buffer[index] = w;
-        if (++index >= size) index = 0;
+        float output = -input * gain + delayed;
+        buffer[index] = input + delayed * gain;
+        index = (index + 1) % size;
         return output;
-    }
-
-    static int tapIndex(int index, int offset, int size) {
-        return ((index - offset) % size + size) % size;
     }
 
     float process(float inputL, float inputR, float roomSize, float damping, float decay,
                   bool isLeftChannel, bool chaosEnabled, float chaosOutput, float sampleRate) {
 
-        // Use proper stereo input instead of mixing to mono
         float input = isLeftChannel ? inputL : inputR;
 
-        // Calculate feedback based on decay - much wider range for 10+ second tails
-        float feedback = 0.5f + decay * 0.485f; // 0.5 to 0.985 (near infinite at max)
+        float feedback = 0.5f + decay * 0.485f;
         if (chaosEnabled) {
             feedback += chaosOutput * 0.5f;
             feedback = clamp(feedback, 0.0f, 0.995f);
         }
 
-        // Damping: low value = more damping (darker), high value = less damping (brighter)
         float dampingCoeff = 0.05f + damping * 0.9f;
+        float roomScale = 0.3f + roomSize * 1.4f;
 
-        // Room size scales the comb input and the reflection tap positions
-        float roomScale = 0.3f + roomSize * 1.4f; // 0.3 to 1.7 scaling
-
-        updateCombCoeffs(feedback, dampingCoeff, isLeftChannel);
-        const int* combSizes = isLeftChannel ? COMB_SIZES_L : COMB_SIZES_R;
-        const int* allpassSizes = isLeftChannel ? ALLPASS_SIZES_L : ALLPASS_SIZES_R;
-
-        int tapIdx[NUM_TAPS];
-        for (int t = 0; t < NUM_TAPS; t++) {
-            int c = TAP_COMB[t];
-            int offset = std::max(0, (int)(roomSize * TAP_OFFSET[t] + chaosOutput * TAP_CHAOS[t]));
-            tapIdx[t] = tapIndex(combIndex[c], offset, combSizes[c]);
-        }
-
-        float roomInput = input * roomScale;
         float combOut = 0.0f;
-        for (int c = 0; c < NUM_COMBS; c++) {
-            combOut += combNorm[c] * processComb(roomInput, combBuffer[c], combSizes[c], combIndex[c],
-                                                 combFb[c], combLp[c], dampingCoeff);
+
+        if (isLeftChannel) {
+            int roomOffset1 = std::max(0, (int)(roomSize * 400 + chaosOutput * 50));
+            int roomOffset2 = std::max(0, (int)(roomSize * 350 + chaosOutput * 40));
+
+            int readIdx1 = ((combIndex1 - roomOffset1) % COMB_1_SIZE + COMB_1_SIZE) % COMB_1_SIZE;
+            int readIdx2 = ((combIndex2 - roomOffset2) % COMB_2_SIZE + COMB_2_SIZE) % COMB_2_SIZE;
+
+            float roomInput = input * roomScale;
+            combOut += processComb(roomInput, combBuffer1, COMB_1_SIZE, combIndex1, feedback, combLp1, dampingCoeff);
+            combOut += processComb(roomInput, combBuffer2, COMB_2_SIZE, combIndex2, feedback, combLp2, dampingCoeff);
+            combOut += processComb(roomInput, combBuffer3, COMB_3_SIZE, combIndex3, feedback, combLp3, dampingCoeff);
+            combOut += processComb(roomInput, combBuffer4, COMB_4_SIZE, combIndex4, feedback, combLp4, dampingCoeff);
+
+            combOut += combBuffer1[readIdx1] * roomSize * 0.15f;
+            combOut += combBuffer2[readIdx2] * roomSize * 0.12f;
+        } else {
+            int roomOffset5 = std::max(0, (int)(roomSize * 380 + chaosOutput * 45));
+            int roomOffset6 = std::max(0, (int)(roomSize * 420 + chaosOutput * 55));
+
+            int readIdx5 = ((combIndex5 - roomOffset5) % COMB_5_SIZE + COMB_5_SIZE) % COMB_5_SIZE;
+            int readIdx6 = ((combIndex6 - roomOffset6) % COMB_6_SIZE + COMB_6_SIZE) % COMB_6_SIZE;
+
+            float roomInput = input * roomScale;
+            combOut += processComb(roomInput, combBuffer5, COMB_5_SIZE, combIndex5, feedback, combLp5, dampingCoeff);
+            combOut += processComb(roomInput, combBuffer6, COMB_6_SIZE, combIndex6, feedback, combLp6, dampingCoeff);
+            combOut += processComb(roomInput, combBuffer7, COMB_7_SIZE, combIndex7, feedback, combLp7, dampingCoeff);
+            combOut += processComb(roomInput, combBuffer8, COMB_8_SIZE, combIndex8, feedback, combLp8, dampingCoeff);
+
+            combOut += combBuffer5[readIdx5] * roomSize * 0.13f;
+            combOut += combBuffer6[readIdx6] * roomSize * 0.11f;
         }
 
-        // Add room reflections
-        for (int t = 0; t < NUM_TAPS; t++) {
-            int c = TAP_COMB[t];
-            combOut += combNorm[c] * combBuffer[c][tapIdx[t]] * roomSize * TAP_GAIN[t];
-        }
+        combOut *= 0.25f;
 
-        combOut *= COMB_OUT_SCALE;
-
-        // Series allpass diffusion (own lengths per side)
         float diffused = combOut;
-        for (int a = 0; a < NUM_ALLPASS; a++) {
-            diffused = processAllpass(diffused, allpassBuffer[a], allpassSizes[a], allpassIndex[a], 0.5f);
-        }
+        diffused = processAllpass(diffused, allpassBuffer1, ALLPASS_1_SIZE, allpassIndex1, 0.5f);
+        diffused = processAllpass(diffused, allpassBuffer2, ALLPASS_2_SIZE, allpassIndex2, 0.5f);
+        diffused = processAllpass(diffused, allpassBuffer3, ALLPASS_3_SIZE, allpassIndex3, 0.5f);
+        diffused = processAllpass(diffused, allpassBuffer4, ALLPASS_4_SIZE, allpassIndex4, 0.5f);
 
-        // Apply highpass filter to remove frequencies below ~100Hz
-        float hpCutoff = 100.0f / (sampleRate * 0.5f); // Normalized frequency
-        hpCutoff = clamp(hpCutoff, 0.001f, 0.1f); // Safety clamp
+        float hpCutoff = 100.0f / (sampleRate * 0.5f);
+        hpCutoff = clamp(hpCutoff, 0.001f, 0.1f);
         hpState += (diffused - hpState) * hpCutoff;
         float hpOutput = diffused - hpState;
 
