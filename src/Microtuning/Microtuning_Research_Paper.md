@@ -9,7 +9,7 @@
 
 ## 摘要 Abstract
 
-本論文整理世界各地傳統音樂中的微分音（microtuning）系統，說明其音程結構與文化背景，並逐一對照 MADZINE VCV Rack Quantizer 模組的實作數值。Quantizer 目前內建 28 組微分音預設、3 組上下行預設與 16 組音階遮罩，全部以 C 為主音。本文每個數值標註出處或算法；查不到出處的項目明寫「查無依據」，並在附錄 C 彙整。
+本論文整理世界各地傳統音樂中的微分音（microtuning）系統，說明其音程結構與文化背景，並逐一對照 MADZINE VCV Rack Quantizer 模組的實作數值。Quantizer 目前內建 28 組微分音預設、2 組上下行預設與 16 組音階遮罩，全部以 C 為主音。本文每個數值標註出處或算法；查不到出處的項目明寫「查無依據」，並在附錄 C 彙整。
 
 版本 1.0（2024-12）是實作前的規劃文件，其中「兩個八度」與「預設值建議」的段落與現行程式不符。版本 2.0 改為描述實作現況，並修正 1.0 的錯誤數值。
 
@@ -148,7 +148,7 @@ Quantizer 每個鍵位（C=0、C♯=1 … B=11）有一個微調偏移值。
 
 剛好落在兩鍵正中間（偏移 ±50）時，依音名決定：
 - Rast E½♭ 350 cents：音名屬 E，指派 E 鍵 −50（不是 D♯ +50）。
-- Pelog 第七音 1050 cents：程式註解音名為 B♭，指派 A♯ 鍵 +50。
+- Pelog 第七音 950 cents：落在 A 與 A♯ 正中間，程式註解音名為 B♭，指派 A♯ 鍵 −50。
 - Quarter-tone 黑鍵：設計為白鍵維持 12-TET、黑鍵為其上方四分音，因此 150 cents 寫成 C♯ +50。
 
 例外：上下行預設刻意使用超過 ±50 的值，把某鍵移到另一個音（10.3 節）。
@@ -253,7 +253,11 @@ Jins Hijaz（D E♭ F♯ G）的音分見研究資料 [1]。研究資料只列�
 
 **程式**：預設 6，移到 C 為 C D♭ E F G A♭ B♭，全部 12-TET（偏移 0）。建議遮罩 Arabic (Hijaz)，與此音列相同。
 
-**上下行**：研究資料寫「某些音在下行時降低約 25 cents」「第三音下行時可能降低至 −25 cents」[1]，研究資料未指出原始文獻：**原始出處查無**（2026-12 第 2 輪複查：只找到 [10] Maqam World "Jins Hijaz" 與 Ableton Tuning "Hijaz-2" 寫第三音偏低，兩者不分上下行，也沒有數值）。程式的上下行預設 Arabic Hijaz 依此實作：下行時 E 鍵 −25（10.4 節）。
+**上下行**：研究資料寫「某些音在下行時降低約 25 cents」「第三音下行時可能降低至 −25 cents」[1]，研究資料未指出原始文獻：**原始出處查無**（2026-12 第 2 輪複查：只找到 [10] Maqam World "Jins Hijaz" 與 Ableton Tuning "Hijaz-2" 寫第三音偏低，兩者不分上下行，也沒有數值）。
+
+第 5 輪（2026-12-10）複查：「下行才降」與「25 音分」仍查無。查到的第三音數值都不分上下行：Ayari & McAdams 2003（*Music Perception* 21(2): 159–216, pp. 162–163）轉述 Marcus 1993，稱開羅大會承認 maqām Hijāz 有「縮小的增二度」，偏移以「加減一個畢氏音差」描述，未指明哪一音、未提方向；Özek 對歌手 Kani Karaca 六首 Hicaz 錄音的直方圖峰值為第三音 391.7 與 384.9 音分（https://dergipark.org.tr/en/download/article-file/2120851 ，土耳其）；Al-Derbi & Al Matani 2026（*Rast Musicology Journal* 14(2): 313–349）單一 qanun 實測第三音 404.1 音分。以上三筆為調查回報，本文未逐筆複核原文。Marcus 1989、1993、2007 全文未取得。
+
+**程式**：上下行預設 Arabic Hijaz 因無文獻依據，已於 2026-12-10 移除。
 
 #### 4.1.5 Maqam Saba
 
@@ -352,11 +356,13 @@ Hicaz 四音組有 [4,13,5] 與 [5,12,5] 兩說 [1]。程式採 [4,13,5]。
 
 #### 4.2.6 Makam Segah
 
-Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）[63][64]。此數值與以 Segah 音（Rast 音位 17 commas）為主音、往上取 Rast 音位 22、31、40、48 所得的相對值 5、14、23、31 相同。
+Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）。第 4 輪核對（2026-12-10）：[64] 全文文字層沒有這組數值，只寫 Segâh 音階由 Segâh 五音組加 Hicaz 四音組構成（引 Arel 1993, s. 293–294）；[63] 網頁回 403，未能開頁。此數值目前**未核實到出處**。此數值與以 Segah 音（Rast 音位 17 commas）為主音、往上取 Rast 音位 22、31、40、48 所得的相對值 5、14、23、31 相同。
 
-研究資料另寫 Segâh 四音組為 [5,4,13] [1]，此結構第四音落在 22 commas，與 [63][64] 的 23 不同；[5,4,13] **查無外部依據**。
+研究資料另寫 Segâh 四音組為 [5,4,13] [1]，此結構第四音落在 22 commas，與上列的 23 不同；[5,4,13] **查無外部依據**。
 
-**程式**：預設 13，C 0、D♭ +13.21、E♭ +16.98、F +20.75、G +1.89（31 commas）；A♭ 以上為 12-TET。建議遮罩 Phrygian。
+第 6 輪（2026-12-10）（主要引句與數值已於同日開原文或檢索片段核對，核對範圍見附錄 C.4）：[63] 已開頁。Özkan 在該條（頁 305）寫 Segâh 五音組為「S T K T aralıklı segâh beşlisi」，即 5 9 8 9，相對主音 0/5/14/22/31 commas；同條稱 S T T K（5 9 9 8，0/5/14/23/31）為「segâhta bir tam ferahnâk beşlisi」，是 Segâh makam 內的變體五音組。條目只寫字母，comma 數由字母換算（S=5、K=8、T=9）。實測：Bozkurt 等 (2009) [75] 表 8，16 段 Segah 錄音的第四音峰值在 23.08、23.11 commas，同表 YAEU 理論值為 22，原文稱「22–23 comma dichotomy」。上段 0/5/14/23/31 對應的是 tam ferahnâk beşlisi，不是 Segâh beşlisi。
+
+**程式**：預設 13，2026-12-10 起改用 [63] 的 Segâh beşlisi（0/5/14/22/31 commas）：C 0、D♭ +13.21、E♭ +16.98、F −1.89（22 commas）、G +1.89（31 commas）；A♭ 以上為 12-TET。原值 F +20.75（23 commas）。建議遮罩 Phrygian。
 
 遮罩說明：Phrygian 的 B♭ 與傳統上方 Hicaz 四音組不符；上方 Hicaz 四音組的第七音約為 B −13.21（相對主音 48 commas），落在 B 鍵。使用鍵 C D♭ E♭ F G A♭ B 在 16 組遮罩中沒有完全對應。
 
@@ -508,7 +514,7 @@ Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）[63][64]。此數值�
 
 研究資料的說法：搜尋結果未提供日本音階有明確上行/下行音程差異的證據 [1]。
 
-本文兩說並列。1.0 版說法來自 [38][39]，兩書書名、出版者已補，頁碼待補，本文未能核對原文。
+本文兩說並列。1.0 版說法來自 [38][39]，兩書書名、出版者、全書頁數已補；具體頁碼第 4 輪查無，本文未能核對原文。
 
 #### 6.1.2 都節音階（Miyako-bushi）
 
@@ -521,10 +527,14 @@ Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）[63][64]。此數值�
 
 研究資料：C D♭ F G A♭，半音數 1-4-2-2-3 [1]；未列上行形。
 
-上行形的出處：日文維基「都節音階」引《日本国語大辞典》第 2 版，記都節音階與田舎節音階成對，並記田舎節音階上行「レ・ミ・ソ・ラ・ド・レ」、下行「レ・シ・ラ・ソ・ミ・レ」，上下行導音位置不同 [56]。這證明上原體系的俗樂音階有上下行形的說法（田舎節為例）；都節音階本身的上行形（第六音改為第七音）仍**查無權威出處**（只見低可信度個人網頁；日文維基「五音音階」的表與其矛盾且無出處）。
+上行形的出處：日文維基「都節音階」引《日本国語大辞典》第 2 版，記都節音階與田舎節音階成對，並記田舎節音階上行「レ・ミ・ソ・ラ・ド・レ」、下行「レ・シ・ラ・ソ・ミ・レ」，上下行導音位置不同 [56]。這證明上原體系的俗樂音階有上下行形的說法（田舎節為例）；都節音階本身的上行形（第六音改為第七音）至第 3 輪查無權威出處（只見低可信度個人網頁；日文維基「五音音階」的表與其矛盾且無出處）。
+
+第 4 輪（2026-12-10）：宮內基弥 (2014) [71] 第 108 頁譜例 2 記都節音階為 C D♭ F G (A♭ B♭) C，原文「B♭はその上行形の第５音、A♭はその下行形の第５音で、これらは一般的な傾向として、旋律の上下行に即して、それぞれその音高を変える。ただし例外もよくある。」，並歸於上原《俗楽旋律考》[39]（該句引注未標頁碼）。都節音階上行用小七度因此有出處。
+
+第 6 輪（2026-12-10）（主要引句與數值已於同日開原文或檢索片段核對，核對範圍見附錄 C.4）：上原 [39] 第廿二節（書頁 89–99）以一絃琴量絃長，陰旋為第一音 1、第二音 15/16、第三音 3/4、第四音 2/3、下行第五音 5/8，換成振動數比即 1、16/15、4/3、3/2、8/5；上行第五音給三個值，書頁 92–93 原文「7/12 ト 4/7 トハ西京地歌ニ 5/9 ハ關東ノ長歌ニ之ヲ用ヒ山田流ニ於テハ此三種ヲ混用スル」，書頁 104–105 結論記振動數「12/7、7/4 及ヒ 9/5」。程式的陰旋五個比例與上行 9/5 因此有出處。另有相反的實測：安藤政輝 (1989) [76] 量六位職業箏演奏家的平調子，p.285 稱箏的半音接近畢氏半音（90 cents），比純律（112 cents）窄。
 
 **程式**：
-- 預設 21（In）：C D♭（16/15，+11.73）F（−1.96）G（+1.96）A♭（8/5，+13.69）。純律比例的採用依據為 1.0 版 6.1.6 節的箏調音說法（該說法本身查無依據，見 6.1.6）。建議遮罩 Japanese (In)。
+- 預設 21（In）：C D♭（16/15，+11.73）F（−1.96）G（+1.96）A♭（8/5，+13.69）。比例出處為上原 [39] 書頁 90–93、105–106（第 6 輪）。建議遮罩 Japanese (In)。
 - 上下行預設 Miyako-bushi：下行 A♭ = 8/5（+13.69）；上行改用 B♭ = 9/5 = 1017.60 cents，由 A♭ 鍵發出，偏移 +217.60。套用時自動切到 Japanese (In) 遮罩。
 
 #### 6.1.3 律音階（Ritsu）
@@ -544,7 +554,9 @@ Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）[63][64]。此數值�
 
 1.0 版寫陽音階「用於雅樂」：**查無依據**。
 
-**程式**：預設 22，C D（9/8，+3.91）F（−1.96）G（+1.96）A（5/3，−15.64）。不建議遮罩。純律比例：**查無依據**（研究資料只列音級 [1]，未給比例；附錄 C）。純律下 D 到 A 為 884.36 − 203.91 = 680.45 cents，比純五度 701.96 窄 21.51 cents（狼五度，11 節）。
+第 6 輪（2026-12-10）（主要引句與數值已於同日開原文或檢索片段核對，核對範圍見附錄 C.4）：上原 [39] 書頁 107 記陽旋振動數為第一音 1、第二音 10/9、第三音 4/3、第四音 3/2、下行第五音 5/3、上行第五音 9/5，並自註「但僅ニ數回ノ試驗ニ依テ得タルモノニシテ固ヨリ正確ト云フヲ得ス」。
+
+**程式**：預設 22，2026-12-10 起第二音改用上原的 10/9：C D（10/9，−17.60）F（−1.96）G（+1.96）A（5/3，−15.64）。原值 D 為 9/8（+3.91），9/8 用於陽旋第二音查無出處。不建議遮罩。D 到 A 為 884.36 − 182.40 = 701.96 cents（純五度）。
 
 #### 6.1.5 民謠音階（Min'yo）
 
@@ -552,7 +564,7 @@ Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）[63][64]。此數值�
 
 #### 6.1.6 箏的調音
 
-1.0 版寫箏調音傾向使用純律（大三度 386 vs 400 cents）：**查無依據**。研究資料只寫日本傳統音階不精確符合 12-TET [1]。
+1.0 版寫箏調音傾向使用純律（大三度 386 vs 400 cents）：**查無依據**。第 6 輪：安藤 (1989) [76] 的實測方向相反，p.286「The results of these measurement suggest that koto tuning is comparable to the Pythagorean scale」（調查回報，本文未複核）。研究資料只寫日本傳統音階不精確符合 12-TET [1]。
 
 #### 6.1.7 雅樂十二律（Gagaku）
 
@@ -596,9 +608,11 @@ Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）[63][64]。此數值�
 
 #### 6.2.2 上下行（兩說並列）
 
-1.0 版：琉球音階下行時加入經過音 D，「てぃんさぐぬ花」中的「レ」多用於下行。出處同 6.1.1（[38][39]，頁碼待補）。研究資料：查無日本音階上下行差異的證據 [1]。
+1.0 版：琉球音階下行時加入經過音 D，「てぃんさぐぬ花」中的「レ」多用於下行。出處同 6.1.1（[38][39]，具體頁碼查無）。研究資料：查無日本音階上下行差異的證據 [1]。
 
-**程式**：預設 23，C D（9/8，+3.91）E（5/4，−13.69）F（−1.96）G（+1.96）B（15/8，−11.73）。純律比例：**查無依據**（研究資料只列音級 [1]，未給比例；附錄 C）。D 的偏移一律生效，程式不會依方向加入或省略 D。不建議遮罩。
+第 6 輪（2026-12-10）（主要引句與數值已於同日開原文或檢索片段核對，核對範圍見附錄 C.4）：琉球音階的比例（5/4、15/8 或其他）查無出處。實測：鶏冠井・森下 (2021) [77] 以 Melodyne 量市售 CD 的琉球宮廷音樂「首里節」（音階 B D♯ E F♯ A♯；只有一首曲、一個音源）。以主音為 0、相對平均律的平均值：歌唱（表 7）大三度 −20.51、四度 −4.28、五度 −3.11、大七度 −30.13；三線（表 8）−2.85、−7.65、+15.52、−20.55。原文「主音との音程は平均律の長七度よりも 30.13 cent 狭まっており」。
+
+**程式**：預設 23，2026-12-10 起改用 [77] 的歌唱實測值：C 0、D 0、E −20.51、F −4.28、G −3.11、B −30.13。D 無實測資料，用 12-TET。原值為 5-limit 比例（D +3.91、E −13.69、F −1.96、G +1.96、B −11.73），查無出處。程式不會依方向加入或省略 D。不建議遮罩。
 
 ### 6.3 中國五聲音階
 
@@ -631,9 +645,15 @@ Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）[63][64]。此數值�
 
 研究資料的典型範圍：第二音 120–140、第三音 260–280、第四音 550–570、第五音 690–710、第六音 800–820、第七音 960–990（該節前文引 Surjodiningrat 1972 [48]）[1]。程式數值的第四、五、七音（540、670、1050）落在此範圍之外。
 
-第四音：程式值 540 無出處。研究資料範圍 550–570 依 2.6 最近鍵規則會落在 F♯（−50 至 −30），不是 F；Phrygian 遮罩（含 F、不含 F♯）只對應程式這組無出處的數值。程式數值不改。
+第四音：程式值 540 無文獻出處（實測對照見下段）。研究資料範圍 550–570 依 2.6 最近鍵規則會落在 F♯（−50 至 −30），不是 F；Phrygian 遮罩（含 F、不含 F♯）只對應程式這組無出處的數值。程式數值不改。
 
-**程式**：預設 25，採 1.0 版數值，指派到 C D♭ E♭ F G A♭ B♭：D♭ +20、E♭ −30、F +40、G −30、A♭ 0、B♭ +50。建議遮罩 Phrygian。
+第 4 輪（2026-12-10）實測對照：Rahn (2016) [72] 轉錄 Surjodiningrat 等 1972 [48] 表 6 的 pelog saron 頻率，共 30 組樂團，其中 22 組兩個八度齊全（原書未見；試算表只有編號，沒有樂團名稱）。以下音分由本專案依試算表的 Hz 換算，以每個八度最低鍵為第 1 音。第四音：低八度平均 546、中位數 553、範圍 492–579；高八度平均 549、中位數 551、範圍 512–577；落在 535–545 者每八度各 4 筆，落在 550–570 者每八度各 8 筆。第五音中位數：低八度 674、高八度 678。第七音：低八度平均 947、高八度平均 961，全部樂團最高 1013，沒有任何一筆達到 1040。程式的 540、670 在實測範圍內；程式的 1050 高於全部實測值。「0 120 270 540 670 800 1050」整組數列的出處仍查無。
+
+第 5 輪（2026-12-10）：Scala scale archive 的 `pelog_av.scl`，檔內描述「"Normalised Pelog", Kunst, 1949. Average of 39 Javanese gamelans」，音分 120、270、540、670、785、950、2/1（本文已開檔核對）[73]。程式數值的前五音 0 120 270 540 670 與此檔相同；第六、七音程式為 800、1050，此檔為 785、950。800、1050 查無出處。Kunst 原書未見。
+
+第 6 輪（2026-12-10）（主要引句與數值已於同日開原文或檢索片段核對，核對範圍見附錄 C.4）：Kunst《Music in Java》(1949) [74] Appendix 61（39 組 pelog 樂器的振動數與音分表）的「Average normalized」列，Google Books OCR 片段為「I 120 II 150 III 270 IV 130 V 115 VI 165 VII 250 I」，累計 0 120 270 540 670 785 950 1200，與 [73] 相同；未見整頁影像，頁碼（1973 版 p.573）為 Spiller 2015 轉述，未核對。A. M. Jones、Mantle Hood (1954) 等二手來源的片段數值一致。Sethares 書印第四音程為 150（總和 1220），與上列 130 不符。
+
+**程式**：預設 25，2026-12-10 起改用 Kunst normalised pelog [74] 的 0 120 270 540 670 785 950，指派到 C D♭ E♭ F G A♭ B♭：D♭ +20、E♭ −30、F +40、G −30、A♭ −15、B♭ −50。原值第六、七音為 800、1050（A♭ 0、B♭ +50），查無出處。建議遮罩 Phrygian。
 
 #### 7.1.3 八度拉伸與 Ombak
 
@@ -682,14 +702,13 @@ Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）[63][64]。此數值�
 ### 8.2 選擇理由
 
 - **Blues、Whole Tone**：西方通用音階，不屬於任何微分音預設，提供一般量化用途。Blues 採六音形式（小調五聲加 F♯），Whole Tone 為六個全音。兩者非民族音階，無民族音樂文獻出處。
-- **Arabic = Hijaz**：1.0 版與研究資料都沒有定義「Arabic」遮罩。程式採 Hijaz 音列，理由：(1) 上下行預設 Arabic Hijaz 需要搭配遮罩（Quantizer.cpp 註解：上下行預設必須搭配對應音階，否則移鍵的音會在半音全開時打亂順序）；(2) Hijaz 是本文 Arabic 預設中唯一非 Major/Minor/Phrygian、可用 12-TET 演奏的音列（4.1.4）。名稱寫成「Arabic (Hijaz)」以避免誤解為阿拉伯音樂只有一種音階。
+- **Arabic = Hijaz**：1.0 版與研究資料都沒有定義「Arabic」遮罩。程式採 Hijaz 音列，理由：Hijaz 是本文 Arabic 預設中唯一非 Major/Minor/Phrygian、可用 12-TET 演奏的音列（4.1.4）。名稱寫成「Arabic (Hijaz)」以避免誤解為阿拉伯音樂只有一種音階。
 - **Japanese = In**：同理，1.0 版與研究資料都沒有定義「Japanese」遮罩。程式採 In（都節）音列 C D♭ F G A♭，理由：上下行預設 Miyako-bushi 需要搭配此遮罩。名稱寫成「Japanese (In)」。
 
 ### 8.3 上下行預設自動切遮罩
 
 套用上下行預設時，程式自動切換遮罩（Quantizer.cpp applyDirectional）：
 - Turkish Rast：Major
-- Arabic Hijaz：Arabic (Hijaz)
 - Miyako-bushi：Japanese (In)
 
 一般預設不會自動切遮罩，建議遮罩列於第 9 節，需使用者手動選擇。
@@ -717,7 +736,7 @@ Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）[63][64]。此數值�
 | 10 | Makam Rast | C D E F G A B | 0,0,3.77,0,−15.09,−1.89,0,1.89,0,5.66,0,−13.21 | commas 0 9 17 22 31 40 48 | [1][12]；AEU | Major |
 | 11 | Makam Uşşak | C D E♭ F G | 0,0,−18.87,−5.66,0,−1.89,0,1.89,0,0,0,0 | commas [8,5,9] + 31 | [1]；AEU | Minor |
 | 12 | Makam Hicaz | C D♭ E F G | 0,−9.43,0,0,−15.09,−1.89,0,1.89,0,0,0,0 | commas [4,13,5] + 31 | [1] | Arabic (Hijaz)（上方 A♭ B♭ 屬阿拉伯式；土耳其上方第六音為 A [65]，無完全對應）|
-| 13 | Makam Segah | C D♭ E♭ F G | 0,13.21,0,16.98,0,20.75,0,1.89,0,0,0,0 | commas 0 5 14 23 31 | [63][64] | Phrygian（B♭ 與上方 Hicaz 第七音約 B −13.21 不符，無完全對應）|
+| 13 | Makam Segah | C D♭ E♭ F G | 0,13.21,0,16.98,0,−1.89,0,1.89,0,0,0,0 | commas 0 5 14 22 31 | [63]（Segâh beşlisi S T K T，見 4.2.6）| Phrygian（B♭ 與上方 Hicaz 第七音不符，無完全對應；依 [63] 譜例與音位表換算該音為 49 commas，約 B +9.43，原寫 B −13.21 有誤）|
 | 14 | Dastgah Shur | C D-koron E♭ F G A♭ B♭ | 0,0,−50,0,0,0,0,0,0,0,0,0 | 24 等分 | [20] | Minor |
 | 15 | Dastgah Segah | C D½♭ E½♭ F G½♭ A½♭ B½♭（終止音 E-koron 移到 C）| 0,0,−50,0,−50,0,0,−50,0,−50,0,−50 | 24 等分（Vaziri）| [19][20][24] | Major |
 | 16 | Shruti | 12 鍵各取最近 shruti | 0,−10,4,−6,8,−2,−10,2,−8,6,−4,10 | 比例，取整數 | 5.1.2 | Chromatic |
@@ -725,21 +744,20 @@ Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）[63][64]。此數值�
 | 18 | Raga Yaman | C D E F♯ G A B | 0,0,4,0,8,0,12,2,0,6,0,10 | 比例，取整數 | [1] | Lydian |
 | 19 | Raga Bhairavi | C D♭ E♭ F G A♭ B♭ | 0,−10,0,−6,0,−2,0,2,−8,0,−4,0 | 比例，取整數 | [1] | Phrygian |
 | 20 | Gagaku | 十二律 | 0,13.69,3.91,17.60,7.82,21.51,11.73,1.96,15.64,5.87,19.55,9.78 | 3/2 上疊 11 次 | [40][41][42] | 未指定 |
-| 21 | In Scale | C D♭ F G A♭ | 0,11.73,0,0,0,−1.96,0,1.96,13.69,0,0,0 | 5-limit 比例 | 音列 [1]；純律比例**查無依據**（附錄 C）| Japanese (In) |
-| 22 | Yo Scale | C D F G A | 0,0,3.91,0,0,−1.96,0,1.96,0,−15.64,0,0 | 5-limit 比例 | 音列 [1]；純律比例**查無依據**（附錄 C）| 無 |
-| 23 | Ryukyu | C (D) E F G B | 0,0,3.91,0,−13.69,−1.96,0,1.96,0,0,0,−11.73 | 5-limit 比例 | 音列 [1]；純律比例**查無依據**（附錄 C）| 無 |
+| 21 | In Scale | C D♭ F G A♭ | 0,11.73,0,0,0,−1.96,0,1.96,13.69,0,0,0 | 5-limit 比例 | 音列 [1]；比例 [39] 書頁 90–93、105–106；箏實測 [76] 指向畢氏半音 | Japanese (In) |
+| 22 | Yo Scale | C D F G A | 0,0,−17.60,0,0,−1.96,0,1.96,0,−15.64,0,0 | 1 10/9 4/3 3/2 5/3 | 音列 [1]；比例 [39] 書頁 107（上原自註不精確）| 無 |
+| 23 | Ryukyu | C (D) E F G B | 0,0,0,0,−20.51,−4.28,0,−3.11,0,0,0,−30.13 | 歌唱實測音分 | 音列 [1]；數值 [77] 表 7（一首曲、一個音源；D 無實測）| 無 |
 | 24 | Slendro | C D F G B♭ | 0,0,40,0,0,−20,0,20,0,0,−40,0 | 5 等分 | [1][44] | 無 |
-| 25 | Pelog | C D♭ E♭ F G A♭ B♭ | 0,20,0,−30,0,40,0,−30,0,0,50,0 | 1.0 版數值 | 查無（第四音 540 無出處；研究資料 550–570 會落 F♯）| Phrygian（只對應程式這組無出處數值）|
+| 25 | Pelog | C D♭ E♭ F G A♭ B♭ | 0,20,0,−30,0,40,0,−30,−15,0,−50,0 | 0 120 270 540 670 785 950 | [74] Appendix 61（OCR 片段）；[73] | Phrygian |
 | 26 | Thai 7-TET | C D E♭ F G A B♭ | 0,0,−28.57,42.86,0,14.29,0,−14.29,0,−42.86,28.57,0 | 7 等分 | [58][59][60][61]（有爭議）| Dorian |
 | 27 | Chinese Pentatonic | C D E G A | 0,0,3.91,0,7.82,0,0,1.96,0,5.87,0,0 | 三分損益 | [41] | Penta Major |
 
-### 9.2 上下行預設（3 組）
+### 9.2 上下行預設（2 組）
 
 | # | 名稱 | 上行偏移 | 下行偏移 | 出處 | 自動遮罩 |
 |---|------|----------|----------|------|----------|
 | D0 | Turkish Rast | 同預設 10（B −13.21，48 commas）| 同預設 10，B 改 −103.77（44 commas）| [12] | Major |
-| D1 | Arabic Hijaz | 全 0 | E −25，其餘 0 | [1]（原始出處查無）| Arabic (Hijaz) |
-| D2 | Miyako-bushi | 0,11.73,0,0,0,−1.96,0,1.96,217.60,0,0,0 | 0,11.73,0,0,0,−1.96,0,1.96,13.69,0,0,0 | 1.0 版 [39][56]（兩說並列；都節上行形查無權威出處，見 6.1.2）| Japanese (In) |
+| D1 | Miyako-bushi | 0,11.73,0,0,0,−1.96,0,1.96,217.60,0,0,0 | 0,11.73,0,0,0,−1.96,0,1.96,13.69,0,0,0 | 1.0 版 [39][56]；上行用小七度見 [71]；9/5 見 [39] 書頁 92–93、104–105（6.1.2）| Japanese (In) |
 
 ---
 
@@ -776,7 +794,7 @@ Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）[63][64]。此數值�
 
 上下行模式中，以下任一操作都會離開上下行模式（exitDirectional）：從選單換音階、開關任一音符、拖曳或雙擊任一微調滑桿。
 
-離開時滑桿改回一般值：上行值在 ±50 內的鍵維持滑桿現值（即套用時寫入的上行值）；上行值超出 ±50 的鍵改用下行值；若下行值也超出 ±50，該滑桿保持原值。三組上下行預設中只有 Miyako-bushi 的 A♭ 鍵上行值超出範圍（上行 +217.60、下行 +13.69），離開後該鍵為 +13.69；Turkish Rast 的 B 鍵上行 −13.21 在範圍內，離開後為 −13.21，下行的 −103.77 超出 ±50，不再出現；Arabic Hijaz 離開後全部為 0。
+離開時滑桿改回一般值：上行值在 ±50 內的鍵維持滑桿現值（即套用時寫入的上行值）；上行值超出 ±50 的鍵改用下行值；若下行值也超出 ±50，該滑桿保持原值。兩組上下行預設中只有 Miyako-bushi 的 A♭ 鍵上行值超出範圍（上行 +217.60、下行 +13.69），離開後該鍵為 +13.69；Turkish Rast 的 B 鍵上行 −13.21 在範圍內，離開後為 −13.21，下行的 −103.77 超出 ±50，不再出現。
 
 隨機化不套用上述補值規則：Rack 先隨機化所有參數（含微調滑桿），程式的 onRandomize 只關閉上下行模式並隨機開關音符，滑桿保留隨機值。
 
@@ -790,11 +808,11 @@ Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）[63][64]。此數值�
 2. **滑桿只顯示上行值**：上下行預設套用後，滑桿顯示上行值並夾在 ±50 內。Rast B 鍵下行 −103.77、都節 A♭ 鍵上行 +217.60 都無法在滑桿上顯示；Rast B 鍵滑桿顯示上行值 −13.21，都節 A♭ 鍵滑桿顯示 +50。
 3. **方向只看前一個音**：程式無法預知下一個音。例：都節中從 G 上到 A♭ 鍵後立即折回 G，傳統上應用 A♭，程式依「上行」發出 B♭。
 4. **不能依方向省略音**：上下行預設只能改音高，不能讓某音在某方向消失。Yaman 上行省略或弱化 Sa/Pa（5.1.4）、琉球下行才加 D 等說法無法實作。
-5. **遮罩切換**：一般預設不會自動切遮罩；上下行預設會自動切（Rast 到 Major、Hijaz 到 Arabic (Hijaz)、都節到 Japanese (In)）。
+5. **遮罩切換**：一般預設不會自動切遮罩；上下行預設會自動切（Rast 到 Major、都節到 Japanese (In)）。
 6. **手動操作即離開上下行模式**：換音階、開關任一音符、拖曳或雙擊微調滑桿都會離開並套用補值規則；隨機化也會離開，但只關閉模式，滑桿保留隨機值。方向差異隨之消失（10.4 節）。
 7. **甘美朗**：八度拉伸（1200–1220 cents）與 ombak 未實作；每團調音不同的特性只能由使用者手動調整。
-8. **Yo 狼五度**：Yo 預設採純律，D（9/8）到 A（5/3）為 680.45 cents，比純五度窄 21.51 cents。
-9. **Pelog 數值**：程式數值（540、670、1050）與研究資料 Surjodiningrat 相關範圍（550–570、690–710、960–990）不同，程式數值本身查無出處。
+8. **Yo 第二音**：Yo 預設依上原 [39] 用 10/9，D 到 A 為純五度；上原自註該組量測不精確。
+9. **Pelog 數值**：程式採 Kunst 39 組平均 [74]（540、670、950），與研究資料 Surjodiningrat 相關範圍（550–570、690–710、960–990）不同。
 10. **koron 精度**：Farhat 實測 koron 約 −60 至 −65（340 相對 400、835 相對 900），超出滑桿範圍，程式採 −50（4.3.3）。
 11. **絕對音高**：程式只處理相對音分。雅樂笙 A = 430 Hz [55] 等絕對音高需由使用者另行調整。
 
@@ -804,7 +822,7 @@ Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）[63][64]。此數值�
 
 ### 12.1 主要發現
 
-1. 中東與南亞系統的微分音多數可用 12 鍵加 ±50 偏移近似；方向差異（土耳其 Rast 第七音、阿拉伯 Hijaz 下行第三音）需另設上下行預設。
+1. 中東與南亞系統的微分音多數可用 12 鍵加 ±50 偏移近似；方向差異（土耳其 Rast 第七音）需另設上下行預設；阿拉伯 Hijaz 下行第三音的說法查無文獻，未實作。
 2. 日本音階是否有上下行差異，1.0 版（依上原、小泉）與研究資料說法相反，本文並列。
 3. 1.0 版「需要兩個八度」的分類未被採用：程式所有預設兩個八度數值相同。
 4. 甘美朗與傳統實測數據的個別差異大，固定數值只能作為起點。
@@ -814,7 +832,7 @@ Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）[63][64]。此數值�
 1.0 版的 Phase 1–4 規劃已改為以下實作：
 - 24 支微調滑桿（兩個八度），預設兩個八度寫入相同值。
 - 28 組微調預設（第 9.1 節）。
-- 3 組上下行預設，依前一個音判斷方向（第 9.2、10.3 節）。
+- 2 組上下行預設，依前一個音判斷方向（第 9.2、10.3 節）。
 - 16 組音階遮罩（第 8 節），上下行預設自動切遮罩。
 
 ### 12.3 預設庫現況
@@ -874,7 +892,7 @@ Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）[63][64]。此數值�
 - [29] Thakur, Dinesh S. (2015). "The Notion of Twenty-Two Shrutis." *Resonance* 20(6): 515–531. DOI 10.1007/s12045-015-0211-6. https://www.ias.ac.in/article/fulltext/reso/020/06/0515-0531（延伸閱讀）
 - [30] Ghosh, Rajarshi & Athipatla, Jayanth (2025). "ShrutiSense: Microtonal Modeling and Correction in Indian Classical Music." arXiv:2508.01498（延伸閱讀）
 - [31] PureTones, "Bharat and Sarang Dev's 22 Shrutis". https://puretones.sadharani.com/（延伸閱讀）
-- [32] Powers, H. S. (1980). "Mode." In *New Grove Dictionary of Music*.（卷、頁待補）（延伸閱讀）
+- [32] Powers, Harold S. (1980). "Mode." In *The New Grove Dictionary of Music and Musicians*, ed. Stanley Sadie. London: Macmillan. 12: 376–450.（卷頁依哈佛圖書館引用範例 https://guides.library.harvard.edu/c.php?g=310120&p=2679810 ，出版者目次未能確認）（延伸閱讀）
 
 ### Japanese Scales
 
@@ -883,8 +901,8 @@ Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）[63][64]。此數值�
 - [35] Wikipedia, "Japanese musical scales". https://en.wikipedia.org/wiki/Japanese_musical_scales（延伸閱讀）
 - [36] Wikipedia, "Ritsu and ryo scales". https://en.wikipedia.org/wiki/Ritsu_and_ryo_scales（延伸閱讀）
 - [37] Piano Scales, "Japanese Scales". https://www.pianoscales.org/（延伸閱讀）
-- [38] 小泉文夫 (1958). 『日本伝統音楽の研究 1：民謡研究の方法と音階の基本構造』. 東京：音楽之友社.（四音組理論出處；頁碼待補）
-- [39] 上原六四郎 (1895). 『俗楽旋律考』. 東京：金港堂.（頁碼待補）
+- [38] 小泉文夫 (1958). 『日本伝統音楽の研究 1：民謡研究の方法と音階の基本構造』. 東京：音楽之友社. 278p.（四音組理論出處；全書頁數依國會圖書館目錄 https://ndlsearch.ndl.go.jp/en/books/R100000002-I000001701663 ；具體頁碼查無）
+- [39] 上原六四郎 (1895). 『俗楽旋律考』. 東京：金港堂. 113p. 國會圖書館數位館藏 DOI 10.11501/856052（目錄 https://ndlsearch.ndl.go.jp/en/books/R100000002-I000000491479 ；[71] 引其第 20–22、68、79 頁；第 6 輪：陰旋絃長表書頁 90–93、振動數表書頁 105–106、陽旋書頁 107、律旋書頁 98–99。全文 https://lab.ndl.go.jp/dl/api/book/fulltext-json/856052 ）
 - [40] Wikipedia（日文）, 「十二律」. https://ja.wikipedia.org/wiki/十二律
 - [41] Wikipedia（日文）, 「三分損益法」. https://ja.wikipedia.org/wiki/三分損益法
 - [42] Wikipedia（日文）, 「笙」. https://ja.wikipedia.org/wiki/笙
@@ -897,7 +915,7 @@ Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）[63][64]。此數值�
 - [46] Microtonal Theory, "Indonesian Gamelan". https://www.microtonaltheory.com/microtonal-ethnography/indonesian-gamelan（延伸閱讀）
 - [47] Ableton Tuning, "A Guide to the Sundanese Gamelan Tuning". https://tuning.ableton.com/sundanese-gamelan/intro-to-sundanese-gamelan/（延伸閱讀）
 - [48] Surjodiningrat, Wasisto, P. J. Sudarjana & Adhi Susanto (1972). *Tone Measurements of Outstanding Javanese Gamelans in Jogjakarta and Surakarta*. Jogjakarta: Gadjah Mada University Press.（76 組甘美朗測量；印尼文版 *Penjelidikan dalam pengukuran nada gamelan-gamelan djawa terkemuka di Jogjakarta dan Surakarta*，1993 年第二版）
-- [49] Carterette, E. C., & Kendall, R. A. (1994). "On the Tuning and Stretched Octave of Javanese Gamelans." *Leonardo Music Journal* 4: 59–（迄頁未確認）. DOI 10.2307/1513182
+- [49] Carterette, E. C., & Kendall, R. A. (1994). "On the Tuning and Stretched Octave of Javanese Gamelans." *Leonardo Music Journal* 4: 59–68. DOI 10.2307/1513182（迄頁依 Semantic Scholar 紀錄；Crossref、JSTOR 未能確認）
 - [50] Sethares, W. A., & Vitale, W. (2022). "Ombak and octave stretching in Balinese gamelan." *Journal of Mathematics and Music* 16(1): 1–17. DOI 10.1080/17459737.2020.1812128（線上首刊 2020）
 - [51] Polansky, Larry (1984). "Tuning Systems in American Gamelan, Part I: Interval Sizes in Javanese Slendro." *Balungan* 1(2): 9–11.（本條原另列的 "Notes on The Tunings Of Three Central Javanese Slendro/Pelog Pairs"：查無）
 - [52] Kunst, Jaap (1973). *Music in Java*. 3rd enlarged ed., ed. E. L. Heins. The Hague: Martinus Nijhoff. 2 vols.
@@ -912,22 +930,32 @@ Segâh 五音組為 0/5/14/23/31 commas（音程 5 9 9 8）[63][64]。此數值�
 - [55] Stanford Gagaku, "Shō". https://gagaku.stanford.edu/en/woodwinds/sho/（"tuned to an A-430Hz"；17 管中 15 管發聲）
 - [56] Wikipedia（日文）, 「都節音階」. https://ja.wikipedia.org/wiki/都節音階（該條引《日本国語大辞典》第 2 版，小学館，「都節音階」「田舎節音階」條；辭典原文未見）
 - [57] Alizadeh, H. (2009). *Theory of Iranian Music*. Tehran: Mahur.（轉引自 [21]，原書未見）
-- [58] Garzoli, John (2015). "The Myth of Equidistance in Thai Tuning." *Analytical Approaches to World Music* 4(2).
+- [58] Garzoli, John (2015). "The Myth of Equidistance in Thai Tuning." *Analytical Approaches to World Music* 4(2): 1–29. https://www.oldaawmjournal.iftawm.org/articles/2015b/Garzoli_AAWM_Vol_4_2.pdf
 - [59] Ellis, Alexander J. (1885b). "On the Musical Scales of Various Nations: Appendix." *Journal of the Society of Arts* 33: 1102–07.（轉引自 [58]，原文未見）
 - [60] Morton, David (1970). "Thai Traditional Music: Hot-House Plant or Sturdy Stock." *Journal of the Siam Society* 58(2): 1–44.（轉引自 [58]，原文未見）
 - [61] Morton, David (1976). *The Traditional Music of Thailand*. University of California Press.（轉引自 [58]，原書未見）
-- [62] hmt（Haskell 音樂理論程式庫）中 Polansky 1984 Slendro 數據的轉錄.（作者、網址待補）
+- [62] Drape, Rohan. hmt（Haskell Music Theory）0.20, 模組 `Music.Theory.Tuning.Polansky_1984`. https://hackage.haskell.org/package/hmt-0.20/docs/Music-Theory-Tuning-Polansky_1984.html（轉錄 Polansky, Larry (1984). "Tuning Systems in American Gamelan, Part I: Interval Sizes in Javanese Slendro." *Balungan* 1(2): 9–11。8 組調音最小 206、最大 268.5；頁面只標「K」，未寫出 Kunst）
 
 ### 2026-12 第 3 輪新增
 
-- [63] TDV İslâm Ansiklopedisi, "Segâh". https://islamansiklopedisi.org.tr/segah
-- [64] DergiPark 論文（Segâh 五音組 0/5/14/23/31 commas；作者、篇名、期刊待補）. https://dergipark.org.tr/en/download/article-file/2202253
-- [65] TDV İslâm Ansiklopedisi, "Hicaz (Mûsiki)". https://islamansiklopedisi.org.tr/hicaz--musiki
+- [63] Özkan, İsmail Hakkı (2009). "Segâh". *TDV İslâm Ansiklopedisi* 36: 304–306. İstanbul. https://islamansiklopedisi.org.tr/segah ；印刷版掃描 https://cdn2.islamansiklopedisi.org.tr/dosya/36/C36011923.pdf（第 6 輪已開頁）
+- [64] Aykurt, Hakan (2022). "Makam Nazariyesine Halk Mûsikîsi Üzerinden Bir Bakış: Tam Perdelerle Segâh'ta Karar Eden Makam ve Terkibler." *Porte Akademik Müzik ve Dans Araştırmaları Dergisi* 22: 38–56. DOI 10.59446/porteakademik.1060393. https://dergipark.org.tr/en/download/article-file/2202253（第 4 輪：全文文字層沒有 0/5/14/23/31 這組 comma 數值）
+- [65] Özkan, İsmail Hakkı. "Hicaz". *TDV İslâm Ansiklopedisi* 17: 440–441. https://islamansiklopedisi.org.tr/hicaz--musiki ；印刷版掃描 https://cdn2.islamansiklopedisi.org.tr/dosya/17/C17005926.pdf（第 4 輪已開掃描頁：「yerinde hicaz dörtlüsüne nevâda rast beşlisinin eklenmesinden」）
 - [66] Maqam World, "Maqam Hijaz". https://www.maqamworld.com/en/maqam/hijaz.php
 - [67] Maqam World, "Maqam Saba". https://www.maqamworld.com/en/maqam/saba.php
 - [68] Maqam World, "Maqam Rast". https://www.maqamworld.com/en/maqam/rast.php
 - [69] Wikipedia, "Yaman (raga)". https://en.wikipedia.org/wiki/Yaman_(raga)
 - [70] Maqam World, "Arabic Jins". https://www.maqamworld.com/en/jins.php
+
+### 2026-12 第 4 輪新增
+
+- [71] 宮內基弥 (2014).「小泉文夫の民謡音階について：東北地方の三味線を題材に」.『東京藝術大学音楽学部紀要』40: 107–124. https://geidai.repo.nii.ac.jp/records/598
+- [73] Scala Scale Archive, `pelog_av.scl`. https://www.huygens-fokker.org/docs/scales.zip（描述稱出自 Kunst 1949，39 組爪哇甘美朗平均；Kunst 原書未見）
+- [74] Kunst, Jaap (1949). *Music in Java: Its History, Its Theory and Its Technique*. The Hague: Martinus Nijhoff. Appendix 61.（只見 Google Books OCR 片段，id WHoHAQAAMAAJ；頁碼未核對）
+- [75] Bozkurt, B., Yarman, O., Karaosmanoğlu, M. K., Akkoç, C. (2009). "Weighing Diverse Theoretical Models on Turkish Maqam Music Against Pitch Measurements." *Journal of New Music Research* 38(1): 45–70. DOI 10.1080/09298210903147673
+- [76] Ando, Masateru (1989). "Koto scales and tuning." *Journal of the Acoustical Society of Japan (E)* 10(5): 279–287. DOI 10.1250/ast.10.279
+- [77] 鶏冠井健人・森下修次 (2021).「ブータン音階と琉球音階の微分音程」.『新潟大学教育学部研究紀要』14(2): 215–223. https://niigata-u.repo.nii.ac.jp/record/2000388/files/14%282%29_215-223.pdf
+- [72] Rahn, Jay (2016). Surjodiningrat 等 1972 表 6 pelog saron 頻率的轉錄試算表. YorkSpace, York University. http://yorkspace.library.yorku.ca/xmlui/handle/10315/32503
 
 ---
 
@@ -1017,7 +1045,7 @@ const float PRESETS[][12] = {
     {0,0,3.77,0,-15.09,-1.89,0,1.89,0,5.66,0,-13.21},                  // 10 Makam Rast
     {0,0,-18.87,-5.66,0,-1.89,0,1.89,0,0,0,0},                         // 11 Makam Ussak
     {0,-9.43,0,0,-15.09,-1.89,0,1.89,0,0,0,0},                         // 12 Makam Hicaz
-    {0,13.21,0,16.98,0,20.75,0,1.89,0,0,0,0},                          // 13 Makam Segah
+    {0,13.21,0,16.98,0,-1.89,0,1.89,0,0,0,0},                          // 13 Makam Segah
     {0,0,-50,0,0,0,0,0,0,0,0,0},                                       // 14 Dastgah Shur
     {0,0,-50,0,-50,0,0,-50,0,-50,0,-50},                               // 15 Dastgah Segah
     {0,-10,4,-6,8,-2,-10,2,-8,6,-4,10},                                // 16 Shruti
@@ -1026,10 +1054,10 @@ const float PRESETS[][12] = {
     {0,-10,0,-6,0,-2,0,2,-8,0,-4,0},                                   // 19 Raga Bhairavi
     {0,13.69,3.91,17.60,7.82,21.51,11.73,1.96,15.64,5.87,19.55,9.78},  // 20 Gagaku
     {0,11.73,0,0,0,-1.96,0,1.96,13.69,0,0,0},                          // 21 In Scale
-    {0,0,3.91,0,0,-1.96,0,1.96,0,-15.64,0,0},                          // 22 Yo Scale
-    {0,0,3.91,0,-13.69,-1.96,0,1.96,0,0,0,-11.73},                     // 23 Ryukyu
+    {0,0,-17.60,0,0,-1.96,0,1.96,0,-15.64,0,0},                        // 22 Yo Scale
+    {0,0,0,0,-20.51,-4.28,0,-3.11,0,0,0,-30.13},                       // 23 Ryukyu
     {0,0,40,0,0,-20,0,20,0,0,-40,0},                                   // 24 Slendro
-    {0,20,0,-30,0,40,0,-30,0,0,50,0},                                  // 25 Pelog
+    {0,20,0,-30,0,40,0,-30,-15,0,-50,0},                               // 25 Pelog
     {0,0,-28.57,42.86,0,14.29,0,-14.29,0,-42.86,28.57,0},              // 26 Thai 7-TET
     {0,0,3.91,0,7.82,0,0,1.96,0,5.87,0,0}                              // 27 Chinese Pentatonic
 };
@@ -1038,8 +1066,6 @@ const float PRESETS[][12] = {
 const float DIRECTIONAL[][2][12] = {
     {{0,0,3.77,0,-15.09,-1.89,0,1.89,0,5.66,0,-13.21},                // Turkish Rast
      {0,0,3.77,0,-15.09,-1.89,0,1.89,0,5.66,0,-103.77}},
-    {{0,0,0,0,0,0,0,0,0,0,0,0},                                       // Arabic Hijaz
-     {0,0,0,0,-25,0,0,0,0,0,0,0}},
     {{0,11.73,0,0,0,-1.96,0,1.96,217.60,0,0,0},                       // Miyako-bushi
      {0,11.73,0,0,0,-1.96,0,1.96,13.69,0,0,0}}
 };
@@ -1053,21 +1079,30 @@ const float DIRECTIONAL[][2][12] = {
 
 - 「Ramal Tuti」音名（4.1.1；由 Yakah 起算兩個八度已有出處 [8]）
 - Maqam Sikah 上八度不同四分音位置（4.1.8）
-- Hijaz 下行第三音 −25 的原始文獻（4.1.4；只找到不分方向、無數值的「第三音偏低」）
+- Hijaz 下行第三音 −25 的原始文獻（4.1.4；只找到不分方向、無數值的「第三音偏低」；第 4 輪複查 Maqam World、Ableton Tuning、Abu Shumays 2009 仍查無，Marcus 1993 全文未取得；第 5 輪仍查無，上下行預設 Arabic Hijaz 已於 2026-12-10 自程式移除）
 - 土耳其 Rast 第三音上下行 ±1 comma（4.2.2，已刪除）
 - 土耳其 Segâh 四音組 [5,4,13]（4.2.6，無外部依據）
 - 波斯 koron/sori 50–60（4.3.1；只找到 LilyPond 60/40 與 Farhat 實測 −60 至 −65）、波斯上下行差異（4.3.1）
 - Shruti 1.0 版標名與 22 shruti 傳統名稱的出處（5.1.2、附錄 A.3）
 - Raga Bhairav 搖擺範圍「Re2 到 Re4」（5.1.3，研究資料說法）
 - 印度三個八度說法的出處（5.1.8）
-- 日本音階上下行差異（6.1.1、6.1.2、6.2.2，兩說並列；[38][39] 頁碼待補）；都節音階上行形本身無權威出處（6.1.2；上原體系有上下行形的例證為田舎節 [56]）
+- 日本音階上下行差異（6.1.1、6.2.2，兩說並列；[38] 具體頁碼查無）
 - 律音階下行 A♭、上行 B♭（6.1.3）
 - 陽音階用於雅樂（6.1.4）
-- 箏調音傾向純律（6.1.6）
+- 箏調音傾向純律（6.1.6；[76] 實測方向相反）
 - 笙、篳篥、龍笛實測音分（6.1.7）
 - 中國傳統音樂主要使用純律（6.3，已刪除）
-- Pelog 程式數值 0 120 270 540 670 800 1050（7.1.2；第四音 540 無出處，研究資料範圍 550–570 依最近鍵規則會落 F♯）
-- 陰旋、陽旋、琉球預設（21–23）的 5-limit 純律比例（6.1.2、6.1.4、6.2.2、9.1 表）：研究資料 [1] 只列音級，未給比例；陰旋的採用依據為 1.0 版箏調音說法，該說法本身查無依據（6.1.6）
+- 琉球音階的比例（6.2.2）：查無；程式已改用 [77] 實測音分，D 無實測
+
+### C.4 第 6 輪（2026-12-10）移出本清單的項目（程式數值同日修改）
+
+- Makam Segah 五音組：改用 [63] 的 Segâh beşlisi 0/5/14/22/31（4.2.6）
+- 陰旋五個比例與都節上行 9/5：[39]（6.1.2）
+- 陽旋比例：[39] 書頁 107，第二音由 9/8 改 10/9（6.1.4）
+- Pelog：改用 Kunst normalised pelog [74]，原 800、1050 查無出處（7.1.2）
+- 琉球：原 5-limit 比例查無出處，改用 [77] 首里節歌唱實測（6.2.2）
+
+第 6 輪已核對的原文：[63] 網頁的「S T K T aralıklı segâh beşlisi」與「S T T K aralıkları ile segâhta bir tam ferahnâk beşlisidir」；[75] 表 8 的 23.08、23.11 與「22–23 comma dichotomy」；[39] 書頁 106–107 頁圖的陰旋、陽旋振動數表，以及全文的流派句與陽旋自註；[76] 的「Pythagorean semi-tone (90 cents)」；[77] 表 7 歌唱平均值；[74] 的 Google Books 檢索片段（1949 版與 Springer 重印本）。未核對：[39] 書頁 90–93 絃長表逐格數字、[76] p.286 引句、[77] 表 8 三線全部數值、[74] 頁碼與整頁影像、comma 換算所用的音位表。
 
 ### C.1 第 2 輪引用審查後移出本清單、改為有出處的項目
 
@@ -1084,7 +1119,11 @@ const float DIRECTIONAL[][2][12] = {
 - Maqam Hijaz 上方 jins（4.1.4）：第四級接 Jins Nahawand 或 Jins Rast [66]
 - Maqam Saba 第五音以上（4.1.5）：第三級接 Jins Hijaz [67]
 - Raga Yaman 上行省略音（5.1.4）：當代實踐常省略或弱化 Sa 與 Pa，Re 不省略 [69]；1.0 版「省略 Re」與此不符
-- 土耳其 Segah 第五音 31 commas（4.2.6）：[63][64]
+- 土耳其 Segah 第五音 31 commas（4.2.6）：[63][64]（第 4 輪核對後撤回，見附錄 C 主清單）
+
+### C.3 第 4 輪移出本清單、改為有出處的項目
+
+- 都節音階上行用小七度（6.1.2）：宮內 2014 [71]，歸於上原 [39]，註明例外常見
 
 ---
 

@@ -114,7 +114,7 @@ manual_html_raw:
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
     <li><b>EXT IN</b>: one input per role, used by voice 1 of that role.</li>
     <li><b>VCA</b>: each voice-1 hit opens the input with an envelope; decay = 200 ms x DECAY, shorter for softer hits; level = hit velocity, x1.5 on accented hits.</li>
-    <li><b>MIX</b>: crossfades internal synth and external audio. Voice 2 has no external input on the panel, so at MIX 100% voice-2 hits are silent.</li>
+    <li><b>MIX</b>: crossfades internal synth and external audio. Voice 2 has no external input on the panel, so at MIX 100% voice-2 hits are silent. The GROOVE third voice is internal synth only, so it is also silent at MIX 100%.</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Master Section</h3>
@@ -222,7 +222,7 @@ manual_html_raw:
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
     <li><b>EXT IN</b>：每個角色一個輸入，由該角色第 1 聲使用。</li>
     <li><b>VCA</b>：第 1 聲每次打擊以包絡打開輸入；衰減 = 200 ms x DECAY，力度越小衰減越短；音量 = 打擊力度，重音時 x1.5。</li>
-    <li><b>MIX</b>：在內建合成與外部音訊之間交叉混合。第 2 聲在面板上沒有外部輸入，MIX 100% 時第 2 聲的打擊沒有聲音。</li>
+    <li><b>MIX</b>：在內建合成與外部音訊之間交叉混合。第 2 聲在面板上沒有外部輸入，MIX 100% 時第 2 聲的打擊沒有聲音。GROOVE 的第 3 聲只用內建合成，MIX 100% 時同樣沒有聲音。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Master 區</h3>
@@ -330,7 +330,7 @@ manual_html_raw:
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
     <li><b>EXT IN</b>：ロールごとに 1 入力、そのロールのボイス 1 が使います。</li>
     <li><b>VCA</b>：ボイス 1 の打点ごとにエンベロープで入力を開きます。ディケイ = 200 ms x DECAY（ベロシティが小さいほど短い）、レベル = 打点のベロシティ、アクセント時 x1.5。</li>
-    <li><b>MIX</b>：内部シンセと外部オーディオをクロスフェードします。ボイス 2 にはパネル上の外部入力がないため、MIX 100% ではボイス 2 の打点は無音です。</li>
+    <li><b>MIX</b>：内部シンセと外部オーディオをクロスフェードします。ボイス 2 にはパネル上の外部入力がないため、MIX 100% ではボイス 2 の打点は無音です。GROOVE の 3 番目のボイスは内部シンセのみのため、MIX 100% では同じく無音です。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">マスターセクション</h3>
@@ -550,9 +550,9 @@ controls:
 - name: Groove Mix (Int/Ext)
   type: param
   desc:
-    en: 'Groove mix: internal synth (0%) to external audio (100%), default 0%. Voice 2 has no external input, so at 100% its hits are silent.'
-    zh: Groove 混合：內建合成（0%）到外部音訊（100%），預設 0%。第 2 聲沒有外部輸入，100% 時其打擊沒有聲音。
-    ja: Groove のミックス：内部シンセ（0%）から外部オーディオ（100%）、初期値 0%。ボイス 2 には外部入力がないため、100% ではその打点は無音です。
+    en: 'Groove mix: internal synth (0%) to external audio (100%), default 0%. Voice 2 has no external input and voice 3 is internal synth only, so at 100% both are silent.'
+    zh: Groove 混合：內建合成（0%）到外部音訊（100%），預設 0%。第 2 聲沒有外部輸入、第 3 聲只用內建合成，100% 時兩者都沒有聲音。
+    ja: Groove のミックス：内部シンセ（0%）から外部オーディオ（100%）、初期値 0%。ボイス 2 には外部入力がなく、ボイス 3 は内部シンセのみのため、100% ではどちらも無音です。
 - name: Lead Mix (Int/Ext)
   type: param
   desc:
@@ -856,9 +856,9 @@ controls:
 - name: Groove Mix
   type: param
   desc:
-    en: 'Groove mix: internal synth (0%) to external audio (100%), default 0%. Voice 2 has no external input, so at 100% its hits are silent.'
-    zh: Groove 混合：內建合成（0%）到外部音訊（100%），預設 0%。第 2 聲沒有外部輸入，100% 時其打擊沒有聲音。
-    ja: Groove のミックス：内部シンセ（0%）から外部オーディオ（100%）、初期値 0%。ボイス 2 には外部入力がないため、100% ではその打点は無音です。
+    en: 'Groove mix: internal synth (0%) to external audio (100%), default 0%. Voice 2 has no external input and voice 3 is internal synth only, so at 100% both are silent.'
+    zh: Groove 混合：內建合成（0%）到外部音訊（100%），預設 0%。第 2 聲沒有外部輸入、第 3 聲只用內建合成，100% 時兩者都沒有聲音。
+    ja: Groove のミックス：内部シンセ（0%）から外部オーディオ（100%）、初期値 0%。ボイス 2 には外部入力がなく、ボイス 3 は内部シンセのみのため、100% ではどちらも無音です。
 - name: Lead Mix
   type: param
   desc:

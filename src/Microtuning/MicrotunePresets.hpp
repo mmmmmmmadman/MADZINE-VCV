@@ -25,7 +25,7 @@ const float PRESETS[][12] = {
     {0,0,3.77,0,-15.09,-1.89,0,1.89,0,5.66,0,-13.21},    // 10: Rast: commas 0 9 17 22 31 40 48 (AEU 音程 9 8 5 9 9 8 5；第七音 Eviç)
     {0,0,-18.87,-5.66,0,-1.89,0,1.89,0,0,0,0},           // 11: Ussak: tetrachord [8,5,9] + 5th
     {0,-9.43,0,0,-15.09,-1.89,0,1.89,0,0,0,0},           // 12: Hicaz: tetrachord [4,13,5] + 5th
-    {0,13.21,0,16.98,0,20.75,0,1.89,0,0,0,0},            // 13: Segah: Segah 五音組 commas 0 5 14 23 31 (TDV İslâm Ansiklopedisi) → C D♭ E♭ F G (配 Phrygian)
+    {0,13.21,0,16.98,0,-1.89,0,1.89,0,0,0,0},            // 13: Segah: Segâh beşlisi S T K T = commas 0 5 14 22 31 (Özkan, TDV İslâm Ansiklopedisi 36: 305) → C D♭ E♭ F G (配 Phrygian)
     // Persian (14-15)
     {0,0,-50,0,0,0,0,0,0,0,0,0},                         // 14: Shur: C D-koron(~150) E♭ F G A♭ B♭
     {0,0,-50,0,-50,0,0,-50,0,-50,0,-50},                 // 15: Segah: 原音列 C D E-koron F G A-koron B♭ (Vaziri, koron = -50) 以終止音 E-koron 為 C 重排 → C D½♭ E½♭ F G½♭ A½♭ B½♭ (配 Major)
@@ -37,11 +37,11 @@ const float PRESETS[][12] = {
     // Japanese (20-23)
     {0,13.69,3.91,17.60,7.82,21.51,11.73,1.96,15.64,5.87,19.55,9.78}, // 20: Gagaku: 三分損益 (純五度上疊 11 次)，壱越置於 C
     {0,11.73,0,0,0,-1.96,0,1.96,13.69,0,0,0},            // 21: In: C D♭ F G A♭ (JI)
-    {0,0,3.91,0,0,-1.96,0,1.96,0,-15.64,0,0},            // 22: Yo: C D F G A (JI)
-    {0,0,3.91,0,-13.69,-1.96,0,1.96,0,0,0,-11.73},       // 23: Ryukyu: C (D) E F G B (JI)
+    {0,0,-17.60,0,0,-1.96,0,1.96,0,-15.64,0,0},          // 22: Yo: C D F G A = 1 10/9 4/3 3/2 5/3 (上原六四郎『俗楽旋律考』1895, p.107)
+    {0,0,0,0,-20.51,-4.28,0,-3.11,0,0,0,-30.13},         // 23: Ryukyu: C (D) E F G B，首里節歌唱實測 (鶏冠井・森下 2021, 新潟大学教育学部研究紀要 14(2) 表7)；D 無實測，用平均律
     // Southeast Asian (24-26)
     {0,0,40,0,0,-20,0,20,0,0,-40,0},                     // 24: Slendro: 0 240 480 720 960 → C D F G B♭
-    {0,20,0,-30,0,40,0,-30,0,0,50,0},                    // 25: Pelog: 0 120 270 540 670 800 1050 → C D♭ E♭ F G A♭ B♭
+    {0,20,0,-30,0,40,0,-30,-15,0,-50,0},                 // 25: Pelog: 0 120 270 540 670 785 950 (Kunst, Music in Java 1949, Appendix 61 normalised pelog) → C D♭ E♭ F G A♭ B♭
     {0,0,-28.57,42.86,0,14.29,0,-14.29,0,-42.86,28.57,0}, // 26: Thai 7-TET → C D E♭ F G A B♭
     // Chinese (27)
     {0,0,3.91,0,7.82,0,0,1.96,0,5.87,0,0}                // 27: Pentatonic: C D E G A (三分損益 = 畢達哥拉斯)
@@ -52,14 +52,12 @@ const float PRESETS[][12] = {
 const float DIRECTIONAL[][2][12] = {
     // Turkish Rast on C: 第七音上行 48 commas (Eviç, B 鍵 -13.21)，下行降 4 commas 到 44 commas (Acem, 996.23 cents, 約 B♭ -4)
     {{0,0,3.77,0,-15.09,-1.89,0,1.89,0,5.66,0,-13.21}, {0,0,3.77,0,-15.09,-1.89,0,1.89,0,5.66,0,-103.77}},
-    // Arabic Hijaz on C: 下行時第三音 (E) 降約 25 cents
-    {{0,0,0,0,0,0,0,0,0,0,0,0}, {0,0,0,0,-25,0,0,0,0,0,0,0}},
     // Miyako-bushi on C: 下行 A♭ (8/5)，上行改用 B♭ (9/5)，由 A♭ 鍵發出
     {{0,11.73,0,0,0,-1.96,0,1.96,217.60,0,0,0}, {0,11.73,0,0,0,-1.96,0,1.96,13.69,0,0,0}}
 };
 
 const int PRESET_COUNT = 28;
-const int DIRECTIONAL_COUNT = 3;
+const int DIRECTIONAL_COUNT = 2;
 
 inline const float* getPreset(int i) { return (i >= 0 && i < PRESET_COUNT) ? PRESETS[i] : PRESETS[0]; }
 inline const float* getAscending(int i) { return (i >= 0 && i < DIRECTIONAL_COUNT) ? DIRECTIONAL[i][0] : PRESETS[0]; }

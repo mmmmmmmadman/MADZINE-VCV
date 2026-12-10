@@ -253,7 +253,7 @@ struct Quantizer : Module {
             for (int i = 0; i < 24; i++)
                 params[MICROTUNE_PARAM + i].setValue(clamp(asc[i % 12], -50.f, 50.f));
             // 上下行預設必須搭配對應音階，否則移鍵的音會在半音全開時打亂順序
-            static const int DIRECTIONAL_SCALE[DIRECTIONAL_COUNT] = {1, 13, 14}; // Major, Arabic (Hijaz), Japanese (In)
+            static const int DIRECTIONAL_SCALE[DIRECTIONAL_COUNT] = {1, 14}; // Major, Japanese (In)
             // 用內部版本套音階：使用者版 applyScale 會離開上下行模式
             applyScaleInternal(DIRECTIONAL_SCALE[idx]);
             // 參數與音階都寫好之後才開啟模式，process 不會讀到半套狀態
@@ -670,8 +670,8 @@ struct QuantizerWidget : ModuleWidget {
             }
             sub->addChild(new MenuSeparator);
             sub->addChild(createMenuLabel("Directional (Asc/Desc)"));
-            const char* dirNames[] = {"Turkish Rast (Asc/Desc)", "Arabic Hijaz (Asc/Desc)", "Miyako-bushi (Asc/Desc)"};
-            for (int i = 0; i < 3; i++)
+            const char* dirNames[] = {"Turkish Rast (Asc/Desc)", "Miyako-bushi (Asc/Desc)"};
+            for (int i = 0; i < DIRECTIONAL_COUNT; i++)
                 sub->addChild(createMenuItem(dirNames[i], "", [=]() { m->applyDirectional(i); m->currentPreset = 100 + i; }));
         }));
 
