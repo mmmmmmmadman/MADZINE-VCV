@@ -185,6 +185,36 @@ struct theKICKEngine {
     int oversampleRate = 2;
     theKICKHalfbandDecimator downFilter;
 
+    // --- Envelope outputs (PITCH ENV / MOD ENV / AMP ENV / DUCK jacks, 2026-12-10) ---
+    // Shapes 0..1 of the three internal envelopes as the engine computed them for the latest
+    // processed sample (the last oversampled sub-sample), without Amt / accent / MOD AMT.
+    // The MOD envelope is computed in every mode (also when the modulation is bypassed).
+    // Each shape below ENV_OFF_THRESHOLD (= the voice stop threshold) is output as exactly 0.
+    // After the voice goes silent (amp envelope under the threshold) the pitch / MOD envelope
+    // times keep advancing until both shapes are under the threshold too (envRunning).
+    static constexpr float ENV_OFF_THRESHOLD = 0.001f;
+    float envPitchOut = 0.f;
+    float envModOut = 0.f;
+    float envAmpOut = 0.f;
+    bool envRunning = false;
+
+    struct EnvShapes {
+        float pitch = 0.f, mod = 0.f, amp = 0.f;
+    };
+    // The three envelope shapes at the current envelope times (same expressions as the voice).
+    EnvShapes envShapes(const ProcessState& state) const {
+        EnvShapes e;
+        e.pitch = std::exp(-pitchEnvTime / state.pitchTauSec);
+        e.mod = std::exp(-modEnvTime / (state.modDecayMs * 0.001f));
+        e.amp = std::exp(-ampEnvTime / (state.decayMs * 0.001f));
+        return e;
+    }
+    void storeEnvOutputs(const EnvShapes& e) {
+        envPitchOut = (e.pitch < ENV_OFF_THRESHOLD) ? 0.f : e.pitch;
+        envModOut = (e.mod < ENV_OFF_THRESHOLD) ? 0.f : e.mod;
+        envAmpOut = (e.amp < ENV_OFF_THRESHOLD) ? 0.f : e.amp;
+    }
+
     // AU tk_kick_publish_source: non-finite samples -> 0, peak-normalized to +-1 (peak > 0.0001).
     static void normalizeSource(std::vector<float>& s) {
         float peak = 0.f;
@@ -216,6 +246,10 @@ struct theKICKEngine {
         modEnvTime = 0.f;
         srcPos = 0.0;
         lastSync = 0.f;
+        envPitchOut = 0.f;
+        envModOut = 0.f;
+        envAmpOut = 0.f;
+        envRunning = false;
     }
 
     // Trigger: restart the voice. accentConnected / accentVoltage = the ACCENT input at trigger time.
@@ -230,6 +264,7 @@ struct theKICKEngine {
         lastSync = 0.f;
         modEnvTime = 0.f;
         active = true;
+        envRunning = true;
 
         // Restart the oversampling filter (AU tk_kick_trigger)
         downFilter.reset();
@@ -263,8 +298,11 @@ struct theKICKEngine {
         // Accent multiplies Amt by up to 1.8x (more envelope depth, either polarity) for snappier attack.
         // Frequency is capped below Nyquist of the current (oversampled) processing rate,
         // and a downward sweep is floored at min(PITCH, 1 Hz).
-        float pitchTau = state.pitchTauSec;
-        float pitchEnvShape = std::exp(-pitchEnvTime / pitchTau);  // 0..1
+        // All three envelope shapes for this sample (envelope times are only advanced at the end
+        // of this function); also published for the envelope output jacks.
+        const EnvShapes env = envShapes(state);
+        storeEnvOutputs(env);
+        float pitchEnvShape = env.pitch;  // 0..1
         float pitchEnvVolts = PITCH_ENV_AMT_ENV_VOLTS * pitchEnvShape * state.sweep * accentSweepMult;
         float freq = state.pitch * std::exp2(pitchEnvVolts);
         freq = std::min(freq, PITCH_ENV_FREQ_MAX_RATIO / sampleTime);
@@ -289,8 +327,7 @@ struct theKICKEngine {
             const int i1 = (i0 + 1 < srcCount) ? i0 + 1 : 0;
             const float frac = (float)(srcPos - (double)i0);
             m = src[i0] * (1.f - frac) + src[i1] * frac;
-            float modEnv = std::exp(-modEnvTime / (state.modDecayMs * 0.001f));
-            d = (state.sampleFm / 10.f) * modEnv;
+            d = (state.sampleFm / 10.f) * env.mod;
             srcPos += (double)state.ratio * (double)srcRate * (double)sampleTime;
             while (srcPos >= n) srcPos -= n;
         }
@@ -352,8 +389,7 @@ struct theKICKEngine {
         }
 
         // Amplitude envelope: simple exponential decay
-        float decaySec = state.decayMs * 0.001f;
-        float ampEnv = std::exp(-ampEnvTime / decaySec);
+        float ampEnv = env.amp;
 
         // Output: ±10V peak. |osc| <= 1 in every mode (sine; RM gain (1 - d) + d m with |m| <= 1),
         // unity-gain one-pole LPF cascade, drive normalized by tanh(g).
@@ -375,6 +411,19 @@ struct theKICKEngine {
 
     // One output sample at the host rate (AU tk_kick_render inner loop) + accent volume + ±10V clip.
     float process(const ProcessState& state, float sampleTime) {
+        // Envelope output tail: voice already silent, but the pitch / MOD envelopes are still
+        // above the threshold -> keep advancing the envelope times and publish the shapes.
+        if (!active) {
+            if (envRunning) {
+                storeEnvOutputs(envShapes(state));
+                pitchEnvTime += sampleTime;
+                ampEnvTime += sampleTime;
+                modEnvTime += sampleTime;
+            } else {
+                envPitchOut = envModOut = envAmpOut = 0.f;
+            }
+        }
+
         float outputFinal;
         if (oversampleRate == 1) {
             outputFinal = processSingleSample(state, sampleTime);
@@ -387,6 +436,12 @@ struct theKICKEngine {
             const float b = processSingleSample(state, osSampleTime);
             // Downsample 2x -> 1x. The halfband has unity DC gain: 1x and 2x give the same level.
             outputFinal = downFilter.process(a, b);
+        }
+
+        // Voice silent: the amp envelope output is 0; the tail ends when all three are 0.
+        if (!active) {
+            envAmpOut = 0.f;
+            if (envPitchOut == 0.f && envModOut == 0.f) envRunning = false;
         }
 
         // Hard clip at ±10V (halfband overshoot safety; no limiter in this module)
@@ -627,6 +682,11 @@ struct theKICK : Module {
     };
     enum OutputId {
         OUT_OUTPUT,
+        // 2026-12-10: envelope outputs (added after the existing output, old patches keep ids)
+        PITCH_ENV_OUTPUT,
+        MOD_ENV_OUTPUT,
+        AMP_ENV_OUTPUT,
+        DUCK_OUTPUT,
         OUTPUTS_LEN
     };
     enum LightId {
@@ -972,6 +1032,10 @@ struct theKICK : Module {
         configInput(MOD_DECAY_CV_INPUT, "M. Decay CV");
 
         configOutput(OUT_OUTPUT, "Kick Output");
+        configOutput(PITCH_ENV_OUTPUT, "Pitch envelope (F. Decay, 0-10 V)");
+        configOutput(MOD_ENV_OUTPUT, "Mod envelope (M. Decay, 0-10 V)");
+        configOutput(AMP_ENV_OUTPUT, "Amp envelope (Decay, 0-10 V)");
+        configOutput(DUCK_OUTPUT, "Duck (10 V - amp envelope)");
 
         configLight(MODE_LIGHT_RED, "Mode Red");
         configLight(MODE_LIGHT_GREEN, "Mode Green");
@@ -1536,6 +1600,12 @@ struct theKICK : Module {
         engine.oversampleRate = oversampleRate;
         const float out = engine.process(state, args.sampleTime);
         outputs[OUT_OUTPUT].setVoltage(out);
+
+        // Envelope outputs (engine state of this sample, shape x 10 V; mono like OUT)
+        outputs[PITCH_ENV_OUTPUT].setVoltage(10.f * engine.envPitchOut);
+        outputs[MOD_ENV_OUTPUT].setVoltage(10.f * engine.envModOut);
+        outputs[AMP_ENV_OUTPUT].setVoltage(10.f * engine.envAmpOut);
+        outputs[DUCK_OUTPUT].setVoltage(10.f - 10.f * engine.envAmpOut);
 
         // Scope recording of the actual OUT voltage (see scopeBuf)
         if (scopeHostRate != args.sampleRate) {
@@ -2486,9 +2556,8 @@ struct theKICKWidget : ModuleWidget {
         // Right strip: all ten CV jacks in two columns of five, read left to right, top to bottom:
         //   PITCH | FREQ AMT, F. DECAY | RATIO, MOD AMT | M. DECAY, DRIVE | FEEDBACK, LPF | DECAY
         // each with the full knob name above (8 pt, port label rule).
-        // TRIG / ACCENT / OUT in the white area: labels 7 pt pink at Y 336, jacks at Y = 362,
-        // centred in the three thirds of the panel
-        // (12HP rule: symmetric about the panel centre).
+        // White area (2026-12-10): TRIGGER / ACCENT / PITCH ENV / MOD ENV / AMP ENV / DUCK / OUT,
+        // labels 7 pt pink at Y 336, jacks at Y = 362, one row at equal pitch (see ioX).
         // Vertical gaps of 6 px between blocks (display, MAIN, MOD, OUTPUT, I/O labels; display,
         // CV rows, I/O labels). Text measured with Rack's DejaVuSans (fontstash scale fs / 2384);
         // checked with a coordinate script (overlap, panel edges, label gaps, jack spacing).
@@ -2523,7 +2592,16 @@ struct theKICKWidget : ModuleWidget {
         const float cvY0 = 147.3f;                    // first CV row
         const float cvDY = 41.175f;                   // CV row pitch
 
-        const float ioX[3] = {panelW / 6.f, panelW / 2.f, panelW * 5.f / 6.f};  // 40.64, 121.92, 203.2
+        // 2026-12-10: seven white-area jacks (TRIGGER, ACCENT, PITCH ENV, MOD ENV, AMP ENV, DUCK,
+        // OUT) in one row, ALEXANDERPLATZ edge rule: first jack X = 15, last X = box.size.x - 15
+        // (225), equal 35 px pitch (symmetric about the box centre 120). Jack edges 3 .. 237.
+        // 7 pt label ink widths (DejaVuSans, em / 1.164 x 7): TRIGGER 26.9, ACCENT 24.5,
+        // PITCH ENV 32.1, MOD ENV 28.9, AMP ENV 27.3, DUCK 17.2, OUT 12.8 -> smallest gap between
+        // neighbouring labels 4.5 px (PITCH ENV / MOD ENV); first label left ink 1.5.
+        const int IO_COUNT = 7;
+        const float ioPitch = (box.size.x - 30.f) / (float)(IO_COUNT - 1);   // 35
+        float ioX[IO_COUNT];
+        for (int i = 0; i < IO_COUNT; i++) ioX[i] = 15.f + ioPitch * (float)i;
 
         const float whiteBoxY = 330.f;
         const float ioY = 362.f;      // white-area jacks (F / MADREPEATER standard)
@@ -2610,7 +2688,11 @@ struct theKICKWidget : ModuleWidget {
         // --- I/O in the white area ---
         addInput(createInputCentered<PJ301MPort>(Vec(ioX[0], ioY), module, theKICK::TRIGGER_INPUT));
         addInput(createInputCentered<PJ301MPort>(Vec(ioX[1], ioY), module, theKICK::ACCENT_INPUT));
-        addOutput(createOutputCentered<PJ301MPort>(Vec(ioX[2], ioY), module, theKICK::OUT_OUTPUT));
+        addOutput(createOutputCentered<PJ301MPort>(Vec(ioX[2], ioY), module, theKICK::PITCH_ENV_OUTPUT));
+        addOutput(createOutputCentered<PJ301MPort>(Vec(ioX[3], ioY), module, theKICK::MOD_ENV_OUTPUT));
+        addOutput(createOutputCentered<PJ301MPort>(Vec(ioX[4], ioY), module, theKICK::AMP_ENV_OUTPUT));
+        addOutput(createOutputCentered<PJ301MPort>(Vec(ioX[5], ioY), module, theKICK::DUCK_OUTPUT));
+        addOutput(createOutputCentered<PJ301MPort>(Vec(ioX[6], ioY), module, theKICK::OUT_OUTPUT));
 
         // ================================================================
         // Layer 4: Labels (added last so never obscured)
@@ -2653,9 +2735,9 @@ struct theKICKWidget : ModuleWidget {
         // (centre 343), 7 pt bold pink.
         const float ioLabelY = 336.f + labelH / 2.f;
         const NVGcolor ioPink = nvgRGB(255, 133, 133);
-        addLabel(ioX[0], ioLabelY, labelW, labelH, "TRIG", 7.f, ioPink, true);
-        addLabel(ioX[1], ioLabelY, labelW, labelH, "ACCENT", 7.f, ioPink, true);
-        addLabel(ioX[2], ioLabelY, labelW, labelH, "OUT", 7.f, ioPink, true);
+        const char* ioNames[IO_COUNT] = {"TRIGGER", "ACCENT", "PITCH ENV", "MOD ENV", "AMP ENV", "DUCK", "OUT"};
+        for (int i = 0; i < IO_COUNT; i++)
+            addLabel(ioX[i], ioLabelY, ioPitch, labelH, ioNames[i], 7.f, ioPink, true);
     }
 
     void step() override {

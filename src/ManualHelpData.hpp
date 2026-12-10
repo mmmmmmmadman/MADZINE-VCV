@@ -1654,7 +1654,7 @@ inline std::map<std::string, ModuleHelpData> initHelpData() {
         m.entries.push_back({"Mix Right", {"Final stereo mix right output (polyphonic). Sums returns and chain.", "最終 Stereo Mix Right 輸出（Polyphonic）。匯總 Return 與 Chain。", "最終ステレオミックス右出力（ポリフォニック）。リターンとチェーンを合計。"}});
         data["YAMANOTE"] = std::move(m);
     }
-    // theKICK (24 entries)
+    // theKICK (28 entries)
     {
         ModuleHelpData m;
         m.name = "theKICK";
@@ -1683,6 +1683,10 @@ inline std::map<std::string, ModuleHelpData> initHelpData() {
         m.entries.push_back({"Ratio CV (1V/Oct)", {"WAV playback ratio, 1 V/Oct (1 V doubles the ratio), limited to 0.25x–16x.", "WAV 播放倍率，1 V/Oct（1V 使倍率加倍），限制在 0.25x–16x。", "WAV再生比、1 V/Oct（1Vで比が2倍）、0.25x–16xに制限。"}});
         m.entries.push_back({"M. Decay CV", {"Modulation envelope decay (1/10 of the knob travel per volt, positive voltage = longer).", "調變包絡衰減時間（每伏特旋鈕行程十分之一，正電壓 = 更長）。", "モジュレーションエンベロープ減衰時間（1Vあたりノブ可動域の1/10、正電圧で長くなる）。"}});
         m.entries.push_back({"Kick Output", {"Kick drum audio output (±10V peak, hard-clipped at ±10V; tanh drive after the filter when DRIVE is above 0.01).", "Kick Drum 音訊輸出（±10V Peak，超過 ±10V 硬削波；DRIVE 高於 0.01 時於 Filter 後套用 tanh Drive）。", "キックドラムオーディオ出力（±10Vピーク、±10Vを超える部分はハードクリップ。DRIVEが0.01より大きい時はフィルター後にtanhドライブ）。"}});
+        m.entries.push_back({"Pitch envelope (F. Decay, 0-10 V)", {"Pitch envelope, 10 V × exp(−t / F. DECAY), t = time since the trigger. FREQ AMT and ACCENT do not scale it. Exactly 0 V once below 10 mV.", "Pitch Envelope，10 V × exp(−t / F. DECAY)，t = Trigger 後經過的時間。不乘 FREQ AMT 與 ACCENT。低於 10 mV 時歸 0 V。", "ピッチエンベロープ、10 V × exp(−t / F. DECAY)、t = トリガーからの経過時間。FREQ AMTとACCENTは掛からない。10 mV未満で正確に0 V。"}});
+        m.entries.push_back({"Mod envelope (M. Decay, 0-10 V)", {"Modulation envelope, 10 V × exp(−t / M. DECAY). MOD AMT does not scale it; runs in every mode, also with no WAV loaded. Exactly 0 V once below 10 mV.", "調變包絡，10 V × exp(−t / M. DECAY)。不乘 MOD AMT；任何模式都會跑，未載入 WAV 時也一樣。低於 10 mV 時歸 0 V。", "モジュレーションエンベロープ、10 V × exp(−t / M. DECAY)。MOD AMTは掛からない。全モードで動作し、WAV未読み込みでも同じ。10 mV未満で正確に0 V。"}});
+        m.entries.push_back({"Amp envelope (Decay, 0-10 V)", {"Amplitude envelope, 10 V × exp(−t / DECAY). ACCENT does not scale it. 0 V as soon as the kick stops sounding (below 10 mV).", "振幅包絡，10 V × exp(−t / DECAY)。不乘 ACCENT。kick 停止發聲時（低於 10 mV）即為 0 V。", "振幅エンベロープ、10 V × exp(−t / DECAY)。ACCENTは掛からない。キックの発音が止まると（10 mV未満）すぐ0 V。"}});
+        m.entries.push_back({"Duck (10 V - amp envelope)", {"10 V minus the amp envelope. 10 V at rest, 0 V at the trigger, rising back to 10 V with DECAY. Patch to a VCA CV input for sidechain ducking.", "10 V 減去振幅包絡。靜止時 10 V，Trigger 瞬間 0 V，依 DECAY 回升到 10 V。接 VCA 的 CV 輸入做旁鏈閃避。", "10 Vから振幅エンベロープを引いた値。静止時10 V、トリガー時0 V、DECAYに従い10 Vへ戻る。VCAのCV入力に接続してサイドチェイン・ダッキングに使う。"}});
         data["theKICK"] = std::move(m);
     }
     return data;

@@ -1,6 +1,7 @@
 #include "plugin.hpp"
 #include "widgets/Knobs.hpp"
 #include "widgets/PanelTheme.hpp"
+#include "widgets/SweepSliderKnob.hpp"
 #include <cmath>
 
 // Biquad Peak EQ Filter (Audio EQ Cookbook)
@@ -549,7 +550,8 @@ struct AlexVUMeter : TransparentWidget {
 };
 
 // EQ Fader - 穩重深沉風格
-struct AlexEQFader : app::SliderKnob {
+// 行為（一筆劃過、單支微調、雙擊回預設、undo）在 widgets/SweepSliderKnob.hpp，與 ShinjukuEQFader 共用
+struct AlexEQFader : madzine::widgets::SweepSliderKnob<AlexEQFader> {
     static constexpr float FADER_WIDTH = 12.f;
     static constexpr float FADER_HEIGHT = 44.f;
     static constexpr float HANDLE_HEIGHT = 10.f;
@@ -557,7 +559,7 @@ struct AlexEQFader : app::SliderKnob {
 
     AlexEQFader() {
         box.size = Vec(FADER_WIDTH, FADER_HEIGHT);
-        speed = 0.8f;
+        speed = 2.4f;
     }
 
     void draw(const DrawArgs& args) override {

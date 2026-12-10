@@ -1,6 +1,7 @@
 #include "plugin.hpp"
 #include "widgets/Knobs.hpp"
 #include "widgets/PanelTheme.hpp"
+#include "widgets/SweepSliderKnob.hpp"
 #include <cmath>
 
 // Biquad Peak EQ Filter (Audio EQ Cookbook)
@@ -552,7 +553,8 @@ struct ShinjukuVUMeter : TransparentWidget {
 };
 
 // EQ Fader - 穩重深沉風格（丸之內線紅色主題）
-struct ShinjukuEQFader : app::SliderKnob {
+// 行為（一筆劃過、單支微調、雙擊回預設、undo）在 widgets/SweepSliderKnob.hpp，與 AlexEQFader 共用
+struct ShinjukuEQFader : madzine::widgets::SweepSliderKnob<ShinjukuEQFader> {
     static constexpr float FADER_WIDTH = 12.f;
     static constexpr float FADER_HEIGHT = 44.f;
     static constexpr float HANDLE_HEIGHT = 10.f;
@@ -560,7 +562,7 @@ struct ShinjukuEQFader : app::SliderKnob {
 
     ShinjukuEQFader() {
         box.size = Vec(FADER_WIDTH, FADER_HEIGHT);
-        speed = 0.8f;
+        speed = 2.4f;
     }
 
     void draw(const DrawArgs& args) override {

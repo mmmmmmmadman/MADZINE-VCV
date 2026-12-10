@@ -15,6 +15,7 @@ features:
   - Self-feedback phase modulation (DX-style, averaged two-sample history)
   - 4-pole 24dB/oct low-pass filter with frequency warping
   - Accent input sampled on trigger for velocity-style dynamics
+  - 'Envelope outputs: PITCH ENV, MOD ENV, AMP ENV (the three internal envelopes, 0–10 V) and DUCK (10 V − AMP ENV, for sidechain ducking with a VCA)'
   - Knob values smoothed per sample (10 ms); CV inputs are not smoothed
   - 'Waveform display: two dropdowns along the top edge (modulation mode; load / clear the modulation WAV), the whole hit at rest, an oscilloscope of the real output while a hit plays, ZOOM bar from the whole hit down to 20 ms'
   - 2x oversampling with a halfband decimation filter (on by default, togglable in the right-click menu)
@@ -26,6 +27,7 @@ features:
   - Self-feedback Phase Modulation（DX 風格，前兩個 Sample 平均）
   - 4-pole 24dB/oct Low-pass Filter，含頻率 Warping
   - Accent 輸入，Trigger 時取樣用於 Velocity 風格動態
+  - 包絡輸出：PITCH ENV、MOD ENV、AMP ENV（三個內建包絡，0–10 V）與 DUCK（10 V − AMP ENV，接 VCA 做旁鏈閃避）
   - 旋鈕值每取樣平滑（10 ms）；CV 輸入不平滑
   - 波形顯示：上緣兩個下拉選單（調變模式；載入／清除調變 WAV），平常顯示整段波形，播放中以示波器方式顯示實際輸出，ZOOM 細條可從整段縮到 20 ms
   - 2x Oversampling，以 Halfband 降採樣濾波器處理（預設開啟，右鍵選單切換）
@@ -37,6 +39,7 @@ features:
   - セルフフィードバック位相変調（DXスタイル、2サンプル平均履歴）
   - 周波数ワーピング付き4ポール24dB/octローパスフィルター
   - トリガー時サンプリングのアクセント入力（ベロシティスタイル動態）
+  - エンベロープ出力：PITCH ENV、MOD ENV、AMP ENV（内蔵の3つのエンベロープ、0–10 V）とDUCK（10 V − AMP ENV、VCAでのサイドチェイン・ダッキング用）
   - ノブの値はサンプルごとに平滑化（10 ms）、CV入力は平滑化しない
   - 波形表示：上端に2つのドロップダウン（モジュレーションモード、モジュレーションWAVの読み込み／クリア）、通常は1打全体、再生中は実際の出力をオシロスコープ表示、ZOOMバーで1打全体から20 msまで
   - ハーフバンド間引きフィルターによる2xオーバーサンプリング（デフォルトでオン、右クリックメニューで切替）
@@ -57,7 +60,7 @@ manual_html_raw:
     <li>MOD row: RATIO, MOD AMT, M. DECAY.</li>
     <li>OUTPUT row, left to right: DRIVE, FEEDBACK, LPF (small knobs) and DECAY (large knob).</li>
     <li>Right side: all ten CV jacks in two columns, five rows, read left then right in each row: FREQ | FREQ AMT, F. DECAY | RATIO, MOD AMT | M. DECAY, DRIVE | FEEDBACK, LPF | DECAY. Every CV jack has the name of its knob above it.</li>
-    <li>Bottom white area, left / center / right: TRIG, ACCENT, OUT. Their names are in small pink letters inside the white area, above each jack.</li>
+    <li>Bottom white area: seven jacks in one row at equal spacing, left to right: TRIGGER, ACCENT (inputs), PITCH ENV, MOD ENV, AMP ENV, DUCK, OUT (outputs). Their names are in small pink letters inside the white area, above each jack.</li>
     <li>The modulation mode and Load / Clear Modulation OSC are in the two dropdowns at the top of the waveform display (see Waveform Display and Display Dropdowns); they are not in the right-click menu.</li>
     </ul>
 
@@ -99,8 +102,8 @@ manual_html_raw:
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Inputs</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>TRIG</b> (bottom, left): Trigger input. Schmitt trigger detection (0.1V low, 2V high). Resets all envelopes, oscillator phase, filter state, the oversampling filter and the WAV playback position.</li>
-    <li><b>ACCENT</b> (bottom, center): Velocity-style input (0&ndash;10V). Voltage is sampled at the moment of trigger. 0 V to 10 V sets output level 0.5&ndash;1.0 (6 dB range), multiplies FREQ AMT by 1.0&ndash;1.8, and multiplies drive gain by 1.0&ndash;1.26. When disconnected, output level is 1.0 with no pitch envelope or drive boost.</li>
+    <li><b>TRIGGER</b> (bottom row, first from left): Trigger input. Schmitt trigger detection (0.1V low, 2V high). Resets all envelopes, oscillator phase, filter state, the oversampling filter and the WAV playback position.</li>
+    <li><b>ACCENT</b> (bottom row, second from left): Velocity-style input (0&ndash;10V). Voltage is sampled at the moment of trigger. 0 V to 10 V sets output level 0.5&ndash;1.0 (6 dB range), multiplies FREQ AMT by 1.0&ndash;1.8, and multiplies drive gain by 1.0&ndash;1.26. When disconnected, output level is 1.0 with no pitch envelope or drive boost.</li>
     <li><b>FREQ CV</b>: V/Oct pitch modulation. 1V doubles the frequency.</li>
     <li><b>FREQ AMT CV</b>: Pitch envelope attenuverter modulation (&plusmn;10%/V, knob plus CV limited to &plusmn;100%).</li>
     <li><b>F. DECAY CV</b>: Pitch envelope decay modulation (1/10 of the knob travel per volt, positive voltage = longer).</li>
@@ -113,9 +116,14 @@ manual_html_raw:
     <li><b>LPF CV</b>: Filter cutoff modulation (&plusmn;1/V).</li>
     </ul>
 
-    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Output</h3>
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Outputs</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>OUT</b> (bottom, right): Kick drum audio output (&plusmn;10V peak, hard-clipped at &plusmn;10V).</li>
+    <li><b>PITCH ENV</b> (bottom row, third from left): The pitch envelope as 0&ndash;10 V: 10 V &times; exp(&minus;t / F. DECAY), t = time since the trigger. Only the envelope itself; FREQ AMT and ACCENT do not scale it.</li>
+    <li><b>MOD ENV</b> (bottom row, fourth from left): The modulation envelope as 0&ndash;10 V: 10 V &times; exp(&minus;t / M. DECAY). MOD AMT does not scale it. It runs on every trigger in every mode, also with no WAV loaded or MOD AMT at 0.</li>
+    <li><b>AMP ENV</b> (bottom row, fifth from left): The amplitude envelope as 0&ndash;10 V: 10 V &times; exp(&minus;t / DECAY). ACCENT does not scale it.</li>
+    <li><b>DUCK</b> (bottom row, sixth from left): 10 V minus AMP ENV. 10 V at rest, 0 V at the trigger, rising back to 10 V with DECAY. Patch it to a VCA CV input to duck other sounds under the kick (sidechain ducking).</li>
+    <li>Envelope outputs in common: the values are the envelopes the sound engine calculates for each sample (with 2x oversampling, the later of the two oversampled samples). The time constants are the current F. DECAY / M. DECAY / DECAY values including CV, so changing them during a hit changes the rest of the curve. An envelope output becomes exactly 0 V once its envelope falls below 0.001 (10 mV), the same level at which the kick stops sounding. AMP ENV is 0 V (DUCK 10 V) as soon as the kick stops; PITCH ENV and MOD ENV keep falling after that until they reach the same level. Before the first trigger the three envelope outputs are 0 V and DUCK is 10 V. All outputs are mono.</li>
+    <li><b>OUT</b> (bottom row, right): Kick drum audio output (&plusmn;10V peak, hard-clipped at &plusmn;10V).</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Display Dropdowns</h3>
@@ -159,7 +167,7 @@ manual_html_raw:
     <li>MOD 列：RATIO、MOD AMT、M. DECAY。</li>
     <li>OUTPUT 列由左到右：DRIVE、FEEDBACK、LPF（小旋鈕）與 DECAY（大旋鈕）。</li>
     <li>右側：十個 CV 孔全部排成兩直排、五列，每列先左後右：FREQ｜FREQ AMT、F. DECAY｜RATIO、MOD AMT｜M. DECAY、DRIVE｜FEEDBACK、LPF｜DECAY。每個 CV 孔上方標有對應旋鈕的名稱。</li>
-    <li>底部白色區左、中、右：TRIG、ACCENT、OUT。名稱以粉紅小字標在白色區內、各孔上方。</li>
+    <li>底部白色區：七個孔等距排成一排，由左到右：TRIGGER、ACCENT（輸入），PITCH ENV、MOD ENV、AMP ENV、DUCK、OUT（輸出）。名稱以粉紅小字標在白色區內、各孔上方。</li>
     <li>調變模式與 Load／Clear Modulation OSC 在波形顯示框上緣的兩個下拉選單（見「波形顯示」與「顯示框下拉選單」），右鍵選單裡沒有這些項目。</li>
     </ul>
 
@@ -201,8 +209,8 @@ manual_html_raw:
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">輸入</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>TRIG</b>（底部左）：Trigger 輸入。Schmitt Trigger 偵測（0.1V 低、2V 高）。重置所有 Envelope、Oscillator 相位、Filter 狀態、Oversampling 濾波器與 WAV 播放位置。</li>
-    <li><b>ACCENT</b>（底部中）：Velocity 風格輸入（0&ndash;10V）。Trigger 瞬間取樣電壓。0 V 到 10 V 使輸出音量 0.5&ndash;1.0（6 dB 範圍）、FREQ AMT 乘以 1.0&ndash;1.8、Drive 增益乘以 1.0&ndash;1.26。未連接時輸出音量 1.0，Pitch Envelope 與 Drive 不加乘。</li>
+    <li><b>TRIGGER</b>（底部一排左起第一）：Trigger 輸入。Schmitt Trigger 偵測（0.1V 低、2V 高）。重置所有 Envelope、Oscillator 相位、Filter 狀態、Oversampling 濾波器與 WAV 播放位置。</li>
+    <li><b>ACCENT</b>（底部一排左起第二）：Velocity 風格輸入（0&ndash;10V）。Trigger 瞬間取樣電壓。0 V 到 10 V 使輸出音量 0.5&ndash;1.0（6 dB 範圍）、FREQ AMT 乘以 1.0&ndash;1.8、Drive 增益乘以 1.0&ndash;1.26。未連接時輸出音量 1.0，Pitch Envelope 與 Drive 不加乘。</li>
     <li><b>FREQ CV</b>: V/Oct Pitch 調變。1V 使頻率加倍。</li>
     <li><b>FREQ AMT CV</b>: Pitch Envelope 正負衰減器調變（&plusmn;10%/V，旋鈕加 CV 限制在 &plusmn;100%）。</li>
     <li><b>F. DECAY CV</b>: Pitch Envelope 衰減時間調變（每伏特旋鈕行程十分之一，正電壓 = 更長）。</li>
@@ -217,7 +225,12 @@ manual_html_raw:
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">輸出</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>OUT</b>（底部右）：Kick Drum Audio 輸出（&plusmn;10V Peak，超過 &plusmn;10V 硬削波）。</li>
+    <li><b>PITCH ENV</b>（底部一排左起第三）：Pitch Envelope 以 0&ndash;10 V 輸出：10 V &times; exp(&minus;t / F. DECAY)，t = Trigger 後經過的時間。只輸出包絡本身，不乘 FREQ AMT 與 ACCENT。</li>
+    <li><b>MOD ENV</b>（底部一排左起第四）：調變包絡以 0&ndash;10 V 輸出：10 V &times; exp(&minus;t / M. DECAY)。不乘 MOD AMT。每次 Trigger 在任何模式下都會跑，未載入 WAV 或 MOD AMT 為 0 時也一樣。</li>
+    <li><b>AMP ENV</b>（底部一排左起第五）：振幅包絡以 0&ndash;10 V 輸出：10 V &times; exp(&minus;t / DECAY)。不乘 ACCENT。</li>
+    <li><b>DUCK</b>（底部一排左起第六）：10 V 減去 AMP ENV。靜止時 10 V，Trigger 瞬間掉到 0 V，再依 DECAY 回升到 10 V。接到 VCA 的 CV 輸入，可讓其他聲音在 kick 響時被壓低（旁鏈閃避）。</li>
+    <li>包絡輸出共通事項：數值取自聲音引擎每個取樣實際計算的包絡（2x Oversampling 時取兩個過取樣中較晚的那一個）。時間常數為目前的 F. DECAY／M. DECAY／DECAY 值（含 CV），一下 kick 進行中改變它們，剩下的曲線會跟著改變。包絡低於 0.001（10 mV）時輸出確實歸 0 V，與 kick 停止發聲的門檻相同。kick 一停止，AMP ENV 即為 0 V（DUCK 為 10 V）；PITCH ENV 與 MOD ENV 在那之後繼續下降，直到低於同一門檻。第一次 Trigger 之前三個包絡輸出為 0 V，DUCK 為 10 V。所有輸出皆為單聲道。</li>
+    <li><b>OUT</b>（底部一排最右）：Kick Drum Audio 輸出（&plusmn;10V Peak，超過 &plusmn;10V 硬削波）。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">顯示框下拉選單</h3>
@@ -261,7 +274,7 @@ manual_html_raw:
     <li>MOD列：RATIO、MOD AMT、M. DECAY。</li>
     <li>OUTPUT列（左から右）：DRIVE、FEEDBACK、LPF（小ノブ）とDECAY（大ノブ）。</li>
     <li>右側：10個のCVジャックすべてを2列・5段に配置、各段は左、右の順：FREQ｜FREQ AMT、F. DECAY｜RATIO、MOD AMT｜M. DECAY、DRIVE｜FEEDBACK、LPF｜DECAY。各CVジャックの上に対応するノブの名前を表示。</li>
-    <li>下部の白いエリア（左・中央・右）：TRIG、ACCENT、OUT。名前は白いエリア内、各ジャックの上にピンクの小さな文字で表示。</li>
+    <li>下部の白いエリア：7つのジャックを等間隔で1列に配置、左から右へ：TRIGGER、ACCENT（入力）、PITCH ENV、MOD ENV、AMP ENV、DUCK、OUT（出力）。名前は白いエリア内、各ジャックの上にピンクの小さな文字で表示。</li>
     <li>モジュレーションモードとLoad／Clear Modulation OSCは波形表示枠の上端にある2つのドロップダウンにある（「波形表示」と「表示枠のドロップダウン」を参照）。右クリックメニューにはない。</li>
     </ul>
 
@@ -303,8 +316,8 @@ manual_html_raw:
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">入力</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>TRIG</b>（下部左）：トリガー入力。シュミットトリガー検出（0.1V低、2V高）。全エンベロープ、オシレーター位相、フィルター状態、オーバーサンプリングフィルター、WAV再生位置をリセット。</li>
-    <li><b>ACCENT</b>（下部中央）：ベロシティスタイル入力（0&ndash;10V）。トリガーの瞬間に電圧をサンプリング。0 Vから10 Vで出力レベル0.5&ndash;1.0（6 dB幅）、FREQ AMTに1.0&ndash;1.8を乗算、ドライブゲインに1.0&ndash;1.26を乗算。未接続時は出力レベル1.0、ピッチエンベロープとドライブの増強なし。</li>
+    <li><b>TRIGGER</b>（下部の列、左から1番目）：トリガー入力。シュミットトリガー検出（0.1V低、2V高）。全エンベロープ、オシレーター位相、フィルター状態、オーバーサンプリングフィルター、WAV再生位置をリセット。</li>
+    <li><b>ACCENT</b>（下部の列、左から2番目）：ベロシティスタイル入力（0&ndash;10V）。トリガーの瞬間に電圧をサンプリング。0 Vから10 Vで出力レベル0.5&ndash;1.0（6 dB幅）、FREQ AMTに1.0&ndash;1.8を乗算、ドライブゲインに1.0&ndash;1.26を乗算。未接続時は出力レベル1.0、ピッチエンベロープとドライブの増強なし。</li>
     <li><b>FREQ CV</b>: V/Octピッチ変調。1Vで周波数が2倍。</li>
     <li><b>FREQ AMT CV</b>: ピッチエンベロープアッテニュバーター変調（&plusmn;10%/V、ノブとCVの合計は&plusmn;100%に制限）。</li>
     <li><b>F. DECAY CV</b>: ピッチエンベロープ減衰時間変調（1Vあたりノブ可動域の1/10、正電圧で長くなる）。</li>
@@ -319,7 +332,12 @@ manual_html_raw:
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">出力</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>OUT</b>（下部右）：キックドラムオーディオ出力（&plusmn;10Vピーク、&plusmn;10Vを超える部分はハードクリップ）。</li>
+    <li><b>PITCH ENV</b>（下部の列、左から3番目）：ピッチエンベロープを0&ndash;10 Vで出力：10 V &times; exp(&minus;t / F. DECAY)、t = トリガーからの経過時間。エンベロープそのもののみで、FREQ AMTとACCENTは掛からない。</li>
+    <li><b>MOD ENV</b>（下部の列、左から4番目）：モジュレーションエンベロープを0&ndash;10 Vで出力：10 V &times; exp(&minus;t / M. DECAY)。MOD AMTは掛からない。全モードでトリガーごとに動作し、WAV未読み込みやMOD AMTが0の場合も同じ。</li>
+    <li><b>AMP ENV</b>（下部の列、左から5番目）：振幅エンベロープを0&ndash;10 Vで出力：10 V &times; exp(&minus;t / DECAY)。ACCENTは掛からない。</li>
+    <li><b>DUCK</b>（下部の列、左から6番目）：10 VからAMP ENVを引いた値。静止時10 V、トリガーの瞬間に0 Vになり、DECAYに従い10 Vへ戻る。VCAのCV入力に接続すると、キックが鳴る間ほかの音を下げられる（サイドチェイン・ダッキング）。</li>
+    <li>エンベロープ出力の共通事項：値はサウンドエンジンがサンプルごとに実際に計算したエンベロープ（2xオーバーサンプリング時は2つのオーバーサンプルのうち後のもの）。時定数は現在のF. DECAY／M. DECAY／DECAYの値（CV含む）で、1打の途中で変えると残りのカーブも変わる。エンベロープが0.001（10 mV）未満になると出力は正確に0 Vになり、これはキックが発音を止めるレベルと同じ。キックが止まるとAMP ENVはすぐ0 V（DUCKは10 V）。PITCH ENVとMOD ENVはその後も同じレベル未満になるまで下がり続ける。最初のトリガー前は3つのエンベロープ出力が0 V、DUCKが10 V。全出力モノラル。</li>
+    <li><b>OUT</b>（下部の列、右端）：キックドラムオーディオ出力（&plusmn;10Vピーク、&plusmn;10Vを超える部分はハードクリップ）。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">表示枠のドロップダウン</h3>
@@ -493,3 +511,27 @@ controls:
     en: Kick drum audio output (±10V peak, hard-clipped at ±10V; tanh drive after the filter when DRIVE is above 0.01).
     zh: Kick Drum 音訊輸出（±10V Peak，超過 ±10V 硬削波；DRIVE 高於 0.01 時於 Filter 後套用 tanh Drive）。
     ja: キックドラムオーディオ出力（±10Vピーク、±10Vを超える部分はハードクリップ。DRIVEが0.01より大きい時はフィルター後にtanhドライブ）。
+- name: Pitch envelope (F. Decay, 0-10 V)
+  type: output
+  desc:
+    en: Pitch envelope, 10 V × exp(−t / F. DECAY), t = time since the trigger. FREQ AMT and ACCENT do not scale it. Exactly 0 V once below 10 mV.
+    zh: Pitch Envelope，10 V × exp(−t / F. DECAY)，t = Trigger 後經過的時間。不乘 FREQ AMT 與 ACCENT。低於 10 mV 時歸 0 V。
+    ja: ピッチエンベロープ、10 V × exp(−t / F. DECAY)、t = トリガーからの経過時間。FREQ AMTとACCENTは掛からない。10 mV未満で正確に0 V。
+- name: Mod envelope (M. Decay, 0-10 V)
+  type: output
+  desc:
+    en: Modulation envelope, 10 V × exp(−t / M. DECAY). MOD AMT does not scale it; runs in every mode, also with no WAV loaded. Exactly 0 V once below 10 mV.
+    zh: 調變包絡，10 V × exp(−t / M. DECAY)。不乘 MOD AMT；任何模式都會跑，未載入 WAV 時也一樣。低於 10 mV 時歸 0 V。
+    ja: モジュレーションエンベロープ、10 V × exp(−t / M. DECAY)。MOD AMTは掛からない。全モードで動作し、WAV未読み込みでも同じ。10 mV未満で正確に0 V。
+- name: Amp envelope (Decay, 0-10 V)
+  type: output
+  desc:
+    en: Amplitude envelope, 10 V × exp(−t / DECAY). ACCENT does not scale it. 0 V as soon as the kick stops sounding (below 10 mV).
+    zh: 振幅包絡，10 V × exp(−t / DECAY)。不乘 ACCENT。kick 停止發聲時（低於 10 mV）即為 0 V。
+    ja: 振幅エンベロープ、10 V × exp(−t / DECAY)。ACCENTは掛からない。キックの発音が止まると（10 mV未満）すぐ0 V。
+- name: Duck (10 V - amp envelope)
+  type: output
+  desc:
+    en: 10 V minus the amp envelope. 10 V at rest, 0 V at the trigger, rising back to 10 V with DECAY. Patch to a VCA CV input for sidechain ducking.
+    zh: 10 V 減去振幅包絡。靜止時 10 V，Trigger 瞬間 0 V，依 DECAY 回升到 10 V。接 VCA 的 CV 輸入做旁鏈閃避。
+    ja: 10 Vから振幅エンベロープを引いた値。静止時10 V、トリガー時0 V、DECAYに従い10 Vへ戻る。VCAのCV入力に接続してサイドチェイン・ダッキングに使う。
