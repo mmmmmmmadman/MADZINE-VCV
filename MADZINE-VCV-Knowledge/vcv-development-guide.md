@@ -4,7 +4,7 @@
 > It captures development experience, conventions, and lessons learned from the MADZINE VCV Rack plugin project.
 > All paths use placeholders — replace them with your actual project directories.
 
-Version: 2.8.0
+Version: 2.9.0
 Last Updated: 2026-12-09
 
 ---

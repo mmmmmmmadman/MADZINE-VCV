@@ -1,6 +1,6 @@
 # MADZINE Modules for VCV Rack
 
-**Version 2.8.0**
+**Version 2.9.0**
 
 A collection of creative modules for VCV Rack, focusing on rhythm generation, mixing, and experimental sound design.
 
@@ -74,6 +74,11 @@ Available in the [VCV Rack Library](https://library.vcvrack.com/?brand=MADZINE)
 See [https://madzine.work/modules.html](https://madzine.work/modules.html) for the interactive module manual.
 
 ## Changelog
+
+### v2.9.0
+- **theKICK**: pitch, mod and amp envelope outputs (0-10 V), plus a Duck output (10 V minus the amp envelope)
+- **ALEXANDERPLATZ**, **SHINJUKU**: EQ faders move three times faster, can be set in one stroke by dragging across them, and reset on double-click
+- **Quantizer**: Segah, Yo, Ryukyu and Pelog preset values updated; Arabic Hijaz (Asc/Desc) preset removed
 
 ### v2.8.0
 - **Universal Rhythm**, **Uni Rhythm**: phrase engine ported from the Universal Rhythm AU
