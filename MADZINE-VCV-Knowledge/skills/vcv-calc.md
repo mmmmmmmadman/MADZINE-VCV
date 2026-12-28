@@ -59,7 +59,7 @@ Label rectangle:
   L_top    = pos.y + size.y/2 - fontSize/2
   L_bottom = pos.y + size.y/2 + fontSize/2
 
-  textWidth = character_count x fontSize x 0.43
+  textWidth = character_count x fontSize x 0.7
 
 Component rectangle:
   C_left   = centerX - radius
@@ -97,7 +97,7 @@ Port-Port minimum vertical spacing: 25px
 Check text range overlap between adjacent labels:
 
 ```
-Text width = character_count x fontSize x 0.43
+Text width = character_count x fontSize x 0.7
 Overlap condition uses same rectangle overlap test
 ```
 

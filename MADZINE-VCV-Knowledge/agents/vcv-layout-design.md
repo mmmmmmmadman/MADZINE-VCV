@@ -76,13 +76,14 @@ addChild(new WhiteBackgroundBox(Vec(0, 330), Vec(box.size.x, box.size.y - 330)))
 
 | Component Type | Label Box Height | Label Box Top to Component Center | Label Text Center to Component Center |
 |---------------|-----------------|----------------------------------|--------------------------------------|
-| 26px knob/port | **15px** | **24px** | **16.5px** |
+| Port | **15px** | **24px** | **16.5px** |
+| 26px knob | **15px** | **26px** | **18.5px** |
 | 30px knob | **15px** | **28px** | **20.5px** |
 
 **Label box spec (reference):**
 ```cpp
-// Correct: label box height 15px, spacing 24px
-addChild(new EnhancedTextLabel(Vec(x, y - 24), Vec(20, 15), "TEXT", 7.f, nvgRGB(255, 255, 255), true));
+// Correct: label box height 15px, spacing 26px for a 26px knob
+addChild(new EnhancedTextLabel(Vec(x, y - 26), Vec(20, 15), "TEXT", 8.f, nvgRGB(255, 255, 255), true));
 addParam(createParamCentered<StandardBlackKnob26>(Vec(x + 10, y), module, ...));
 ```
 
@@ -123,11 +124,11 @@ Y >= 330 (white background)
 
 | Label Type | Font Size | Color | Bold |
 |-----------|-----------|-------|------|
-| Parameter label (dark area) | **7.f** | White (255,255,255) | true |
-| Longer label (e.g., SEND A) | **6.f** | White (255,255,255) | true |
+| Parameter label (dark area) | **8.f** | White (255,255,255) | true |
 | White area label | **7.f** | Black (0,0,0) | true |
 | Output label | **7.f** | Pink (255,133,133) | true |
-| Module title | **12.f** | White (255,255,255) | true |
+| Module title | **14.f** | Orange (255,200,0) | true |
+| Module title (long name) | **10.f** | Orange (255,200,0) | true |
 | Brand name | **10.f** | Orange (255,200,0) | false |
 
 ---
@@ -137,10 +138,10 @@ Y >= 330 (white background)
 | Type | Diameter | Label Offset | Purpose |
 |------|----------|-------------|---------|
 | StandardBlackKnob | 30px | **28px** | Primary parameter |
-| StandardBlackKnob26 | 26px | **24px** | Compact primary parameter |
+| StandardBlackKnob26 | 26px | **26px** | Compact primary parameter |
 | WhiteKnob | 30px | **28px** | CV/modulation parameter |
-| MediumGrayKnob | 26px | **24px** | Secondary parameter |
-| SnapKnob | 26px | **24px** | Discrete value selection |
+| MediumGrayKnob | 26px | **26px** | Secondary parameter |
+| SnapKnob | 26px | **26px** | Discrete value selection |
 
 ---
 
@@ -176,15 +177,16 @@ Align X/Y coordinates with existing components in the same column/row for visual
 - [ ] **White background below Y=330** (SVG or WhiteBackgroundBox)
 - [ ] **Label box height is 15px**
 - [ ] **Label-component spacing correct**:
-  - 26px knob/port: label box Y = component Y - 24
+  - Port: label box Y = component Y - 24
+  - 26px knob: label box Y = component Y - 26
   - 30px knob: label box Y = component Y - 28
 - [ ] All I/O in white area (Y >= 330)
 - [ ] White area (Y >= 330) labels use black nvgRGB(0,0,0)
 
 ### General Items
-- [ ] Title: Orange (255,200,0), 14.f+, bold
-- [ ] Brand: Orange, 14.f, non-bold
-- [ ] **All text at least 14pt**
+- [ ] Title: Orange (255,200,0), 14.f, bold (long names 10.f)
+- [ ] Brand: Orange, 10.f, non-bold
+- [ ] **Labels: 8.f in the dark area, 7.f in the white area**
 - [ ] **Labels use full names, NO abbreviations**
 - [ ] Labels above controls
 - [ ] Context menu includes addPanelThemeMenu()

@@ -99,18 +99,20 @@ Stage stage = IDLE;
 float env = 0.f;
 
 void process(const ProcessArgs& args) {
-    if (trigger.process(inputs[TRIG_INPUT].getVoltage())) {
+    if (trigger.process(inputs[TRIG_INPUT].getVoltage(), 0.1f, 1.f)) {
         stage = ATTACK;
     }
 
     switch (stage) {
         case ATTACK:
-            env += args.sampleTime / attackTime;
+            env += args.sampleTime / std::max(attackTime, 1e-3f);  // never divide by 0
             if (env >= 1.f) { env = 1.f; stage = DECAY; }
             break;
         case DECAY:
-            env -= args.sampleTime / decayTime;
+            env -= args.sampleTime / std::max(decayTime, 1e-3f);
             if (env <= 0.f) { env = 0.f; stage = IDLE; }
+            break;
+        case IDLE:
             break;
     }
     outputs[ENV_OUTPUT].setVoltage(10.f * env);
@@ -139,19 +141,34 @@ float applyCurve(float x, float curvature) {
 
 **Usage:**
 ```cpp
-// ATTACK phase: rising from 0 to 1
-float t = phaseTime / attackTime;
-output = applyCurve(t, curve);
+// progress = position in the stage (0-1), level = output (0-1); both are members starting at 0
+if (trigger.process(inputs[TRIG_INPUT].getVoltage(), 0.1f, 1.f)) {
+    stage = ATTACK;
+    // Continue from the present level. Restarting at 0 makes the voltage jump and can click.
+    progress = applyCurve(level, -curve);  // applyCurve(y, -k) is the inverse of applyCurve(x, k)
+}
 
-// DECAY phase: falling from 1 to 0
-float t = phaseTime / decayTime;
-output = 1.0f - applyCurve(t, curve);
+switch (stage) {
+    case ATTACK:  // rising to 1
+        progress += args.sampleTime / std::max(attackTime, 1e-3f);
+        level = applyCurve(progress, curve);
+        if (progress >= 1.f) { progress = 0.f; stage = DECAY; }
+        break;
+    case DECAY:  // falling from 1 to 0
+        progress += args.sampleTime / std::max(decayTime, 1e-3f);
+        level = 1.f - applyCurve(progress, curve);
+        if (progress >= 1.f) { progress = 0.f; level = 0.f; stage = IDLE; }
+        break;
+    case IDLE:
+        break;
+}
+outputs[ENV_OUTPUT].setVoltage(10.f * level);
 ```
 
 **Curvature Parameter:**
-- `curvature > 0`: Convex curve (fast attack, slow release)
+- `curvature > 0`: starts slowly, then speeds up
 - `curvature = 0`: Linear
-- `curvature < 0`: Concave curve (slow attack, fast release — good for percussion)
+- `curvature < 0`: moves fast at first, then slows down (good for percussion decays)
 - Typical range: `-0.8` to `0.8`
 
 **Key Properties:**

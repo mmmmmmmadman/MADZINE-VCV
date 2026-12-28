@@ -175,7 +175,7 @@ void onDoubleClick(const event::DoubleClick& e) override {
 ## 5. Design Checklist
 
 ### Visual
-- [ ] Title: Orange (255,200,0), 14.f, bold (long names can use 12.f)
+- [ ] Title: Orange (255,200,0), 14.f, bold (long names use 10.f)
 - [ ] Brand: Orange, 10.f, non-bold
 - [ ] Functional labels: White, 8.f, bold
 - [ ] Output area labels: Pink, 7.f, bold

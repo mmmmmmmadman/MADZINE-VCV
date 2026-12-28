@@ -52,7 +52,7 @@ You are a VCV Rack module UI layout expert.
 | Component Type | Label Offset | Formula |
 |---------------|-------------|---------|
 | Port (PJ301MPort) | 24px | Label Y = Component Y - 24 |
-| 26px knob | 24px | Label Y = Knob Y - 24 |
+| 26px knob | 26px | Label Y = Knob Y - 26 |
 | 30px knob | 28px | Label Y = Knob Y - 28 |
 
 ---
@@ -98,8 +98,8 @@ When a module has repeating blocks (multiple voices, tracks), do NOT simply divi
 - [ ] Y >= 330 labels are pink, Y < 330 labels are white
 - [ ] Port spacing >= 26px, knob spacing >= diameter + 2px
 - [ ] Each label has A/B/C type determined, coordinates calculated by type
-- [ ] Label-component offsets correct (Port: 24px, 26px knob: 24px, 30px knob: 28px)
-- [ ] Text ranges don't overlap (use character_count x fontSize x 0.43 for width)
+- [ ] Label-component offsets correct (Port: 24px, 26px knob: 26px, 30px knob: 28px)
+- [ ] Text ranges don't overlap (use character_count x fontSize x 0.7 for width)
 - [ ] Labels not hidden behind components (passed pre-calculation verification)
 - [ ] Components don't exceed panel boundaries
 - [ ] All widgets properly registered

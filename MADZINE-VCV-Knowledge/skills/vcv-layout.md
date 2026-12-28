@@ -59,8 +59,7 @@ Only three label types are used. Do NOT invent new types.
 Note: The "offset" above is the distance from label pos.y (box top) to component center. The actual label box typically has 10-20px height, with text rendered at box center. Therefore:
 
 ```
-Label box pos.y = Component Y - offset (simplified)
-In practice, reference modules commonly use: label pos.y = Component Y - 24 (unified 24px)
+Label box pos.y = Component Y - offset (use the table above)
 ```
 
 ### Type B Label Offset (Output Area Label 7.f)
@@ -77,14 +76,14 @@ Example: Vec(5, 335) for label, Port at Vec(45, 343)
 ### X-Axis Boundary
 
 ```
-Panel width = HP * RACK_GRID_WIDTH (15.24px)
+Panel width = HP * RACK_GRID_WIDTH (15px)
 
-4HP:  60.96px  -> X: 15 ~ 45
-8HP:  121.92px -> X: 15 ~ 105
-12HP: 182.88px -> X: 15 ~ 165 (or 30 ~ 150)
-16HP: 243.84px -> X: 15 ~ 228
-32HP: 487.68px -> X: 15 ~ 472
-40HP: 609.6px  -> X: 15 ~ 594
+4HP:  60px  -> X: 15 ~ 45
+8HP:  120px -> X: 15 ~ 105
+12HP: 180px -> X: 15 ~ 165 (or 30 ~ 150)
+16HP: 240px -> X: 15 ~ 225
+32HP: 480px -> X: 15 ~ 465
+40HP: 600px -> X: 15 ~ 585
 ```
 
 Component center X must satisfy:

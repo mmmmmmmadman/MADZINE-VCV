@@ -14,16 +14,16 @@ Last Updated: 2026-01-21
 
 ```cpp
 // VCV Rack standard constants
-RACK_GRID_WIDTH  = 15.24px  // Width per HP
+RACK_GRID_WIDTH  = 15px     // Width per HP (5.08 mm)
 RACK_GRID_HEIGHT = 380px    // Standard module height
 
 // HP to pixel width mapping
-4HP  = 60.96px
-8HP  = 121.92px
-12HP = 182.88px
-16HP = 243.84px
-32HP = 487.68px
-40HP = 609.6px
+4HP  = 60px
+8HP  = 120px
+12HP = 180px
+16HP = 240px
+32HP = 480px
+40HP = 600px
 ```
 
 ---
@@ -33,10 +33,11 @@ RACK_GRID_HEIGHT = 380px    // Standard module height
 ### Core Rule
 
 ```
-Label Y = Component Y - 24px (label 24px above component)
+Label Y = Component Y - offset
+Offset: Port 24px, 26px knob 26px, 30px knob 28px, 37px knob 32px
 
 Example:
-Knob Y = 123 -> Label Y = 99
+26px knob Y = 123 -> Label Y = 97
 Port Y = 59  -> Label Y = 35
 ```
 
@@ -44,7 +45,7 @@ Port Y = 59  -> Label Y = 35
 
 | Relationship | Spacing |
 |-------------|---------|
-| Label to Knob | 24px |
+| Label to Knob | 26px (26px knob), 28px (30px knob), 32px (37px knob) |
 | Label to Port | 24px |
 | Knob to CV Input | 38px |
 | Port to Port (vertical) | 25px |
@@ -79,7 +80,7 @@ Background color: `nvgRGB(255, 255, 255)` white
 ## 4. Title Area Specification
 
 ```
-Module title: Y = 1-2, fontSize = 14.f (standard) or 12.f (long names)
+Module title: Y = 1-2, fontSize = 14.f (standard) or 10.f (long names)
 Subtitle "MADZINE": Y = 13-16, fontSize = 10.f, color = #FFC800 (gold)
 ```
 
@@ -120,7 +121,7 @@ addParam(createParamCentered<StandardBlackKnob26>(Vec(30, 95), module, X_PARAM))
 
 ## 6. Track Designs by HP Size
 
-### 4HP (60.96px)
+### 4HP (60px)
 
 ```
 Center X = 30
@@ -129,36 +130,36 @@ Right Port: X = 45
 Horizontal spacing: 30px
 ```
 
-### 8HP (121.92px)
+### 8HP (120px)
 
 ```
-2-track design: each track 60.96px
+2-track design: each track 60px
 Track 1 center: X = 30
-Track 2 center: X = 91
+Track 2 center: X = 90
 ```
 
-### 16HP (243.84px)
+### 16HP (240px)
 
 ```
-4-track design: each track 60.96px
-Track center X: 30, 91, 152, 213
+4-track design: each track 60px
+Track center X: 30, 90, 150, 210
 
 Or compact design: each track 55px
 Track center X: 30, 85, 140, 195
 ```
 
-### 32HP (487.68px)
+### 32HP (480px)
 
 ```
-8-track design: each track 60.96px
-Track center X = 30 + t * 60.96
+8-track design: each track 60px
+Track center X = 30 + t * 60
 ```
 
-### 40HP (609.6px)
+### 40HP (600px)
 
 ```
-4-role design: each role 152px
-Role center X = 76 + role * 152
+4-role design: each role 150px
+Role center X = 75 + role * 150
 ```
 
 ---
@@ -220,8 +221,8 @@ LightLatch: ~20px
 ```cpp
 float centerX = 30;  // 4HP center
 
-// Label 24px above component
-addChild(new TextLabel(Vec(centerX - 15, Y - 24), "LABEL"));
+// Label above component: 26px for a 26px knob
+addChild(new TextLabel(Vec(centerX - 15, Y - 26), "LABEL"));
 addParam(createParamCentered<Knob>(Vec(centerX, Y), module, PARAM_ID));
 addInput(createInputCentered<PJ301MPort>(Vec(centerX, Y + 38), module, INPUT_ID));
 ```
@@ -229,14 +230,14 @@ addInput(createInputCentered<PJ301MPort>(Vec(centerX, Y + 38), module, INPUT_ID)
 ### Multi-Track Structure
 
 ```cpp
-float trackWidth = 4 * RACK_GRID_WIDTH;  // 60.96px
+float trackWidth = 4 * RACK_GRID_WIDTH;  // 60px
 
 for (int t = 0; t < TRACKS; t++) {
     float trackX = t * trackWidth;
     float centerX = trackX + trackWidth / 2;
 
     // Label
-    addChild(new TextLabel(Vec(trackX, Y - 24), "LABEL"));
+    addChild(new TextLabel(Vec(trackX, Y - 26), "LABEL"));
     // Component
     addParam(createParamCentered<Knob>(Vec(centerX, Y), module, PARAM + t));
 }
@@ -268,7 +269,7 @@ addOutput(createOutputCentered<PJ301MPort>(Vec(box.size.x - 15, row2Y), module, 
 
 ```
 Wrong: Label Y = Knob Y + 10 (label below)
-Correct: Label Y = Knob Y - 24 (label above)
+Correct: Label Y = Knob Y - 26 for a 26px knob (label above)
 ```
 
 ### Error 2: Component Outside Panel
