@@ -168,6 +168,9 @@ Update location: `"version"` field in `plugin.json`
 
 ## Release Process
 
+> Full publishing guide for any plugin (first submission, updates, rejections, checking scripts):
+> [`vcv-library-publishing/SKILL.md`](vcv-library-publishing/SKILL.md). The steps below are the MADZINE short version.
+
 1. Run the three static-analysis scripts in `tools/static_analysis/` (cppcheck, clang-tidy clang-analyzer-*, manifest check)
 2. Update the version in `plugin.json` (the only place), README version and changelog; re-check plugin.json descriptions of changed modules
 3. Commit and push to GitHub
