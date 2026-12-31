@@ -4,9 +4,9 @@ hp: 16
 wide: false
 alt: VCO
 description:
-  en: "Polyphonic oscillator with three simultaneous outputs: sine to fold, sine to saw, sine to pulse"
-  zh: 多聲道振盪器，同時輸出三種波形：sine 到 fold、sine 到 saw、sine 到 pulse
-  ja: ポリフォニックオシレーター。sineからfold、sineからsaw、sineからpulseの3出力を同時に出力
+  en: "Polyphonic oscillator with three simultaneous outputs: sine to fold, sine to saw, sine to pulse. Waveforms analyzed from recordings of hardware oscillators."
+  zh: 多聲道振盪器，同時輸出三種波形：sine 到 fold、sine 到 saw、sine 到 pulse。波形分析自硬體振盪器的錄音。
+  ja: ポリフォニックオシレーター。sineからfold、sineからsaw、sineからpulseの3出力を同時に出力。波形はハードウェアオシレーターの録音を分析したもの。
 features:
   en:
   - Sine, saw and pulse outputs from one oscillator, sharing one pitch
@@ -32,7 +32,7 @@ features:
 manual_html_raw:
   en: |-
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Overview</h3>
-    <p style="margin-bottom: 1rem;">One oscillator with three outputs that share the same pitch. The Shape knob moves each output from a sine towards its own waveform: fold, saw or pulse. The waveforms are based on recordings of hardware oscillators.</p>
+    <p style="margin-bottom: 1rem;">One oscillator with three outputs that share the same pitch. The Shape knob moves each output from a sine towards its own waveform: fold, saw or pulse.</p>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Controls</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
@@ -87,7 +87,7 @@ manual_html_raw:
     </ul>
   zh: |-
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">概述</h3>
-    <p style="margin-bottom: 1rem;">一個振盪器，三個輸出共用同一音高。Shape 旋鈕讓各輸出從 sine 變向自己的波形：fold、saw、pulse。波形資料取自硬體振盪器的錄音。</p>
+    <p style="margin-bottom: 1rem;">一個振盪器，三個輸出共用同一音高。Shape 旋鈕讓各輸出從 sine 變向自己的波形：fold、saw、pulse。</p>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">控制</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
@@ -142,7 +142,7 @@ manual_html_raw:
     </ul>
   ja: |-
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">概要</h3>
-    <p style="margin-bottom: 1rem;">1つのオシレーターで、3つの出力は同じピッチを共有する。Shapeノブで各出力はsineからそれぞれの波形（fold、saw、pulse）へ変化する。波形はハードウェアオシレーターの録音に基づく。</p>
+    <p style="margin-bottom: 1rem;">1つのオシレーターで、3つの出力は同じピッチを共有する。Shapeノブで各出力はsineからそれぞれの波形（fold、saw、pulse）へ変化する。</p>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">コントロール</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">

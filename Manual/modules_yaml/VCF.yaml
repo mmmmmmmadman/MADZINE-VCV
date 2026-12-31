@@ -4,9 +4,9 @@ hp: 12
 wide: false
 alt: VCF
 description:
-  en: Polyphonic filter with a five-track input mixer, simultaneous LPF, BPF and HPF outputs and an LPF/HPF blend output
-  zh: 多聲道濾波器，內建五軌輸入混音，同時輸出 LPF、BPF、HPF，另有 LPF/HPF 混合輸出
-  ja: 5トラック入力ミキサー付きポリフォニックフィルター。LPF、BPF、HPFを同時に出力し、LPF/HPFブレンド出力も備える
+  en: Polyphonic filter with a five-track input mixer, simultaneous LPF, BPF and HPF outputs and an LPF/HPF blend output. LPF and BPF analyzed from recordings of hardware filters.
+  zh: 多聲道濾波器，內建五軌輸入混音，同時輸出 LPF、BPF、HPF，另有 LPF/HPF 混合輸出。LPF 與 BPF 分析自硬體濾波器的錄音。
+  ja: 5トラック入力ミキサー付きポリフォニックフィルター。LPF、BPF、HPFを同時に出力し、LPF/HPFブレンド出力も備える。LPFとBPFはハードウェアフィルターの録音を分析したもの。
 features:
   en:
   - Five audio inputs, each with its own level
@@ -41,7 +41,7 @@ features:
 manual_html_raw:
   en: |-
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Overview</h3>
-    <p style="margin-bottom: 1rem;">Five inputs are mixed, pass through Gain and enter one filter. LPF, BPF and HPF are available at the same time, and a further output blends LPF and HPF. The LPF and BPF are based on recordings of hardware filters.</p>
+    <p style="margin-bottom: 1rem;">Five inputs are mixed, pass through Gain and enter one filter. LPF, BPF and HPF are available at the same time, and a further output blends LPF and HPF.</p>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Controls</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
@@ -97,7 +97,7 @@ manual_html_raw:
     </ul>
   zh: |-
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">概述</h3>
-    <p style="margin-bottom: 1rem;">五個輸入混合後經過 Gain 進入同一個濾波器。LPF、BPF、HPF 同時輸出，另一個輸出是 LPF 與 HPF 的混合。LPF 與 BPF 的特性取自硬體濾波器的錄音。</p>
+    <p style="margin-bottom: 1rem;">五個輸入混合後經過 Gain 進入同一個濾波器。LPF、BPF、HPF 同時輸出，另一個輸出是 LPF 與 HPF 的混合。</p>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">控制</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
@@ -153,7 +153,7 @@ manual_html_raw:
     </ul>
   ja: |-
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">概要</h3>
-    <p style="margin-bottom: 1rem;">5つの入力がミックスされ、Gainを通って1つのフィルターに入る。LPF、BPF、HPFは同時に出力され、さらにLPFとHPFのブレンド出力がある。LPFとBPFの特性はハードウェアフィルターの録音に基づく。</p>
+    <p style="margin-bottom: 1rem;">5つの入力がミックスされ、Gainを通って1つのフィルターに入る。LPF、BPF、HPFは同時に出力され、さらにLPFとHPFのブレンド出力がある。</p>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">コントロール</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">

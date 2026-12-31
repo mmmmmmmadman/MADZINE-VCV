@@ -1559,7 +1559,7 @@ inline std::map<std::string, ModuleHelpData> initHelpData() {
     {
         ModuleHelpData m;
         m.name = "VCF";
-        m.description = {"Polyphonic filter with a five-track input mixer, simultaneous LPF, BPF and HPF outputs and an LPF/HPF blend output", "多聲道濾波器，內建五軌輸入混音，同時輸出 LPF、BPF、HPF，另有 LPF/HPF 混合輸出", "5トラック入力ミキサー付きポリフォニックフィルター。LPF、BPF、HPFを同時に出力し、LPF/HPFブレンド出力も備える"};
+        m.description = {"Polyphonic filter with a five-track input mixer, simultaneous LPF, BPF and HPF outputs and an LPF/HPF blend output. LPF and BPF analyzed from recordings of hardware filters.", "多聲道濾波器，內建五軌輸入混音，同時輸出 LPF、BPF、HPF，另有 LPF/HPF 混合輸出。LPF 與 BPF 分析自硬體濾波器的錄音。", "5トラック入力ミキサー付きポリフォニックフィルター。LPF、BPF、HPFを同時に出力し、LPF/HPFブレンド出力も備える。LPFとBPFはハードウェアフィルターの録音を分析したもの。"};
         m.entries.push_back({"Level 1", {"Volume of In 1 in the mix. Starts at 70%. Double-click for 0%.", "In 1 在混音中的音量。初始 70%，點兩下歸零。", "ミックス内のIn 1の音量。初期値70%。ダブルクリックで0%。"}});
         m.entries.push_back({"Level 2", {"Volume of In 2 in the mix. Starts at 70%. Double-click for 0%.", "In 2 在混音中的音量。初始 70%，點兩下歸零。", "ミックス内のIn 2の音量。初期値70%。ダブルクリックで0%。"}});
         m.entries.push_back({"Level 3", {"Volume of In 3 in the mix. Starts at 70%. Double-click for 0%.", "In 3 在混音中的音量。初始 70%，點兩下歸零。", "ミックス内のIn 3の音量。初期値70%。ダブルクリックで0%。"}});
@@ -1591,7 +1591,7 @@ inline std::map<std::string, ModuleHelpData> initHelpData() {
     {
         ModuleHelpData m;
         m.name = "VCO";
-        m.description = {"Polyphonic oscillator with three simultaneous outputs: sine to fold, sine to saw, sine to pulse", "多聲道振盪器，同時輸出三種波形：sine 到 fold、sine 到 saw、sine 到 pulse", "ポリフォニックオシレーター。sineからfold、sineからsaw、sineからpulseの3出力を同時に出力"};
+        m.description = {"Polyphonic oscillator with three simultaneous outputs: sine to fold, sine to saw, sine to pulse. Waveforms analyzed from recordings of hardware oscillators.", "多聲道振盪器，同時輸出三種波形：sine 到 fold、sine 到 saw、sine 到 pulse。波形分析自硬體振盪器的錄音。", "ポリフォニックオシレーター。sineからfold、sineからsaw、sineからpulseの3出力を同時に出力。波形はハードウェアオシレーターの録音を分析したもの。"};
         m.entries.push_back({"Frequency", {"Pitch, 76 semitones up or down from C4 (261.63 Hz). Default C4.", "音高，以 C4（261.63 Hz）為中心上下 76 個半音。預設 C4。", "ピッチ。C4（261.63 Hz）を中心に上下76半音。デフォルトはC4。"}});
         m.entries.push_back({"Fine Tune", {"Fine tuning, 100 cents up or down.", "微調，上下 100 cents。", "微調整。上下100セント。"}});
         m.entries.push_back({"Shape", {"Waveform of all three outputs, from sine at 0% to fold, saw and pulse at 100%. Default 0%.", "三個輸出的波形，0% 為 sine，100% 分別為 fold、saw、pulse。預設 0%。", "3出力の波形。0%はsine、100%でそれぞれfold、saw、pulse。デフォルト0%。"}});
