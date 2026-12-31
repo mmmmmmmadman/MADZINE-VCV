@@ -607,7 +607,7 @@ struct ManualWidget : ModuleWidget {
 
         // Check ModuleWidget (hovering panel background)
         if (auto* mw = hovered->getAncestorOfType<app::ModuleWidget>()) {
-            if (mw->model && mw->model->plugin && mw->model->plugin->slug == "MADZINE") {
+            if (mw->model && mw->model->plugin && mw->model->plugin->brand == "MADZINE") {
                 std::string slug = mw->model->slug;
                 if (slug == "Manual") return;
 
@@ -625,7 +625,7 @@ struct ManualWidget : ModuleWidget {
 
     bool isMadzineModule(engine::Module* mod) {
         return mod && mod->model && mod->model->plugin &&
-               mod->model->plugin->slug == "MADZINE";
+               mod->model->plugin->brand == "MADZINE";
     }
 
     void clearHoverState(Manual* m) {

@@ -66,7 +66,7 @@ void madzineApplyContrastToAll(float contrast) {
     std::vector<int64_t> moduleIds = APP->engine->getModuleIds();
     for (int64_t id : moduleIds) {
         Module* m = APP->engine->getModule(id);
-        if (m && m->model && m->model->plugin && m->model->plugin->slug == "MADZINE") {
+        if (m && m->model && m->model->plugin && m->model->plugin->brand == "MADZINE") {
             // Use reflection to set panelContrast if the module has it
             // All MADZINE modules should have panelContrast as a public member
             // We access it via JSON interface
@@ -89,7 +89,7 @@ void madzineApplyThemeToAll(int theme) {
     std::vector<int64_t> moduleIds = APP->engine->getModuleIds();
     for (int64_t id : moduleIds) {
         Module* m = APP->engine->getModule(id);
-        if (m && m->model && m->model->plugin && m->model->plugin->slug == "MADZINE") {
+        if (m && m->model && m->model->plugin && m->model->plugin->brand == "MADZINE") {
             json_t* dataJ = m->dataToJson();
             if (dataJ) {
                 json_object_set_new(dataJ, "panelTheme", json_integer(theme));

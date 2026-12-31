@@ -1,0 +1,360 @@
+slug: VCF
+name: VCF
+hp: 12
+wide: false
+alt: VCF
+description:
+  en: Polyphonic filter with a five-track input mixer, simultaneous LPF, BPF and HPF outputs and an LPF/HPF blend output
+  zh: 多聲道濾波器，內建五軌輸入混音，同時輸出 LPF、BPF、HPF，另有 LPF/HPF 混合輸出
+  ja: 5トラック入力ミキサー付きポリフォニックフィルター。LPF、BPF、HPFを同時に出力し、LPF/HPFブレンド出力も備える
+features:
+  en:
+  - Five audio inputs, each with its own level
+  - LPF, BPF and HPF outputs at the same time
+  - Extra output with a knob that blends from LPF to HPF
+  - Gain with even-harmonic drive above the centre
+  - "Three modes: 18 dB, 24 dB and Ping"
+  - In Ping mode a trigger at an audio input makes a decaying tone, and the Resonance knob becomes Decay
+  - 1V/Oct cutoff input and a second cutoff CV with amount knob
+  - Cutoff Sens switch for a fast or slow response to cutoff CV
+  - Up to 16 channels
+  zh:
+  - 五個音訊輸入，各有音量
+  - LPF、BPF、HPF 同時輸出
+  - 另一個輸出以旋鈕從 LPF 混合到 HPF
+  - Gain 過中間後加入偶數泛音 drive
+  - 三種模式：18 dB、24 dB、Ping
+  - Ping 模式下，觸發訊號送進音訊輸入會產生衰減的音，Resonance 旋鈕變成 Decay
+  - 1V/Oct 截止頻率輸入，另有一組附量旋鈕的截止頻率 CV
+  - Cutoff Sens 開關決定截止頻率 CV 的反應快或慢
+  - 最多 16 聲道
+  ja:
+  - 5つのオーディオ入力、それぞれにレベル
+  - LPF、BPF、HPFを同時出力
+  - LPFからHPFへブレンドするノブ付きの追加出力
+  - Gainは中央より右で偶数倍音のドライブを加える
+  - 3つのモード：18 dB、24 dB、Ping
+  - Pingモードではオーディオ入力へのトリガーで減衰する音が鳴り、ResonanceノブはDecayになる
+  - 1V/Octカットオフ入力と、量ノブ付きの第2カットオフCV
+  - カットオフCVへの反応の速さを切り替えるCutoff Sensスイッチ
+  - 最大16チャンネル
+manual_html_raw:
+  en: |-
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Overview</h3>
+    <p style="margin-bottom: 1rem;">Five inputs are mixed, pass through Gain and enter one filter. LPF, BPF and HPF are available at the same time, and a further output blends LPF and HPF. The LPF and BPF are based on recordings of hardware filters.</p>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Controls</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Level 1</b>: Volume of In 1 in the mix. Starts at 70%. Double-click for 0%.</li>
+    <li><b>Level 2</b>: Volume of In 2 in the mix. Starts at 70%. Double-click for 0%.</li>
+    <li><b>Level 3</b>: Volume of In 3 in the mix. Starts at 70%. Double-click for 0%.</li>
+    <li><b>Level 4</b>: Volume of In 4 in the mix. Starts at 70%. Double-click for 0%.</li>
+    <li><b>Level 5</b>: Volume of In 5 in the mix. Starts at 70%. Double-click for 0%.</li>
+    <li><b>Gain</b>: Level of the mix going into the filter. Centre (0%) is the original level. To the left it goes down to silence, to the right it adds even-harmonic drive.</li>
+    <li><b>Frequency</b>: Filter frequency, 20 Hz to 40 kHz. This is the frequency at which Resonance peaks. Default 3 kHz.</li>
+    <li><b>CV2 Amount</b>: Amount of the CV2 input, 0 to 100%. At 100%, 1V moves the frequency by one octave. Default 0%.</li>
+    <li><b>Resonance</b>: Emphasis at the filter frequency. At high settings the filter oscillates by itself. Default 0%. In Ping mode this knob is Decay: the time the tone takes to fall by 60 dB. The panel label and the tooltip change with the mode.</li>
+    <li><b>Resonance CV Amount</b>: Amount of the Resonance CV input, 0 to 100%. Default 0%. In Ping mode it is labelled DECAY CV.</li>
+    <li><b>Cutoff Sens</b>: How quickly the frequency follows the 1V/Oct and CV2 inputs. Fast: at once. Slow: smoothed.</li>
+    <li><b>Mode</b>: Three positions, from top to bottom. 18: 18 dB per octave. 24: 24 dB per octave (default). PING: a trigger at In 1 to In 5 makes a tone at the filter frequency that decays over the time set by Decay.</li>
+    <li><b>LPF/HPF</b>: Blend heard at the LPF/HPF Blend output. Fully left is LPF only, fully right is HPF only. Default centre.</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Inputs</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>In 1</b>: Audio input of track 1.</li>
+    <li><b>In 2</b>: Audio input of track 2.</li>
+    <li><b>In 3</b>: Audio input of track 3.</li>
+    <li><b>In 4</b>: Audio input of track 4.</li>
+    <li><b>In 5</b>: Audio input of track 5.</li>
+    <li><b>1V/Oct</b>: Moves the filter frequency by one octave per volt.</li>
+    <li><b>CV2</b>: Moves the filter frequency, scaled by CV2 Amount.</li>
+    <li><b>Resonance CV</b>: Added to the Resonance knob. At 100% amount, 10V covers the whole knob range. In Ping mode it is labelled DECAY CV and changes Decay.</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Outputs</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>LPF</b>: Low-pass output.</li>
+    <li><b>BPF</b>: Band-pass output. In the 18 and 24 modes it is the same two-pole band-pass: Resonance sets its bandwidth, a narrower band is louder, and it does not oscillate by itself.</li>
+    <li><b>HPF</b>: High-pass output.</li>
+    <li><b>LPF/HPF Blend</b>: Blend of LPF and HPF set by the LPF/HPF knob. Marked OUT on the panel.</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Display</h3>
+    <p style="margin-bottom: 1rem;">While 1V/Oct or CV2 is connected, a second pointer on the Frequency knob shows the modulated position. The Resonance knob does the same while Resonance CV is connected. Cyan is upward, orange is downward. With polyphonic cables it shows channel 1.</p>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Technical Specifications</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li>Frequency range: 20 Hz to 40 kHz</li>
+    <li>Polyphony: up to 16 channels, set by the In 1 to In 5 or 1V/Oct input with the most channels</li>
+    <li>A mono cable is sent to all channels</li>
+    <li>Module width: 12HP</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Right-Click Menu</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Panel Theme</b>: panel appearance</li>
+    </ul>
+  zh: |-
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">概述</h3>
+    <p style="margin-bottom: 1rem;">五個輸入混合後經過 Gain 進入同一個濾波器。LPF、BPF、HPF 同時輸出，另一個輸出是 LPF 與 HPF 的混合。LPF 與 BPF 的特性取自硬體濾波器的錄音。</p>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">控制</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Level 1</b>：In 1 在混音中的音量。初始 70%，點兩下歸零。</li>
+    <li><b>Level 2</b>：In 2 在混音中的音量。初始 70%，點兩下歸零。</li>
+    <li><b>Level 3</b>：In 3 在混音中的音量。初始 70%，點兩下歸零。</li>
+    <li><b>Level 4</b>：In 4 在混音中的音量。初始 70%，點兩下歸零。</li>
+    <li><b>Level 5</b>：In 5 在混音中的音量。初始 70%，點兩下歸零。</li>
+    <li><b>Gain</b>：進入濾波器的混音音量。中間（0%）為原始音量，往左減到無聲，往右加入偶數泛音 drive。</li>
+    <li><b>Frequency</b>：濾波器頻率，20 Hz 至 40 kHz，也就是共振所在的頻率。預設 3 kHz。</li>
+    <li><b>CV2 Amount</b>：CV2 輸入的量，0 至 100%。100% 時，1V 移動一個八度。預設 0%。</li>
+    <li><b>Resonance</b>：加強濾波器頻率處的聲音。開大時濾波器會自行振盪。預設 0%。Ping 模式下這支旋鈕是 Decay，即聲音衰減 60 dB 所需的時間，面板標籤與提示會跟著改變。</li>
+    <li><b>Resonance CV Amount</b>：Resonance CV 輸入的量，0 至 100%。預設 0%。Ping 模式下標示為 DECAY CV。</li>
+    <li><b>Cutoff Sens</b>：頻率跟隨 1V/Oct 與 CV2 輸入的快慢。Fast：立即跟上。Slow：平滑移動。</li>
+    <li><b>Mode</b>：三段，由上往下。18：每八度 18 dB。24：每八度 24 dB（預設）。PING：觸發訊號送進 In 1 至 In 5，產生濾波器頻率的音，並依 Decay 設定的時間衰減。</li>
+    <li><b>LPF/HPF</b>：LPF/HPF Blend 輸出的混合比例。最左只有 LPF，最右只有 HPF。預設在中間。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">輸入</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>In 1</b>：第 1 軌音訊輸入。</li>
+    <li><b>In 2</b>：第 2 軌音訊輸入。</li>
+    <li><b>In 3</b>：第 3 軌音訊輸入。</li>
+    <li><b>In 4</b>：第 4 軌音訊輸入。</li>
+    <li><b>In 5</b>：第 5 軌音訊輸入。</li>
+    <li><b>1V/Oct</b>：每 1V 移動濾波器頻率一個八度。</li>
+    <li><b>CV2</b>：移動濾波器頻率，由 CV2 Amount 控制量。</li>
+    <li><b>Resonance CV</b>：加到 Resonance 旋鈕。量為 100% 時，10V 等於旋鈕全範圍。Ping 模式下標示為 DECAY CV，改變 Decay。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">輸出</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>LPF</b>：低通輸出。</li>
+    <li><b>BPF</b>：帶通輸出。18 與 24 模式下是同一個二極帶通：Resonance 控制頻寬，越窄越大聲，不會自行振盪。</li>
+    <li><b>HPF</b>：高通輸出。</li>
+    <li><b>LPF/HPF Blend</b>：由 LPF/HPF 旋鈕決定的 LPF 與 HPF 混合。面板標示為 OUT。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">顯示</h3>
+    <p style="margin-bottom: 1rem;">接上 1V/Oct 或 CV2 時，Frequency 旋鈕上的第二根指針顯示調變後的位置。接上 Resonance CV 時，Resonance 旋鈕也是如此。青色為往上，橙色為往下。接多聲道線時顯示第 1 聲道。</p>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">技術規格</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li>頻率範圍：20 Hz 至 40 kHz</li>
+    <li>多聲道：最多 16 聲道，由 In 1 至 In 5 與 1V/Oct 中聲道最多的輸入決定</li>
+    <li>單聲道線送到所有聲道</li>
+    <li>模組寬度：12HP</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">右鍵選單</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Panel Theme</b>：面板外觀</li>
+    </ul>
+  ja: |-
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">概要</h3>
+    <p style="margin-bottom: 1rem;">5つの入力がミックスされ、Gainを通って1つのフィルターに入る。LPF、BPF、HPFは同時に出力され、さらにLPFとHPFのブレンド出力がある。LPFとBPFの特性はハードウェアフィルターの録音に基づく。</p>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">コントロール</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Level 1</b>: ミックス内のIn 1の音量。初期値70%。ダブルクリックで0%。</li>
+    <li><b>Level 2</b>: ミックス内のIn 2の音量。初期値70%。ダブルクリックで0%。</li>
+    <li><b>Level 3</b>: ミックス内のIn 3の音量。初期値70%。ダブルクリックで0%。</li>
+    <li><b>Level 4</b>: ミックス内のIn 4の音量。初期値70%。ダブルクリックで0%。</li>
+    <li><b>Level 5</b>: ミックス内のIn 5の音量。初期値70%。ダブルクリックで0%。</li>
+    <li><b>Gain</b>: フィルターに入るミックスのレベル。中央（0%）は元の音量。左で無音まで下がり、右で偶数倍音のドライブが加わる。</li>
+    <li><b>Frequency</b>: フィルターの周波数。20 Hz〜40 kHz。レゾナンスのピークの周波数にあたる。デフォルト3 kHz。</li>
+    <li><b>CV2 Amount</b>: CV2入力の量。0〜100%。100%では1Vで1オクターブ動く。デフォルト0%。</li>
+    <li><b>Resonance</b>: フィルター周波数付近を強調する。高い設定では自己発振する。デフォルト0%。PingモードではこのノブはDecayとなり、音が60 dB減衰するまでの時間を設定する。パネルのラベルとツールチップもモードに合わせて変わる。</li>
+    <li><b>Resonance CV Amount</b>: Resonance CV入力の量。0〜100%。デフォルト0%。Pingモードでは表示がDECAY CVになる。</li>
+    <li><b>Cutoff Sens</b>: 1V/OctとCV2入力に周波数が追従する速さ。Fast: すぐに追従。Slow: なめらかに追従。</li>
+    <li><b>Mode</b>: 上から3段階。18: 1オクターブあたり18 dB。24: 1オクターブあたり24 dB（デフォルト）。PING: In 1〜In 5へのトリガーでフィルター周波数の音が鳴り、Decayで設定した時間で減衰する。</li>
+    <li><b>LPF/HPF</b>: LPF/HPF Blend出力のブレンド。左端はLPFのみ、右端はHPFのみ。デフォルトは中央。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">入力</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>In 1</b>: トラック1のオーディオ入力。</li>
+    <li><b>In 2</b>: トラック2のオーディオ入力。</li>
+    <li><b>In 3</b>: トラック3のオーディオ入力。</li>
+    <li><b>In 4</b>: トラック4のオーディオ入力。</li>
+    <li><b>In 5</b>: トラック5のオーディオ入力。</li>
+    <li><b>1V/Oct</b>: 1Vごとにフィルター周波数を1オクターブ動かす。</li>
+    <li><b>CV2</b>: フィルター周波数を動かす。量はCV2 Amountで設定。</li>
+    <li><b>Resonance CV</b>: Resonanceノブに加算される。量100%で10Vがノブの全範囲に相当。Pingモードでは表示がDECAY CVになり、Decayを変える。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">出力</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>LPF</b>: ローパス出力。</li>
+    <li><b>BPF</b>: バンドパス出力。18と24のモードでは同じ2ポールのバンドパスで、Resonanceが帯域幅を決める。狭いほど音量が上がり、自己発振はしない。</li>
+    <li><b>HPF</b>: ハイパス出力。</li>
+    <li><b>LPF/HPF Blend</b>: LPF/HPFノブで設定したLPFとHPFのブレンド。パネルの表示はOUT。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">ディスプレイ</h3>
+    <p style="margin-bottom: 1rem;">1V/OctまたはCV2の接続中は、Frequencyノブの2本目の指針が変調後の位置を示す。Resonance CVの接続中はResonanceノブも同様。シアンは上方向、オレンジは下方向。ポリフォニックケーブルではチャンネル1を表示する。</p>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">技術仕様</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li>周波数範囲: 20 Hz〜40 kHz</li>
+    <li>ポリフォニー: 最大16チャンネル。In 1〜In 5と1V/Octのうちチャンネル数が最も多い入力で決定</li>
+    <li>モノラルケーブルは全チャンネルに送られる</li>
+    <li>モジュール幅: 12HP</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">右クリックメニュー</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Panel Theme</b>: パネル外観</li>
+    </ul>
+controls:
+- name: Level 1
+  type: param
+  desc:
+    en: Volume of In 1 in the mix. Starts at 70%. Double-click for 0%.
+    zh: In 1 在混音中的音量。初始 70%，點兩下歸零。
+    ja: ミックス内のIn 1の音量。初期値70%。ダブルクリックで0%。
+- name: Level 2
+  type: param
+  desc:
+    en: Volume of In 2 in the mix. Starts at 70%. Double-click for 0%.
+    zh: In 2 在混音中的音量。初始 70%，點兩下歸零。
+    ja: ミックス内のIn 2の音量。初期値70%。ダブルクリックで0%。
+- name: Level 3
+  type: param
+  desc:
+    en: Volume of In 3 in the mix. Starts at 70%. Double-click for 0%.
+    zh: In 3 在混音中的音量。初始 70%，點兩下歸零。
+    ja: ミックス内のIn 3の音量。初期値70%。ダブルクリックで0%。
+- name: Level 4
+  type: param
+  desc:
+    en: Volume of In 4 in the mix. Starts at 70%. Double-click for 0%.
+    zh: In 4 在混音中的音量。初始 70%，點兩下歸零。
+    ja: ミックス内のIn 4の音量。初期値70%。ダブルクリックで0%。
+- name: Level 5
+  type: param
+  desc:
+    en: Volume of In 5 in the mix. Starts at 70%. Double-click for 0%.
+    zh: In 5 在混音中的音量。初始 70%，點兩下歸零。
+    ja: ミックス内のIn 5の音量。初期値70%。ダブルクリックで0%。
+- name: Gain
+  type: param
+  desc:
+    en: Level of the mix going into the filter. Centre (0%) is the original level. To the left it goes down to silence, to the right it adds even-harmonic drive.
+    zh: 進入濾波器的混音音量。中間（0%）為原始音量，往左減到無聲，往右加入偶數泛音 drive。
+    ja: フィルターに入るミックスのレベル。中央（0%）は元の音量。左で無音まで下がり、右で偶数倍音のドライブが加わる。
+- name: Frequency
+  type: param
+  desc:
+    en: Filter frequency, 20 Hz to 40 kHz. This is the frequency at which Resonance peaks. Default 3 kHz.
+    zh: 濾波器頻率，20 Hz 至 40 kHz，也就是共振所在的頻率。預設 3 kHz。
+    ja: フィルターの周波数。20 Hz〜40 kHz。レゾナンスのピークの周波数にあたる。デフォルト3 kHz。
+- name: CV2 Amount
+  type: param
+  desc:
+    en: Amount of the CV2 input, 0 to 100%. At 100%, 1V moves the frequency by one octave. Default 0%.
+    zh: CV2 輸入的量，0 至 100%。100% 時，1V 移動一個八度。預設 0%。
+    ja: CV2入力の量。0〜100%。100%では1Vで1オクターブ動く。デフォルト0%。
+- name: Resonance
+  type: param
+  desc:
+    en: "Emphasis at the filter frequency. At high settings the filter oscillates by itself. Default 0%. In Ping mode this knob is Decay: the time the tone takes to fall by 60 dB. The panel label and the tooltip change with the mode."
+    zh: 加強濾波器頻率處的聲音。開大時濾波器會自行振盪。預設 0%。Ping 模式下這支旋鈕是 Decay，即聲音衰減 60 dB 所需的時間，面板標籤與提示會跟著改變。
+    ja: フィルター周波数付近を強調する。高い設定では自己発振する。デフォルト0%。PingモードではこのノブはDecayとなり、音が60 dB減衰するまでの時間を設定する。パネルのラベルとツールチップもモードに合わせて変わる。
+- name: Resonance CV Amount
+  type: param
+  desc:
+    en: Amount of the Resonance CV input, 0 to 100%. Default 0%. In Ping mode it is labelled DECAY CV.
+    zh: Resonance CV 輸入的量，0 至 100%。預設 0%。Ping 模式下標示為 DECAY CV。
+    ja: Resonance CV入力の量。0〜100%。デフォルト0%。Pingモードでは表示がDECAY CVになる。
+- name: Cutoff Sens
+  type: param
+  desc:
+    en: "How quickly the frequency follows the 1V/Oct and CV2 inputs. Fast: at once. Slow: smoothed."
+    zh: 頻率跟隨 1V/Oct 與 CV2 輸入的快慢。Fast：立即跟上。Slow：平滑移動。
+    ja: "1V/OctとCV2入力に周波数が追従する速さ。Fast: すぐに追従。Slow: なめらかに追従。"
+- name: Mode
+  type: param
+  desc:
+    en: "Three positions, from top to bottom. 18: 18 dB per octave. 24: 24 dB per octave (default). PING: a trigger at In 1 to In 5 makes a tone at the filter frequency that decays over the time set by Decay."
+    zh: 三段，由上往下。18：每八度 18 dB。24：每八度 24 dB（預設）。PING：觸發訊號送進 In 1 至 In 5，產生濾波器頻率的音，並依 Decay 設定的時間衰減。
+    ja: "上から3段階。18: 1オクターブあたり18 dB。24: 1オクターブあたり24 dB（デフォルト）。PING: In 1〜In 5へのトリガーでフィルター周波数の音が鳴り、Decayで設定した時間で減衰する。"
+- name: LPF/HPF
+  type: param
+  desc:
+    en: Blend heard at the LPF/HPF Blend output. Fully left is LPF only, fully right is HPF only. Default centre.
+    zh: LPF/HPF Blend 輸出的混合比例。最左只有 LPF，最右只有 HPF。預設在中間。
+    ja: LPF/HPF Blend出力のブレンド。左端はLPFのみ、右端はHPFのみ。デフォルトは中央。
+- name: In 1
+  type: input
+  desc:
+    en: Audio input of track 1.
+    zh: 第 1 軌音訊輸入。
+    ja: トラック1のオーディオ入力。
+- name: In 2
+  type: input
+  desc:
+    en: Audio input of track 2.
+    zh: 第 2 軌音訊輸入。
+    ja: トラック2のオーディオ入力。
+- name: In 3
+  type: input
+  desc:
+    en: Audio input of track 3.
+    zh: 第 3 軌音訊輸入。
+    ja: トラック3のオーディオ入力。
+- name: In 4
+  type: input
+  desc:
+    en: Audio input of track 4.
+    zh: 第 4 軌音訊輸入。
+    ja: トラック4のオーディオ入力。
+- name: In 5
+  type: input
+  desc:
+    en: Audio input of track 5.
+    zh: 第 5 軌音訊輸入。
+    ja: トラック5のオーディオ入力。
+- name: 1V/Oct
+  type: input
+  desc:
+    en: Moves the filter frequency by one octave per volt.
+    zh: 每 1V 移動濾波器頻率一個八度。
+    ja: 1Vごとにフィルター周波数を1オクターブ動かす。
+- name: CV2
+  type: input
+  desc:
+    en: Moves the filter frequency, scaled by CV2 Amount.
+    zh: 移動濾波器頻率，由 CV2 Amount 控制量。
+    ja: フィルター周波数を動かす。量はCV2 Amountで設定。
+- name: Resonance CV
+  type: input
+  desc:
+    en: Added to the Resonance knob. At 100% amount, 10V covers the whole knob range. In Ping mode it is labelled DECAY CV and changes Decay.
+    zh: 加到 Resonance 旋鈕。量為 100% 時，10V 等於旋鈕全範圍。Ping 模式下標示為 DECAY CV，改變 Decay。
+    ja: Resonanceノブに加算される。量100%で10Vがノブの全範囲に相当。Pingモードでは表示がDECAY CVになり、Decayを変える。
+- name: LPF
+  type: output
+  desc:
+    en: Low-pass output.
+    zh: 低通輸出。
+    ja: ローパス出力。
+- name: BPF
+  type: output
+  desc:
+    en: "Band-pass output. In the 18 and 24 modes it is the same two-pole band-pass: Resonance sets its bandwidth, a narrower band is louder, and it does not oscillate by itself."
+    zh: "帶通輸出。18 與 24 模式下是同一個二極帶通：Resonance 控制頻寬，越窄越大聲，不會自行振盪。"
+    ja: "バンドパス出力。18と24のモードでは同じ2ポールのバンドパスで、Resonanceが帯域幅を決める。狭いほど音量が上がり、自己発振はしない。"
+- name: HPF
+  type: output
+  desc:
+    en: High-pass output.
+    zh: 高通輸出。
+    ja: ハイパス出力。
+- name: LPF/HPF Blend
+  type: output
+  desc:
+    en: Blend of LPF and HPF set by the LPF/HPF knob. Marked OUT on the panel.
+    zh: 由 LPF/HPF 旋鈕決定的 LPF 與 HPF 混合。面板標示為 OUT。
+    ja: LPF/HPFノブで設定したLPFとHPFのブレンド。パネルの表示はOUT。

@@ -1555,6 +1555,68 @@ inline std::map<std::string, ModuleHelpData> initHelpData() {
         m.entries.push_back({"Lead Mix (Int/Ext)", {"Lead mix: internal synth (0%) to external audio (100%), default 0%. Applies to both voices of the role.", "Lead 混合：內建合成（0%）到外部音訊（100%），預設 0%。作用於該角色兩個聲部。", "Lead のミックス：内部シンセ（0%）から外部オーディオ（100%）、初期値 0%。ロールの 2 ボイス両方に働きます。"}});
         data["UniversalRhythm"] = std::move(m);
     }
+    // VCF (25 entries)
+    {
+        ModuleHelpData m;
+        m.name = "VCF";
+        m.description = {"Polyphonic filter with a five-track input mixer, simultaneous LPF, BPF and HPF outputs and an LPF/HPF blend output", "多聲道濾波器，內建五軌輸入混音，同時輸出 LPF、BPF、HPF，另有 LPF/HPF 混合輸出", "5トラック入力ミキサー付きポリフォニックフィルター。LPF、BPF、HPFを同時に出力し、LPF/HPFブレンド出力も備える"};
+        m.entries.push_back({"Level 1", {"Volume of In 1 in the mix. Starts at 70%. Double-click for 0%.", "In 1 在混音中的音量。初始 70%，點兩下歸零。", "ミックス内のIn 1の音量。初期値70%。ダブルクリックで0%。"}});
+        m.entries.push_back({"Level 2", {"Volume of In 2 in the mix. Starts at 70%. Double-click for 0%.", "In 2 在混音中的音量。初始 70%，點兩下歸零。", "ミックス内のIn 2の音量。初期値70%。ダブルクリックで0%。"}});
+        m.entries.push_back({"Level 3", {"Volume of In 3 in the mix. Starts at 70%. Double-click for 0%.", "In 3 在混音中的音量。初始 70%，點兩下歸零。", "ミックス内のIn 3の音量。初期値70%。ダブルクリックで0%。"}});
+        m.entries.push_back({"Level 4", {"Volume of In 4 in the mix. Starts at 70%. Double-click for 0%.", "In 4 在混音中的音量。初始 70%，點兩下歸零。", "ミックス内のIn 4の音量。初期値70%。ダブルクリックで0%。"}});
+        m.entries.push_back({"Level 5", {"Volume of In 5 in the mix. Starts at 70%. Double-click for 0%.", "In 5 在混音中的音量。初始 70%，點兩下歸零。", "ミックス内のIn 5の音量。初期値70%。ダブルクリックで0%。"}});
+        m.entries.push_back({"Gain", {"Level of the mix going into the filter. Centre (0%) is the original level. To the left it goes down to silence, to the right it adds even-harmonic drive.", "進入濾波器的混音音量。中間（0%）為原始音量，往左減到無聲，往右加入偶數泛音 drive。", "フィルターに入るミックスのレベル。中央（0%）は元の音量。左で無音まで下がり、右で偶数倍音のドライブが加わる。"}});
+        m.entries.push_back({"Frequency", {"Filter frequency, 20 Hz to 40 kHz. This is the frequency at which Resonance peaks. Default 3 kHz.", "濾波器頻率，20 Hz 至 40 kHz，也就是共振所在的頻率。預設 3 kHz。", "フィルターの周波数。20 Hz〜40 kHz。レゾナンスのピークの周波数にあたる。デフォルト3 kHz。"}});
+        m.entries.push_back({"CV2 Amount", {"Amount of the CV2 input, 0 to 100%. At 100%, 1V moves the frequency by one octave. Default 0%.", "CV2 輸入的量，0 至 100%。100% 時，1V 移動一個八度。預設 0%。", "CV2入力の量。0〜100%。100%では1Vで1オクターブ動く。デフォルト0%。"}});
+        m.entries.push_back({"Resonance", {"Emphasis at the filter frequency. At high settings the filter oscillates by itself. Default 0%. In Ping mode this knob is Decay: the time the tone takes to fall by 60 dB. The panel label and the tooltip change with the mode.", "加強濾波器頻率處的聲音。開大時濾波器會自行振盪。預設 0%。Ping 模式下這支旋鈕是 Decay，即聲音衰減 60 dB 所需的時間，面板標籤與提示會跟著改變。", "フィルター周波数付近を強調する。高い設定では自己発振する。デフォルト0%。PingモードではこのノブはDecayとなり、音が60 dB減衰するまでの時間を設定する。パネルのラベルとツールチップもモードに合わせて変わる。"}});
+        m.entries.push_back({"Resonance CV Amount", {"Amount of the Resonance CV input, 0 to 100%. Default 0%. In Ping mode it is labelled DECAY CV.", "Resonance CV 輸入的量，0 至 100%。預設 0%。Ping 模式下標示為 DECAY CV。", "Resonance CV入力の量。0〜100%。デフォルト0%。Pingモードでは表示がDECAY CVになる。"}});
+        m.entries.push_back({"Cutoff Sens", {"How quickly the frequency follows the 1V/Oct and CV2 inputs. Fast: at once. Slow: smoothed.", "頻率跟隨 1V/Oct 與 CV2 輸入的快慢。Fast：立即跟上。Slow：平滑移動。", "1V/OctとCV2入力に周波数が追従する速さ。Fast: すぐに追従。Slow: なめらかに追従。"}});
+        m.entries.push_back({"Mode", {"Three positions, from top to bottom. 18: 18 dB per octave. 24: 24 dB per octave (default). PING: a trigger at In 1 to In 5 makes a tone at the filter frequency that decays over the time set by Decay.", "三段，由上往下。18：每八度 18 dB。24：每八度 24 dB（預設）。PING：觸發訊號送進 In 1 至 In 5，產生濾波器頻率的音，並依 Decay 設定的時間衰減。", "上から3段階。18: 1オクターブあたり18 dB。24: 1オクターブあたり24 dB（デフォルト）。PING: In 1〜In 5へのトリガーでフィルター周波数の音が鳴り、Decayで設定した時間で減衰する。"}});
+        m.entries.push_back({"LPF/HPF", {"Blend heard at the LPF/HPF Blend output. Fully left is LPF only, fully right is HPF only. Default centre.", "LPF/HPF Blend 輸出的混合比例。最左只有 LPF，最右只有 HPF。預設在中間。", "LPF/HPF Blend出力のブレンド。左端はLPFのみ、右端はHPFのみ。デフォルトは中央。"}});
+        m.entries.push_back({"In 1", {"Audio input of track 1.", "第 1 軌音訊輸入。", "トラック1のオーディオ入力。"}});
+        m.entries.push_back({"In 2", {"Audio input of track 2.", "第 2 軌音訊輸入。", "トラック2のオーディオ入力。"}});
+        m.entries.push_back({"In 3", {"Audio input of track 3.", "第 3 軌音訊輸入。", "トラック3のオーディオ入力。"}});
+        m.entries.push_back({"In 4", {"Audio input of track 4.", "第 4 軌音訊輸入。", "トラック4のオーディオ入力。"}});
+        m.entries.push_back({"In 5", {"Audio input of track 5.", "第 5 軌音訊輸入。", "トラック5のオーディオ入力。"}});
+        m.entries.push_back({"1V/Oct", {"Moves the filter frequency by one octave per volt.", "每 1V 移動濾波器頻率一個八度。", "1Vごとにフィルター周波数を1オクターブ動かす。"}});
+        m.entries.push_back({"CV2", {"Moves the filter frequency, scaled by CV2 Amount.", "移動濾波器頻率，由 CV2 Amount 控制量。", "フィルター周波数を動かす。量はCV2 Amountで設定。"}});
+        m.entries.push_back({"Resonance CV", {"Added to the Resonance knob. At 100% amount, 10V covers the whole knob range. In Ping mode it is labelled DECAY CV and changes Decay.", "加到 Resonance 旋鈕。量為 100% 時，10V 等於旋鈕全範圍。Ping 模式下標示為 DECAY CV，改變 Decay。", "Resonanceノブに加算される。量100%で10Vがノブの全範囲に相当。Pingモードでは表示がDECAY CVになり、Decayを変える。"}});
+        m.entries.push_back({"LPF", {"Low-pass output.", "低通輸出。", "ローパス出力。"}});
+        m.entries.push_back({"BPF", {"Band-pass output. In the 18 and 24 modes it is the same two-pole band-pass: Resonance sets its bandwidth, a narrower band is louder, and it does not oscillate by itself.", "帶通輸出。18 與 24 模式下是同一個二極帶通：Resonance 控制頻寬，越窄越大聲，不會自行振盪。", "バンドパス出力。18と24のモードでは同じ2ポールのバンドパスで、Resonanceが帯域幅を決める。狭いほど音量が上がり、自己発振はしない。"}});
+        m.entries.push_back({"HPF", {"High-pass output.", "高通輸出。", "ハイパス出力。"}});
+        m.entries.push_back({"LPF/HPF Blend", {"Blend of LPF and HPF set by the LPF/HPF knob. Marked OUT on the panel.", "由 LPF/HPF 旋鈕決定的 LPF 與 HPF 混合。面板標示為 OUT。", "LPF/HPFノブで設定したLPFとHPFのブレンド。パネルの表示はOUT。"}});
+        data["VCF"] = std::move(m);
+    }
+    // VCO (23 entries)
+    {
+        ModuleHelpData m;
+        m.name = "VCO";
+        m.description = {"Polyphonic oscillator with three simultaneous outputs: sine to fold, sine to saw, sine to pulse", "多聲道振盪器，同時輸出三種波形：sine 到 fold、sine 到 saw、sine 到 pulse", "ポリフォニックオシレーター。sineからfold、sineからsaw、sineからpulseの3出力を同時に出力"};
+        m.entries.push_back({"Frequency", {"Pitch, 76 semitones up or down from C4 (261.63 Hz). Default C4.", "音高，以 C4（261.63 Hz）為中心上下 76 個半音。預設 C4。", "ピッチ。C4（261.63 Hz）を中心に上下76半音。デフォルトはC4。"}});
+        m.entries.push_back({"Fine Tune", {"Fine tuning, 100 cents up or down.", "微調，上下 100 cents。", "微調整。上下100セント。"}});
+        m.entries.push_back({"Shape", {"Waveform of all three outputs, from sine at 0% to fold, saw and pulse at 100%. Default 0%.", "三個輸出的波形，0% 為 sine，100% 分別為 fold、saw、pulse。預設 0%。", "3出力の波形。0%はsine、100%でそれぞれfold、saw、pulse。デフォルト0%。"}});
+        m.entries.push_back({"Symmetry", {"Moves the midpoint of the waveform earlier or later within the period, for all three outputs. 0% leaves the waveform unchanged.", "把三個輸出的波形中點在週期內往前或往後移。0% 時波形不變。", "3出力の波形の中点を周期内で前後に移動する。0%では波形は変わらない。"}});
+        m.entries.push_back({"FM Amount", {"Depth of the Linear FM input. At 100%, 1V changes the frequency by 100% of the current pitch. Default 0%.", "Linear FM 輸入的深度。100% 時，1V 改變的頻率等於目前音高的 100%。預設 0%。", "Linear FM入力の深さ。100%では1Vで現在のピッチの100%分だけ周波数が変わる。デフォルト0%。"}});
+        m.entries.push_back({"Through-Zero", {"Off: FM stops the frequency at 0 Hz. On: the frequency can go below zero and the waveform runs backwards.", "Off：FM 使頻率最低停在 0 Hz。On：頻率可低於零，波形倒著走。", "Off: FMによる周波数は0 Hzで止まる。On: 周波数は0を下回り、波形は逆向きに進む。"}});
+        m.entries.push_back({"Sine Shape CV Attenuverter", {"Amount of the Sine Shape CV input, -100 to 100%. Negative values invert it. Default 0%.", "Sine Shape CV 輸入的量，-100% 至 100%，負值為反相。預設 0%。", "Sine Shape CV入力の量。-100〜100%。負の値で反転。デフォルト0%。"}});
+        m.entries.push_back({"Saw Shape CV Attenuverter", {"Amount of the Saw Shape CV input, -100 to 100%. Negative values invert it. Default 0%.", "Saw Shape CV 輸入的量，-100% 至 100%，負值為反相。預設 0%。", "Saw Shape CV入力の量。-100〜100%。負の値で反転。デフォルト0%。"}});
+        m.entries.push_back({"Pulse Shape CV Attenuverter", {"Amount of the Pulse Shape CV input, -100 to 100%. Negative values invert it. Default 0%.", "Pulse Shape CV 輸入的量，-100% 至 100%，負值為反相。預設 0%。", "Pulse Shape CV入力の量。-100〜100%。負の値で反転。デフォルト0%。"}});
+        m.entries.push_back({"Sine Symmetry CV Attenuverter", {"Amount of the Sine Symmetry CV input, -100 to 100%. Negative values invert it. Default 0%.", "Sine Symmetry CV 輸入的量，-100% 至 100%，負值為反相。預設 0%。", "Sine Symmetry CV入力の量。-100〜100%。負の値で反転。デフォルト0%。"}});
+        m.entries.push_back({"Saw Symmetry CV Attenuverter", {"Amount of the Saw Symmetry CV input, -100 to 100%. Negative values invert it. Default 0%.", "Saw Symmetry CV 輸入的量，-100% 至 100%，負值為反相。預設 0%。", "Saw Symmetry CV入力の量。-100〜100%。負の値で反転。デフォルト0%。"}});
+        m.entries.push_back({"Pulse Symmetry CV Attenuverter", {"Amount of the Pulse Symmetry CV input, -100 to 100%. Negative values invert it. Default 0%.", "Pulse Symmetry CV 輸入的量，-100% 至 100%，負值為反相。預設 0%。", "Pulse Symmetry CV入力の量。-100〜100%。負の値で反転。デフォルト0%。"}});
+        m.entries.push_back({"V/Oct", {"Pitch input. 1 V/oct or 1.2 V/oct, selected in the right-click menu. The number of channels sets the number of output channels.", "音高輸入。1 V/oct 或 1.2 V/oct，由右鍵選單選擇。聲道數決定輸出的聲道數。", "ピッチ入力。1 V/octまたは1.2 V/octを右クリックメニューで選択。チャンネル数が出力のチャンネル数を決める。"}});
+        m.entries.push_back({"Linear FM", {"Linear frequency modulation input, scaled by FM Amount. AC coupled at 5 Hz: a steady voltage does not change the pitch.", "線性頻率調變輸入，由 FM Amount 控制深度。AC coupled（5 Hz）：固定不變的電壓不會改變音高。", "リニア周波数変調入力。FM Amountで深さを設定。ACカップリング（5 Hz）: 一定の電圧ではピッチは変わらない。"}});
+        m.entries.push_back({"Sine Shape CV", {"Added to the Shape knob for the Sine output only. At 100% on its attenuverter, 10V covers the whole knob range.", "只加到 Sine 輸出的 Shape。雙向衰減為 +100% 時，10V 等於旋鈕全範圍。", "Sine出力のShapeにのみ加算される。アッテヌバーター100%で10Vがノブの全範囲に相当。"}});
+        m.entries.push_back({"Saw Shape CV", {"Added to the Shape knob for the Saw output only. At 100% on its attenuverter, 10V covers the whole knob range.", "只加到 Saw 輸出的 Shape。雙向衰減為 +100% 時，10V 等於旋鈕全範圍。", "Saw出力のShapeにのみ加算される。アッテヌバーター100%で10Vがノブの全範囲に相当。"}});
+        m.entries.push_back({"Pulse Shape CV", {"Added to the Shape knob for the Pulse output only. At 100% on its attenuverter, 10V covers the whole knob range.", "只加到 Pulse 輸出的 Shape。雙向衰減為 +100% 時，10V 等於旋鈕全範圍。", "Pulse出力のShapeにのみ加算される。アッテヌバーター100%で10Vがノブの全範囲に相当。"}});
+        m.entries.push_back({"Sine Symmetry CV", {"Added to the Symmetry knob for the Sine output only. At 100% on its attenuverter, 10V covers the whole knob range.", "只加到 Sine 輸出的 Symmetry。雙向衰減為 +100% 時，10V 等於旋鈕全範圍。", "Sine出力のSymmetryにのみ加算される。アッテヌバーター100%で10Vがノブの全範囲に相当。"}});
+        m.entries.push_back({"Saw Symmetry CV", {"Added to the Symmetry knob for the Saw output only. At 100% on its attenuverter, 10V covers the whole knob range.", "只加到 Saw 輸出的 Symmetry。雙向衰減為 +100% 時，10V 等於旋鈕全範圍。", "Saw出力のSymmetryにのみ加算される。アッテヌバーター100%で10Vがノブの全範囲に相当。"}});
+        m.entries.push_back({"Pulse Symmetry CV", {"Added to the Symmetry knob for the Pulse output only. At 100% on its attenuverter, 10V covers the whole knob range.", "只加到 Pulse 輸出的 Symmetry。雙向衰減為 +100% 時，10V 等於旋鈕全範圍。", "Pulse出力のSymmetryにのみ加算される。アッテヌバーター100%で10Vがノブの全範囲に相当。"}});
+        m.entries.push_back({"Sine", {"Sine to fold waveform.", "sine 到 fold 的波形。", "sineからfoldの波形。"}});
+        m.entries.push_back({"Saw", {"Sine to saw waveform.", "sine 到 saw 的波形。", "sineからsawの波形。"}});
+        m.entries.push_back({"Pulse", {"Sine to pulse waveform.", "sine 到 pulse 的波形。", "sineからpulseの波形。"}});
+        data["VCO"] = std::move(m);
+    }
     // WeiiiDocumenta (41 entries)
     {
         ModuleHelpData m;

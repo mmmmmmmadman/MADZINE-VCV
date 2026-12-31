@@ -1,0 +1,336 @@
+slug: VCO
+name: VCO
+hp: 16
+wide: false
+alt: VCO
+description:
+  en: "Polyphonic oscillator with three simultaneous outputs: sine to fold, sine to saw, sine to pulse"
+  zh: 多聲道振盪器，同時輸出三種波形：sine 到 fold、sine 到 saw、sine 到 pulse
+  ja: ポリフォニックオシレーター。sineからfold、sineからsaw、sineからpulseの3出力を同時に出力
+features:
+  en:
+  - Sine, saw and pulse outputs from one oscillator, sharing one pitch
+  - One Shape and one Symmetry knob for all three outputs, with separate CV input and attenuverter per output
+  - Linear FM with a through-zero switch
+  - V/Oct input switchable between 1 V/oct and 1.2 V/oct
+  - Three waveform displays and three coloured modulation rings
+  - Up to 16 channels
+  zh:
+  - 一個振盪器同時輸出 Sine、Saw、Pulse，共用同一音高
+  - 三個輸出共用一支 Shape 與一支 Symmetry 旋鈕，各輸出有獨立 CV 輸入與雙向衰減
+  - Linear FM，可切換 through-zero
+  - V/Oct 輸入可切換 1 V/oct 或 1.2 V/oct
+  - 三個波形顯示與三色調變燈環
+  - 最多 16 聲道
+  ja:
+  - 1つのオシレーターからSine、Saw、Pulseを同じピッチで同時出力
+  - ShapeとSymmetryのノブは3出力共通、CV入力とアッテヌバーターは出力ごとに独立
+  - スルーゼロ切替付きリニアFM
+  - V/Oct入力は1 V/octと1.2 V/octを切替可能
+  - 3つの波形ディスプレイと3色のモジュレーションリング
+  - 最大16チャンネル
+manual_html_raw:
+  en: |-
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Overview</h3>
+    <p style="margin-bottom: 1rem;">One oscillator with three outputs that share the same pitch. The Shape knob moves each output from a sine towards its own waveform: fold, saw or pulse. The waveforms are based on recordings of hardware oscillators.</p>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Controls</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Frequency</b>: Pitch, 76 semitones up or down from C4 (261.63 Hz). Default C4.</li>
+    <li><b>Fine Tune</b>: Fine tuning, 100 cents up or down.</li>
+    <li><b>Shape</b>: Waveform of all three outputs, from sine at 0% to fold, saw and pulse at 100%. Default 0%.</li>
+    <li><b>Symmetry</b>: Moves the midpoint of the waveform earlier or later within the period, for all three outputs. 0% leaves the waveform unchanged.</li>
+    <li><b>FM Amount</b>: Depth of the Linear FM input. At 100%, 1V changes the frequency by 100% of the current pitch. Default 0%.</li>
+    <li><b>Through-Zero</b>: Off: FM stops the frequency at 0 Hz. On: the frequency can go below zero and the waveform runs backwards.</li>
+    <li><b>Sine Shape CV Attenuverter</b>: Amount of the Sine Shape CV input, -100 to 100%. Negative values invert it. Default 0%.</li>
+    <li><b>Saw Shape CV Attenuverter</b>: Amount of the Saw Shape CV input, -100 to 100%. Negative values invert it. Default 0%.</li>
+    <li><b>Pulse Shape CV Attenuverter</b>: Amount of the Pulse Shape CV input, -100 to 100%. Negative values invert it. Default 0%.</li>
+    <li><b>Sine Symmetry CV Attenuverter</b>: Amount of the Sine Symmetry CV input, -100 to 100%. Negative values invert it. Default 0%.</li>
+    <li><b>Saw Symmetry CV Attenuverter</b>: Amount of the Saw Symmetry CV input, -100 to 100%. Negative values invert it. Default 0%.</li>
+    <li><b>Pulse Symmetry CV Attenuverter</b>: Amount of the Pulse Symmetry CV input, -100 to 100%. Negative values invert it. Default 0%.</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Inputs</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>V/Oct</b>: Pitch input. 1 V/oct or 1.2 V/oct, selected in the right-click menu. The number of channels sets the number of output channels.</li>
+    <li><b>Linear FM</b>: Linear frequency modulation input, scaled by FM Amount. AC coupled at 5 Hz: a steady voltage does not change the pitch.</li>
+    <li><b>Sine Shape CV</b>: Added to the Shape knob for the Sine output only. At 100% on its attenuverter, 10V covers the whole knob range.</li>
+    <li><b>Saw Shape CV</b>: Added to the Shape knob for the Saw output only. At 100% on its attenuverter, 10V covers the whole knob range.</li>
+    <li><b>Pulse Shape CV</b>: Added to the Shape knob for the Pulse output only. At 100% on its attenuverter, 10V covers the whole knob range.</li>
+    <li><b>Sine Symmetry CV</b>: Added to the Symmetry knob for the Sine output only. At 100% on its attenuverter, 10V covers the whole knob range.</li>
+    <li><b>Saw Symmetry CV</b>: Added to the Symmetry knob for the Saw output only. At 100% on its attenuverter, 10V covers the whole knob range.</li>
+    <li><b>Pulse Symmetry CV</b>: Added to the Symmetry knob for the Pulse output only. At 100% on its attenuverter, 10V covers the whole knob range.</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Outputs</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Sine</b>: Sine to fold waveform.</li>
+    <li><b>Saw</b>: Sine to saw waveform.</li>
+    <li><b>Pulse</b>: Sine to pulse waveform.</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Display</h3>
+    <p style="margin-bottom: 1rem;">The three displays show two periods of each output at the current pitch, Shape and Symmetry, including CV. FM is not drawn. With a polyphonic cable they show channel 1. While a Shape or Symmetry CV input is connected, a coloured arc around the knob runs from the knob position to the modulated position: Sine blue on the inside, Saw yellow in the middle, Pulse green on the outside.</p>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Technical Specifications</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li>Frequency range: 76 semitones up or down from C4, extended by V/Oct</li>
+    <li>Outputs: ±5V nominal</li>
+    <li>Polyphony: up to 16 channels, set by the V/Oct input</li>
+    <li>Module width: 16HP</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Right-Click Menu</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>V/OCT</b>: 1 V/oct (default) or 1.2 V/oct. Saved with the patch.</li>
+    <li><b>Panel Theme</b>: panel appearance</li>
+    </ul>
+  zh: |-
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">概述</h3>
+    <p style="margin-bottom: 1rem;">一個振盪器，三個輸出共用同一音高。Shape 旋鈕讓各輸出從 sine 變向自己的波形：fold、saw、pulse。波形資料取自硬體振盪器的錄音。</p>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">控制</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Frequency</b>：音高，以 C4（261.63 Hz）為中心上下 76 個半音。預設 C4。</li>
+    <li><b>Fine Tune</b>：微調，上下 100 cents。</li>
+    <li><b>Shape</b>：三個輸出的波形，0% 為 sine，100% 分別為 fold、saw、pulse。預設 0%。</li>
+    <li><b>Symmetry</b>：把三個輸出的波形中點在週期內往前或往後移。0% 時波形不變。</li>
+    <li><b>FM Amount</b>：Linear FM 輸入的深度。100% 時，1V 改變的頻率等於目前音高的 100%。預設 0%。</li>
+    <li><b>Through-Zero</b>：Off：FM 使頻率最低停在 0 Hz。On：頻率可低於零，波形倒著走。</li>
+    <li><b>Sine Shape CV Attenuverter</b>：Sine Shape CV 輸入的量，-100% 至 100%，負值為反相。預設 0%。</li>
+    <li><b>Saw Shape CV Attenuverter</b>：Saw Shape CV 輸入的量，-100% 至 100%，負值為反相。預設 0%。</li>
+    <li><b>Pulse Shape CV Attenuverter</b>：Pulse Shape CV 輸入的量，-100% 至 100%，負值為反相。預設 0%。</li>
+    <li><b>Sine Symmetry CV Attenuverter</b>：Sine Symmetry CV 輸入的量，-100% 至 100%，負值為反相。預設 0%。</li>
+    <li><b>Saw Symmetry CV Attenuverter</b>：Saw Symmetry CV 輸入的量，-100% 至 100%，負值為反相。預設 0%。</li>
+    <li><b>Pulse Symmetry CV Attenuverter</b>：Pulse Symmetry CV 輸入的量，-100% 至 100%，負值為反相。預設 0%。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">輸入</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>V/Oct</b>：音高輸入。1 V/oct 或 1.2 V/oct，由右鍵選單選擇。聲道數決定輸出的聲道數。</li>
+    <li><b>Linear FM</b>：線性頻率調變輸入，由 FM Amount 控制深度。AC coupled（5 Hz）：固定不變的電壓不會改變音高。</li>
+    <li><b>Sine Shape CV</b>：只加到 Sine 輸出的 Shape。雙向衰減為 +100% 時，10V 等於旋鈕全範圍。</li>
+    <li><b>Saw Shape CV</b>：只加到 Saw 輸出的 Shape。雙向衰減為 +100% 時，10V 等於旋鈕全範圍。</li>
+    <li><b>Pulse Shape CV</b>：只加到 Pulse 輸出的 Shape。雙向衰減為 +100% 時，10V 等於旋鈕全範圍。</li>
+    <li><b>Sine Symmetry CV</b>：只加到 Sine 輸出的 Symmetry。雙向衰減為 +100% 時，10V 等於旋鈕全範圍。</li>
+    <li><b>Saw Symmetry CV</b>：只加到 Saw 輸出的 Symmetry。雙向衰減為 +100% 時，10V 等於旋鈕全範圍。</li>
+    <li><b>Pulse Symmetry CV</b>：只加到 Pulse 輸出的 Symmetry。雙向衰減為 +100% 時，10V 等於旋鈕全範圍。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">輸出</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Sine</b>：sine 到 fold 的波形。</li>
+    <li><b>Saw</b>：sine 到 saw 的波形。</li>
+    <li><b>Pulse</b>：sine 到 pulse 的波形。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">顯示</h3>
+    <p style="margin-bottom: 1rem;">三個顯示各畫出該輸出在目前音高、Shape 與 Symmetry 下的兩個週期，包含 CV，不包含 FM。接多聲道線時顯示第 1 聲道。Shape 或 Symmetry 的 CV 接上時，旋鈕外的彩色弧線從旋鈕位置畫到調變後的位置：內圈 Sine 藍、中圈 Saw 黃、外圈 Pulse 綠。</p>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">技術規格</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li>頻率範圍：C4 上下 76 個半音，可由 V/Oct 延伸</li>
+    <li>輸出：標稱 ±5V</li>
+    <li>多聲道：最多 16 聲道，由 V/Oct 輸入決定</li>
+    <li>模組寬度：16HP</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">右鍵選單</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>V/OCT</b>：1 V/oct（預設）或 1.2 V/oct。隨 patch 存檔。</li>
+    <li><b>Panel Theme</b>：面板外觀</li>
+    </ul>
+  ja: |-
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">概要</h3>
+    <p style="margin-bottom: 1rem;">1つのオシレーターで、3つの出力は同じピッチを共有する。Shapeノブで各出力はsineからそれぞれの波形（fold、saw、pulse）へ変化する。波形はハードウェアオシレーターの録音に基づく。</p>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">コントロール</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Frequency</b>: ピッチ。C4（261.63 Hz）を中心に上下76半音。デフォルトはC4。</li>
+    <li><b>Fine Tune</b>: 微調整。上下100セント。</li>
+    <li><b>Shape</b>: 3出力の波形。0%はsine、100%でそれぞれfold、saw、pulse。デフォルト0%。</li>
+    <li><b>Symmetry</b>: 3出力の波形の中点を周期内で前後に移動する。0%では波形は変わらない。</li>
+    <li><b>FM Amount</b>: Linear FM入力の深さ。100%では1Vで現在のピッチの100%分だけ周波数が変わる。デフォルト0%。</li>
+    <li><b>Through-Zero</b>: Off: FMによる周波数は0 Hzで止まる。On: 周波数は0を下回り、波形は逆向きに進む。</li>
+    <li><b>Sine Shape CV Attenuverter</b>: Sine Shape CV入力の量。-100〜100%。負の値で反転。デフォルト0%。</li>
+    <li><b>Saw Shape CV Attenuverter</b>: Saw Shape CV入力の量。-100〜100%。負の値で反転。デフォルト0%。</li>
+    <li><b>Pulse Shape CV Attenuverter</b>: Pulse Shape CV入力の量。-100〜100%。負の値で反転。デフォルト0%。</li>
+    <li><b>Sine Symmetry CV Attenuverter</b>: Sine Symmetry CV入力の量。-100〜100%。負の値で反転。デフォルト0%。</li>
+    <li><b>Saw Symmetry CV Attenuverter</b>: Saw Symmetry CV入力の量。-100〜100%。負の値で反転。デフォルト0%。</li>
+    <li><b>Pulse Symmetry CV Attenuverter</b>: Pulse Symmetry CV入力の量。-100〜100%。負の値で反転。デフォルト0%。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">入力</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>V/Oct</b>: ピッチ入力。1 V/octまたは1.2 V/octを右クリックメニューで選択。チャンネル数が出力のチャンネル数を決める。</li>
+    <li><b>Linear FM</b>: リニア周波数変調入力。FM Amountで深さを設定。ACカップリング（5 Hz）: 一定の電圧ではピッチは変わらない。</li>
+    <li><b>Sine Shape CV</b>: Sine出力のShapeにのみ加算される。アッテヌバーター100%で10Vがノブの全範囲に相当。</li>
+    <li><b>Saw Shape CV</b>: Saw出力のShapeにのみ加算される。アッテヌバーター100%で10Vがノブの全範囲に相当。</li>
+    <li><b>Pulse Shape CV</b>: Pulse出力のShapeにのみ加算される。アッテヌバーター100%で10Vがノブの全範囲に相当。</li>
+    <li><b>Sine Symmetry CV</b>: Sine出力のSymmetryにのみ加算される。アッテヌバーター100%で10Vがノブの全範囲に相当。</li>
+    <li><b>Saw Symmetry CV</b>: Saw出力のSymmetryにのみ加算される。アッテヌバーター100%で10Vがノブの全範囲に相当。</li>
+    <li><b>Pulse Symmetry CV</b>: Pulse出力のSymmetryにのみ加算される。アッテヌバーター100%で10Vがノブの全範囲に相当。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">出力</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>Sine</b>: sineからfoldの波形。</li>
+    <li><b>Saw</b>: sineからsawの波形。</li>
+    <li><b>Pulse</b>: sineからpulseの波形。</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">ディスプレイ</h3>
+    <p style="margin-bottom: 1rem;">3つのディスプレイは、現在のピッチ、Shape、Symmetryでの各出力の2周期をCV込みで描画する。FMは描画しない。ポリフォニックケーブル接続時はチャンネル1を表示する。ShapeまたはSymmetryのCV入力が接続されている間、ノブの周囲にノブ位置から変調後の位置までの色付きの弧が表示される。内側がSineの青、中央がSawの黄、外側がPulseの緑。</p>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">技術仕様</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li>周波数範囲: C4から上下76半音、V/Octで拡張可能</li>
+    <li>出力: 公称±5V</li>
+    <li>ポリフォニー: 最大16チャンネル、V/Oct入力で決定</li>
+    <li>モジュール幅: 16HP</li>
+    </ul>
+
+    <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">右クリックメニュー</h3>
+    <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
+    <li><b>V/OCT</b>: 1 V/oct（デフォルト）または1.2 V/oct。パッチに保存される。</li>
+    <li><b>Panel Theme</b>: パネル外観</li>
+    </ul>
+controls:
+- name: Frequency
+  type: param
+  desc:
+    en: Pitch, 76 semitones up or down from C4 (261.63 Hz). Default C4.
+    zh: 音高，以 C4（261.63 Hz）為中心上下 76 個半音。預設 C4。
+    ja: ピッチ。C4（261.63 Hz）を中心に上下76半音。デフォルトはC4。
+- name: Fine Tune
+  type: param
+  desc:
+    en: Fine tuning, 100 cents up or down.
+    zh: 微調，上下 100 cents。
+    ja: 微調整。上下100セント。
+- name: Shape
+  type: param
+  desc:
+    en: Waveform of all three outputs, from sine at 0% to fold, saw and pulse at 100%. Default 0%.
+    zh: 三個輸出的波形，0% 為 sine，100% 分別為 fold、saw、pulse。預設 0%。
+    ja: 3出力の波形。0%はsine、100%でそれぞれfold、saw、pulse。デフォルト0%。
+- name: Symmetry
+  type: param
+  desc:
+    en: Moves the midpoint of the waveform earlier or later within the period, for all three outputs. 0% leaves the waveform unchanged.
+    zh: 把三個輸出的波形中點在週期內往前或往後移。0% 時波形不變。
+    ja: 3出力の波形の中点を周期内で前後に移動する。0%では波形は変わらない。
+- name: FM Amount
+  type: param
+  desc:
+    en: Depth of the Linear FM input. At 100%, 1V changes the frequency by 100% of the current pitch. Default 0%.
+    zh: Linear FM 輸入的深度。100% 時，1V 改變的頻率等於目前音高的 100%。預設 0%。
+    ja: Linear FM入力の深さ。100%では1Vで現在のピッチの100%分だけ周波数が変わる。デフォルト0%。
+- name: Through-Zero
+  type: param
+  desc:
+    en: "Off: FM stops the frequency at 0 Hz. On: the frequency can go below zero and the waveform runs backwards."
+    zh: Off：FM 使頻率最低停在 0 Hz。On：頻率可低於零，波形倒著走。
+    ja: "Off: FMによる周波数は0 Hzで止まる。On: 周波数は0を下回り、波形は逆向きに進む。"
+- name: Sine Shape CV Attenuverter
+  type: param
+  desc:
+    en: Amount of the Sine Shape CV input, -100 to 100%. Negative values invert it. Default 0%.
+    zh: Sine Shape CV 輸入的量，-100% 至 100%，負值為反相。預設 0%。
+    ja: Sine Shape CV入力の量。-100〜100%。負の値で反転。デフォルト0%。
+- name: Saw Shape CV Attenuverter
+  type: param
+  desc:
+    en: Amount of the Saw Shape CV input, -100 to 100%. Negative values invert it. Default 0%.
+    zh: Saw Shape CV 輸入的量，-100% 至 100%，負值為反相。預設 0%。
+    ja: Saw Shape CV入力の量。-100〜100%。負の値で反転。デフォルト0%。
+- name: Pulse Shape CV Attenuverter
+  type: param
+  desc:
+    en: Amount of the Pulse Shape CV input, -100 to 100%. Negative values invert it. Default 0%.
+    zh: Pulse Shape CV 輸入的量，-100% 至 100%，負值為反相。預設 0%。
+    ja: Pulse Shape CV入力の量。-100〜100%。負の値で反転。デフォルト0%。
+- name: Sine Symmetry CV Attenuverter
+  type: param
+  desc:
+    en: Amount of the Sine Symmetry CV input, -100 to 100%. Negative values invert it. Default 0%.
+    zh: Sine Symmetry CV 輸入的量，-100% 至 100%，負值為反相。預設 0%。
+    ja: Sine Symmetry CV入力の量。-100〜100%。負の値で反転。デフォルト0%。
+- name: Saw Symmetry CV Attenuverter
+  type: param
+  desc:
+    en: Amount of the Saw Symmetry CV input, -100 to 100%. Negative values invert it. Default 0%.
+    zh: Saw Symmetry CV 輸入的量，-100% 至 100%，負值為反相。預設 0%。
+    ja: Saw Symmetry CV入力の量。-100〜100%。負の値で反転。デフォルト0%。
+- name: Pulse Symmetry CV Attenuverter
+  type: param
+  desc:
+    en: Amount of the Pulse Symmetry CV input, -100 to 100%. Negative values invert it. Default 0%.
+    zh: Pulse Symmetry CV 輸入的量，-100% 至 100%，負值為反相。預設 0%。
+    ja: Pulse Symmetry CV入力の量。-100〜100%。負の値で反転。デフォルト0%。
+- name: V/Oct
+  type: input
+  desc:
+    en: Pitch input. 1 V/oct or 1.2 V/oct, selected in the right-click menu. The number of channels sets the number of output channels.
+    zh: 音高輸入。1 V/oct 或 1.2 V/oct，由右鍵選單選擇。聲道數決定輸出的聲道數。
+    ja: ピッチ入力。1 V/octまたは1.2 V/octを右クリックメニューで選択。チャンネル数が出力のチャンネル数を決める。
+- name: Linear FM
+  type: input
+  desc:
+    en: "Linear frequency modulation input, scaled by FM Amount. AC coupled at 5 Hz: a steady voltage does not change the pitch."
+    zh: 線性頻率調變輸入，由 FM Amount 控制深度。AC coupled（5 Hz）：固定不變的電壓不會改變音高。
+    ja: "リニア周波数変調入力。FM Amountで深さを設定。ACカップリング（5 Hz）: 一定の電圧ではピッチは変わらない。"
+- name: Sine Shape CV
+  type: input
+  desc:
+    en: Added to the Shape knob for the Sine output only. At 100% on its attenuverter, 10V covers the whole knob range.
+    zh: 只加到 Sine 輸出的 Shape。雙向衰減為 +100% 時，10V 等於旋鈕全範圍。
+    ja: Sine出力のShapeにのみ加算される。アッテヌバーター100%で10Vがノブの全範囲に相当。
+- name: Saw Shape CV
+  type: input
+  desc:
+    en: Added to the Shape knob for the Saw output only. At 100% on its attenuverter, 10V covers the whole knob range.
+    zh: 只加到 Saw 輸出的 Shape。雙向衰減為 +100% 時，10V 等於旋鈕全範圍。
+    ja: Saw出力のShapeにのみ加算される。アッテヌバーター100%で10Vがノブの全範囲に相当。
+- name: Pulse Shape CV
+  type: input
+  desc:
+    en: Added to the Shape knob for the Pulse output only. At 100% on its attenuverter, 10V covers the whole knob range.
+    zh: 只加到 Pulse 輸出的 Shape。雙向衰減為 +100% 時，10V 等於旋鈕全範圍。
+    ja: Pulse出力のShapeにのみ加算される。アッテヌバーター100%で10Vがノブの全範囲に相当。
+- name: Sine Symmetry CV
+  type: input
+  desc:
+    en: Added to the Symmetry knob for the Sine output only. At 100% on its attenuverter, 10V covers the whole knob range.
+    zh: 只加到 Sine 輸出的 Symmetry。雙向衰減為 +100% 時，10V 等於旋鈕全範圍。
+    ja: Sine出力のSymmetryにのみ加算される。アッテヌバーター100%で10Vがノブの全範囲に相当。
+- name: Saw Symmetry CV
+  type: input
+  desc:
+    en: Added to the Symmetry knob for the Saw output only. At 100% on its attenuverter, 10V covers the whole knob range.
+    zh: 只加到 Saw 輸出的 Symmetry。雙向衰減為 +100% 時，10V 等於旋鈕全範圍。
+    ja: Saw出力のSymmetryにのみ加算される。アッテヌバーター100%で10Vがノブの全範囲に相当。
+- name: Pulse Symmetry CV
+  type: input
+  desc:
+    en: Added to the Symmetry knob for the Pulse output only. At 100% on its attenuverter, 10V covers the whole knob range.
+    zh: 只加到 Pulse 輸出的 Symmetry。雙向衰減為 +100% 時，10V 等於旋鈕全範圍。
+    ja: Pulse出力のSymmetryにのみ加算される。アッテヌバーター100%で10Vがノブの全範囲に相当。
+- name: Sine
+  type: output
+  desc:
+    en: Sine to fold waveform.
+    zh: sine 到 fold 的波形。
+    ja: sineからfoldの波形。
+- name: Saw
+  type: output
+  desc:
+    en: Sine to saw waveform.
+    zh: sine 到 saw 的波形。
+    ja: sineからsawの波形。
+- name: Pulse
+  type: output
+  desc:
+    en: Sine to pulse waveform.
+    zh: sine 到 pulse 的波形。
+    ja: sineからpulseの波形。
