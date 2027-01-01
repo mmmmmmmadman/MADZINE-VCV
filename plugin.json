@@ -231,7 +231,7 @@
     {
       "slug": "theKICK",
       "name": "theKICK",
-      "description": "Kick drum synthesizer with pitch envelope and tanh waveshaper",
+      "description": "Kick drum synthesizer with pitch envelope, PM/RM/EXP FM/SYNC modulation oscillator and waveform display",
       "tags": ["Drum", "Synth voice"]
     },
     {

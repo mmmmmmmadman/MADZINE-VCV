@@ -78,6 +78,7 @@ manual_html_raw:
     <li><b>BPF</b>: Band-pass output. In the 18 and 24 modes it is the same two-pole band-pass: Resonance sets its bandwidth, a narrower band is louder, and it does not oscillate by itself.</li>
     <li><b>HPF</b>: High-pass output.</li>
     <li><b>LPF/HPF Blend</b>: Blend of LPF and HPF set by the LPF/HPF knob. Marked OUT on the panel.</li>
+    <li><b>LPF/HPF Blend All-Pass</b>: All-pass version of OUT. Use OUT as left and APF as right for stereo. Below 120 Hz stays in the centre.</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Display</h3>
@@ -134,6 +135,7 @@ manual_html_raw:
     <li><b>BPF</b>：帶通輸出。18 與 24 模式下是同一個二極帶通：Resonance 控制頻寬，越窄越大聲，不會自行振盪。</li>
     <li><b>HPF</b>：高通輸出。</li>
     <li><b>LPF/HPF Blend</b>：由 LPF/HPF 旋鈕決定的 LPF 與 HPF 混合。面板標示為 OUT。</li>
+    <li><b>LPF/HPF Blend All-Pass</b>：OUT 的全通版本。OUT 接左、APF 接右，成為立體聲。120 Hz 以下留在中間。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">顯示</h3>
@@ -190,6 +192,7 @@ manual_html_raw:
     <li><b>BPF</b>: バンドパス出力。18と24のモードでは同じ2ポールのバンドパスで、Resonanceが帯域幅を決める。狭いほど音量が上がり、自己発振はしない。</li>
     <li><b>HPF</b>: ハイパス出力。</li>
     <li><b>LPF/HPF Blend</b>: LPF/HPFノブで設定したLPFとHPFのブレンド。パネルの表示はOUT。</li>
+    <li><b>LPF/HPF Blend All-Pass</b>: OUTのオールパス版。OUTを左、APFを右につなぐとステレオになる。120 Hz以下は中央に残る。</li>
     </ul>
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">ディスプレイ</h3>

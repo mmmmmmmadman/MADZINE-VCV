@@ -1555,7 +1555,7 @@ inline std::map<std::string, ModuleHelpData> initHelpData() {
         m.entries.push_back({"Lead Mix (Int/Ext)", {"Lead mix: internal synth (0%) to external audio (100%), default 0%. Applies to both voices of the role.", "Lead 混合：內建合成（0%）到外部音訊（100%），預設 0%。作用於該角色兩個聲部。", "Lead のミックス：内部シンセ（0%）から外部オーディオ（100%）、初期値 0%。ロールの 2 ボイス両方に働きます。"}});
         data["UniversalRhythm"] = std::move(m);
     }
-    // VCF (25 entries)
+    // VCF (26 entries)
     {
         ModuleHelpData m;
         m.name = "VCF";
@@ -1585,6 +1585,7 @@ inline std::map<std::string, ModuleHelpData> initHelpData() {
         m.entries.push_back({"BPF", {"Band-pass output. In the 18 and 24 modes it is the same two-pole band-pass: Resonance sets its bandwidth, a narrower band is louder, and it does not oscillate by itself.", "帶通輸出。18 與 24 模式下是同一個二極帶通：Resonance 控制頻寬，越窄越大聲，不會自行振盪。", "バンドパス出力。18と24のモードでは同じ2ポールのバンドパスで、Resonanceが帯域幅を決める。狭いほど音量が上がり、自己発振はしない。"}});
         m.entries.push_back({"HPF", {"High-pass output.", "高通輸出。", "ハイパス出力。"}});
         m.entries.push_back({"LPF/HPF Blend", {"Blend of LPF and HPF set by the LPF/HPF knob. Marked OUT on the panel.", "由 LPF/HPF 旋鈕決定的 LPF 與 HPF 混合。面板標示為 OUT。", "LPF/HPFノブで設定したLPFとHPFのブレンド。パネルの表示はOUT。"}});
+        m.entries.push_back({"LPF/HPF Blend All-Pass", {"All-pass version of OUT. Use OUT as left and APF as right for stereo. Below 120 Hz stays in the centre.", "OUT 的全通版本。OUT 接左、APF 接右，成為立體聲。120 Hz 以下留在中間。", "OUTのオールパス版。OUTを左、APFを右につなぐとステレオになる。120 Hz以下は中央に残る。"}});
         data["VCF"] = std::move(m);
     }
     // VCO (23 entries)
