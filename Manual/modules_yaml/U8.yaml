@@ -177,16 +177,16 @@ manual_html_raw:
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Parameter Reference</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Level</b>: Channel gain knob. Range 0-200%, default 100% (unity gain).</li>
-    <li><b>Duck Level</b>: Sidechain ducking depth. Range 0-100%, default 0%.</li>
+    <li><b>Level</b>: Channel gain knob. Range 0 to 2, default 1 (unity gain).</li>
+    <li><b>Duck Level</b>: Sidechain ducking depth. Range 0 to 1, default 0.</li>
     <li><b>Mute</b>: Toggle mute button with red LED indicator.</li>
     <li><b>Solo</b>: Toggle solo button with green LED. Hold 400ms for exclusive solo.</li>
-    <li><b>Left Audio</b>: Left audio input (polyphonic, up to 16 channels).</li>
-    <li><b>Right Audio</b>: Right audio input (polyphonic). Mono-to-stereo mode when disconnected.</li>
+    <li><b>Left Audio</b>: Input is the left audio (polyphonic, up to 16 channels). Output is the processed left signal plus Chain Left, clipped at ±10V.</li>
+    <li><b>Right Audio</b>: Input is the right audio (polyphonic); if unconnected, the left input delayed by 20 ms is used. Output is the processed right signal plus Chain Right, clipped at ±10V.</li>
     <li><b>Duck Signal</b>: Sidechain control input. Accepts audio or envelope CV, converted internally by a 5ms / 100ms envelope follower.</li>
     <li><b>Level CV</b>: Level modulation CV input (\u00b110V).</li>
-    <li><b>Mute Trigger</b>: External mute toggle trigger input (2.0V threshold).</li>
-    <li><b>Solo Trigger</b>: External solo toggle trigger input (2.0V threshold).</li>
+    <li><b>Mute Trigger</b>: External mute toggle trigger input (1V threshold).</li>
+    <li><b>Solo Trigger</b>: External solo toggle trigger input (1V threshold).</li>
     <li><b>Chain Left</b>: Left chain bus input from previous mixer module.</li>
     <li><b>Chain Right</b>: Right chain bus input from previous mixer module.</li>
     </ul>
@@ -336,16 +336,16 @@ manual_html_raw:
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Parameter Reference</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Level</b>: 通道 Gain 旋鈕。範圍 0-200%，預設 100%（Unity Gain）。</li>
+    <li><b>Level</b>: 通道 Gain 旋鈕。範圍 0 到 2，預設 1（Unity Gain）。</li>
     <li><b>Duck Level</b>: Sidechain Ducking 深度。範圍 0-100%，預設 0%。</li>
     <li><b>Mute</b>: Mute 切換按鈕，含紅色 LED 指示器。</li>
     <li><b>Solo</b>: Solo 切換按鈕，含綠色 LED。長按 400ms 啟用 Exclusive Solo。</li>
-    <li><b>Left Audio</b>: Left Audio 輸入（Polyphonic，最多 16 聲道）。</li>
-    <li><b>Right Audio</b>: Right Audio 輸入（Polyphonic）。未連接時啟用 Mono-to-Stereo 模式。</li>
+    <li><b>Left Audio</b>: 輸入孔為 Left Audio（Polyphonic，最多 16 聲道）。輸出孔為處理後的 Left 加上 Chain Left，在 ±10V 截斷。</li>
+    <li><b>Right Audio</b>: 輸入孔為 Right Audio（Polyphonic），未連接時使用延遲 20 ms 的 Left。輸出孔為處理後的 Right 加上 Chain Right，在 ±10V 截斷。</li>
     <li><b>Duck Signal</b>: Sidechain 控制輸入。可接音訊或 Envelope CV，內部以 5ms / 100ms Envelope Follower 轉換。</li>
     <li><b>Level CV</b>: Level 調變 CV 輸入（\u00b110V）。</li>
-    <li><b>Mute Trigger</b>: 外部 Mute 切換 Trigger 輸入（2.0V 閾值）。</li>
-    <li><b>Solo Trigger</b>: 外部 Solo 切換 Trigger 輸入（2.0V 閾值）。</li>
+    <li><b>Mute Trigger</b>: 外部 Mute 切換 Trigger 輸入（1V 閾值）。</li>
+    <li><b>Solo Trigger</b>: 外部 Solo 切換 Trigger 輸入（1V 閾值）。</li>
     <li><b>Chain Left</b>: 來自前一個 Mixer 模組的 Left Chain Bus 輸入。</li>
     <li><b>Chain Right</b>: 來自前一個 Mixer 模組的 Right Chain Bus 輸入。</li>
     </ul>
@@ -547,16 +547,16 @@ manual_html_raw:
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Parameter Reference</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>Level</b>: チャンネルゲインノブ。範囲0-200%、デフォルト100%（ユニティゲイン）。</li>
-    <li><b>Duck Level</b>: サイドチェインダッキング深度。範囲0-100%、デフォルト0%。</li>
+    <li><b>Level</b>: チャンネルゲインノブ。範囲0〜2、デフォルト1（ユニティゲイン）。</li>
+    <li><b>Duck Level</b>: サイドチェインダッキング深度。範囲0〜1、デフォルト0。</li>
     <li><b>Mute</b>: ミュート切替ボタン、赤LEDインジケーター付き。</li>
     <li><b>Solo</b>: ソロ切替ボタン、緑LED付き。400ms長押しでエクスクルーシブソロ。</li>
-    <li><b>Left Audio</b>: 左オーディオ入力（ポリフォニック、最大16チャンネル）。</li>
-    <li><b>Right Audio</b>: 右オーディオ入力（ポリフォニック）。未接続時モノ→ステレオモード起動。</li>
+    <li><b>Left Audio</b>: 入力は左オーディオ（ポリフォニック、最大16チャンネル）。出力は処理済みの左信号とChain Leftの合計で、±10Vでクリップ。</li>
+    <li><b>Right Audio</b>: 入力は右オーディオ（ポリフォニック）。未接続時は20 ms遅らせた左入力を使用。出力は処理済みの右信号とChain Rightの合計で、±10Vでクリップ。</li>
     <li><b>Duck Signal</b>: サイドチェインコントロール入力。オーディオまたはエンベロープCVを入力でき、内部で5ms / 100msのエンベロープフォロワーが変換。</li>
     <li><b>Level CV</b>: レベル変調CV入力（\u00b110V）。</li>
-    <li><b>Mute Trigger</b>: 外部ミュート切替トリガー入力（2.0V閾値）。</li>
-    <li><b>Solo Trigger</b>: 外部ソロ切替トリガー入力（2.0V閾値）。</li>
+    <li><b>Mute Trigger</b>: 外部ミュート切替トリガー入力（1V閾値）。</li>
+    <li><b>Solo Trigger</b>: 外部ソロ切替トリガー入力（1V閾値）。</li>
     <li><b>Chain Left</b>: 前のミキサーモジュールからの左チェーンバス入力。</li>
     <li><b>Chain Right</b>: 前のミキサーモジュールからの右チェーンバス入力。</li>
     </ul>
@@ -621,21 +621,21 @@ controls:
 - name: Level
   type: param
   desc:
-    en: Channel gain knob. Range 0-200%, default 100% (unity gain).
-    zh: 通道 Gain 旋鈕。範圍 0-200%，預設 100%（Unity Gain）。
-    ja: チャンネルゲインノブ。範囲0-200%、デフォルト100%（ユニティゲイン）。
+    en: Channel gain knob. Range 0 to 2, default 1 (unity gain).
+    zh: 通道 Gain 旋鈕。範圍 0 到 2，預設 1（Unity Gain）。
+    ja: チャンネルゲインノブ。範囲0〜2、デフォルト1（ユニティゲイン）。
 - name: Duck Level
   type: param
   desc:
-    en: Sidechain ducking depth. Range 0-100%, default 0%.
-    zh: Sidechain Duck 深度。範圍 0-100%，預設 0%。
-    ja: サイドチェインダッキング深度。範囲0-100%、デフォルト0%。
+    en: Sidechain ducking depth. Range 0 to 1, default 0.
+    zh: Sidechain Duck 深度。範圍 0 到 1，預設 0。
+    ja: サイドチェインダッキング深度。範囲0〜1、デフォルト0。
 - name: Mute
   type: param
   desc:
-    en: Toggle mute button with red LED indicator. Default off.
-    zh: Mute 切換按鈕，含紅色 LED 指示。預設關閉。
-    ja: ミュート切替ボタン、赤LEDインジケーター付き。デフォルトオフ。
+    en: Toggle mute button with red LED, which also lights when muted by another solo. Default off.
+    zh: Mute 切換按鈕，含紅色 LED；因其他聲道 Solo 而靜音時也會亮。預設關閉。
+    ja: ミュート切替ボタン、赤LED付き。他のソロでミュートされたときも点灯。デフォルトオフ。
 - name: Solo
   type: param
   desc:
@@ -645,15 +645,15 @@ controls:
 - name: Left Audio
   type: input
   desc:
-    en: Left audio input (polyphonic, up to 16 channels).
-    zh: Left Audio 輸入（Polyphonic，最多 16 聲道）。
-    ja: 左オーディオ入力（ポリフォニック、最大16チャンネル）。
+    en: Input is the left audio (polyphonic, up to 16 channels). Output is the processed left signal plus Chain Left, clipped at ±10V.
+    zh: 輸入孔為 Left Audio（Polyphonic，最多 16 聲道）。輸出孔為處理後的 Left 加上 Chain Left，在 ±10V 截斷。
+    ja: 入力は左オーディオ（ポリフォニック、最大16チャンネル）。出力は処理済みの左信号とChain Leftの合計で、±10Vでクリップ。
 - name: Right Audio
   type: input
   desc:
-    en: Right audio input (polyphonic). Mono-to-stereo mode when disconnected.
-    zh: Right Audio 輸入（Polyphonic）。未連接時啟用 Mono-to-Stereo 模式。
-    ja: 右オーディオ入力（ポリフォニック）。未接続時モノ→ステレオモード起動。
+    en: Input is the right audio (polyphonic); if unconnected, the left input delayed by 20 ms is used. Output is the processed right signal plus Chain Right, clipped at ±10V.
+    zh: 輸入孔為 Right Audio（Polyphonic），未連接時使用延遲 20 ms 的 Left。輸出孔為處理後的 Right 加上 Chain Right，在 ±10V 截斷。
+    ja: 入力は右オーディオ（ポリフォニック）。未接続時は20 ms遅らせた左入力を使用。出力は処理済みの右信号とChain Rightの合計で、±10Vでクリップ。
 - name: Duck Signal
   type: input
   desc:
@@ -664,21 +664,21 @@ controls:
 - name: Level CV
   type: input
   desc:
-    en: Level modulation CV input (±10V).
-    zh: Level 調變 CV 輸入（±10V）。
-    ja: レベル変調CV入力（±10V）。
+    en: Level CV input, added to the Level knob. ±10V changes the level by ±1; the result stays between 0 and 2.
+    zh: Level CV 輸入，加到 Level 旋鈕上。±10V 對應 ±1，結果限制在 0 到 2。
+    ja: レベルCV入力。Levelノブに加算。±10Vで±1、結果は0〜2に制限。
 - name: Mute Trigger
   type: input
   desc:
-    en: External mute toggle trigger input (2.0V threshold).
-    zh: 外部 Mute 切換 Trigger 輸入（2.0V 閾值）。
-    ja: 外部ミュート切替トリガー入力（2.0V閾値）。
+    en: External mute toggle trigger input (1V threshold).
+    zh: 外部 Mute 切換 Trigger 輸入（1V 閾值）。
+    ja: 外部ミュート切替トリガー入力（1V閾値）。
 - name: Solo Trigger
   type: input
   desc:
-    en: External solo toggle trigger input (2.0V threshold).
-    zh: 外部 Solo 切換 Trigger 輸入（2.0V 閾值）。
-    ja: 外部ソロ切替トリガー入力（2.0V閾値）。
+    en: External solo toggle trigger input (1V threshold).
+    zh: 外部 Solo 切換 Trigger 輸入（1V 閾值）。
+    ja: 外部ソロ切替トリガー入力（1V閾値）。
 - name: Chain Left
   type: input
   desc:

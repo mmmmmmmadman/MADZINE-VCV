@@ -551,147 +551,147 @@ controls:
 - name: Track 1 Level
   type: param
   desc:
-    zh: Track 1 音量控制（0-200%，預設 100%），可由 Level CV 輸入進行調變。
-    en: Track 1 level gain (0-200%, default 100%), modulated by Level CV input.
-    ja: Track 1 のレベルゲイン（0-200%、デフォルト 100%）、Level CV 入力で変調可能。
+    zh: Track 1 音量控制（0-2，預設 1 為原音量），可由 Level CV 輸入進行調變。
+    en: Track 1 level gain (0-2, default 1 = unity), modulated by Level CV input.
+    ja: Track 1 のレベルゲイン（0-2、デフォルト 1 = 原音量）、Level CV 入力で変調可能。
 - name: Track 2 Level
   type: param
   desc:
-    zh: Track 2 音量控制（0-200%，預設 100%），可由 Level CV 輸入進行調變。
-    en: Track 2 level gain (0-200%, default 100%), modulated by Level CV input.
-    ja: Track 2 のレベルゲイン（0-200%、デフォルト 100%）、Level CV 入力で変調可能。
+    zh: Track 2 音量控制（0-2，預設 1 為原音量），可由 Level CV 輸入進行調變。
+    en: Track 2 level gain (0-2, default 1 = unity), modulated by Level CV input.
+    ja: Track 2 のレベルゲイン（0-2、デフォルト 1 = 原音量）、Level CV 入力で変調可能。
 - name: Track 3 Level
   type: param
   desc:
-    zh: Track 3 音量控制（0-200%，預設 100%），可由 Level CV 輸入進行調變。
-    en: Track 3 level gain (0-200%, default 100%), modulated by Level CV input.
-    ja: Track 3 のレベルゲイン（0-200%、デフォルト 100%）、Level CV 入力で変調可能。
+    zh: Track 3 音量控制（0-2，預設 1 為原音量），可由 Level CV 輸入進行調變。
+    en: Track 3 level gain (0-2, default 1 = unity), modulated by Level CV input.
+    ja: Track 3 のレベルゲイン（0-2、デフォルト 1 = 原音量）、Level CV 入力で変調可能。
 - name: Track 4 Level
   type: param
   desc:
-    zh: Track 4 音量控制（0-200%，預設 100%），可由 Level CV 輸入進行調變。
-    en: Track 4 level gain (0-200%, default 100%), modulated by Level CV input.
-    ja: Track 4 のレベルゲイン（0-200%、デフォルト 100%）、Level CV 入力で変調可能。
+    zh: Track 4 音量控制（0-2，預設 1 為原音量），可由 Level CV 輸入進行調變。
+    en: Track 4 level gain (0-2, default 1 = unity), modulated by Level CV input.
+    ja: Track 4 のレベルゲイン（0-2、デフォルト 1 = 原音量）、Level CV 入力で変調可能。
 - name: Track 5 Level
   type: param
   desc:
-    zh: Track 5 音量控制（0-200%，預設 100%），可由 Level CV 輸入進行調變。
-    en: Track 5 level gain (0-200%, default 100%), modulated by Level CV input.
-    ja: Track 5 のレベルゲイン（0-200%、デフォルト 100%）、Level CV 入力で変調可能。
+    zh: Track 5 音量控制（0-2，預設 1 為原音量），可由 Level CV 輸入進行調變。
+    en: Track 5 level gain (0-2, default 1 = unity), modulated by Level CV input.
+    ja: Track 5 のレベルゲイン（0-2、デフォルト 1 = 原音量）、Level CV 入力で変調可能。
 - name: Track 6 Level
   type: param
   desc:
-    zh: Track 6 音量控制（0-200%，預設 100%），可由 Level CV 輸入進行調變。
-    en: Track 6 level gain (0-200%, default 100%), modulated by Level CV input.
-    ja: Track 6 のレベルゲイン（0-200%、デフォルト 100%）、Level CV 入力で変調可能。
+    zh: Track 6 音量控制（0-2，預設 1 為原音量），可由 Level CV 輸入進行調變。
+    en: Track 6 level gain (0-2, default 1 = unity), modulated by Level CV input.
+    ja: Track 6 のレベルゲイン（0-2、デフォルト 1 = 原音量）、Level CV 入力で変調可能。
 - name: Track 7 Level
   type: param
   desc:
-    zh: Track 7 音量控制（0-200%，預設 100%），可由 Level CV 輸入進行調變。
-    en: Track 7 level gain (0-200%, default 100%), modulated by Level CV input.
-    ja: Track 7 のレベルゲイン（0-200%、デフォルト 100%）、Level CV 入力で変調可能。
+    zh: Track 7 音量控制（0-2，預設 1 為原音量），可由 Level CV 輸入進行調變。
+    en: Track 7 level gain (0-2, default 1 = unity), modulated by Level CV input.
+    ja: Track 7 のレベルゲイン（0-2、デフォルト 1 = 原音量）、Level CV 入力で変調可能。
 - name: Track 8 Level
   type: param
   desc:
-    zh: Track 8 音量控制（0-200%，預設 100%），可由 Level CV 輸入進行調變。
-    en: Track 8 level gain (0-200%, default 100%), modulated by Level CV input.
-    ja: Track 8 のレベルゲイン（0-200%、デフォルト 100%）、Level CV 入力で変調可能。
+    zh: Track 8 音量控制（0-2，預設 1 為原音量），可由 Level CV 輸入進行調變。
+    en: Track 8 level gain (0-2, default 1 = unity), modulated by Level CV input.
+    ja: Track 8 のレベルゲイン（0-2、デフォルト 1 = 原音量）、Level CV 入力で変調可能。
 - name: Track 1 Duck
   type: param
   desc:
-    zh: Track 1 Sidechain Ducking 深度（0-100%，預設 0%），搭配 Duck 輸入（音訊或 Envelope CV）使用，最大衰減為 3 倍乘數。
-    en: Track 1 sidechain duck depth (0-100%, default 0%), applied with the Duck input (audio or envelope CV); maximum attenuation uses a 3x multiplier.
-    ja: Track 1 のサイドチェインダッキング深度（0-100%、デフォルト 0%）、Duck 入力（オーディオまたはエンベロープCV）と併用、最大減衰は 3 倍乗数。
+    zh: Track 1 Ducking 量（0-1，預設 0 為關閉）。Duck 輸入可接音訊或 0-10V Envelope，經 Envelope Follower（時間常數 Attack 5ms、Release 100ms）。衰減量 = Follower 大小（0-1）× Ducking 量 × 3，最多到無聲。
+    en: Track 1 duck amount (0-1, default 0 = off). The Duck input takes audio or a 0-10V envelope through an envelope follower (time constants 5ms attack, 100ms release). Gain reduction = follower level (0-1) x amount x 3, down to silence.
+    ja: Track 1 のダッキング量（0-1、デフォルト 0 = オフ）。Duck 入力はオーディオまたは 0-10V エンベロープを受け、エンベロープフォロワー（時定数 アタック 5ms、リリース 100ms）を通ります。減衰量 = フォロワーのレベル（0-1）× ダッキング量 × 3、最大で無音。
 - name: Track 2 Duck
   type: param
   desc:
-    zh: Track 2 Sidechain Ducking 深度（0-100%，預設 0%），搭配 Duck 輸入（音訊或 Envelope CV）使用，最大衰減為 3 倍乘數。
-    en: Track 2 sidechain duck depth (0-100%, default 0%), applied with the Duck input (audio or envelope CV); maximum attenuation uses a 3x multiplier.
-    ja: Track 2 のサイドチェインダッキング深度（0-100%、デフォルト 0%）、Duck 入力（オーディオまたはエンベロープCV）と併用、最大減衰は 3 倍乗数。
+    zh: Track 2 Ducking 量（0-1，預設 0 為關閉）。Duck 輸入可接音訊或 0-10V Envelope，經 Envelope Follower（時間常數 Attack 5ms、Release 100ms）。衰減量 = Follower 大小（0-1）× Ducking 量 × 3，最多到無聲。
+    en: Track 2 duck amount (0-1, default 0 = off). The Duck input takes audio or a 0-10V envelope through an envelope follower (time constants 5ms attack, 100ms release). Gain reduction = follower level (0-1) x amount x 3, down to silence.
+    ja: Track 2 のダッキング量（0-1、デフォルト 0 = オフ）。Duck 入力はオーディオまたは 0-10V エンベロープを受け、エンベロープフォロワー（時定数 アタック 5ms、リリース 100ms）を通ります。減衰量 = フォロワーのレベル（0-1）× ダッキング量 × 3、最大で無音。
 - name: Track 3 Duck
   type: param
   desc:
-    zh: Track 3 Sidechain Ducking 深度（0-100%，預設 0%），搭配 Duck 輸入（音訊或 Envelope CV）使用，最大衰減為 3 倍乘數。
-    en: Track 3 sidechain duck depth (0-100%, default 0%), applied with the Duck input (audio or envelope CV); maximum attenuation uses a 3x multiplier.
-    ja: Track 3 のサイドチェインダッキング深度（0-100%、デフォルト 0%）、Duck 入力（オーディオまたはエンベロープCV）と併用、最大減衰は 3 倍乗数。
+    zh: Track 3 Ducking 量（0-1，預設 0 為關閉）。Duck 輸入可接音訊或 0-10V Envelope，經 Envelope Follower（時間常數 Attack 5ms、Release 100ms）。衰減量 = Follower 大小（0-1）× Ducking 量 × 3，最多到無聲。
+    en: Track 3 duck amount (0-1, default 0 = off). The Duck input takes audio or a 0-10V envelope through an envelope follower (time constants 5ms attack, 100ms release). Gain reduction = follower level (0-1) x amount x 3, down to silence.
+    ja: Track 3 のダッキング量（0-1、デフォルト 0 = オフ）。Duck 入力はオーディオまたは 0-10V エンベロープを受け、エンベロープフォロワー（時定数 アタック 5ms、リリース 100ms）を通ります。減衰量 = フォロワーのレベル（0-1）× ダッキング量 × 3、最大で無音。
 - name: Track 4 Duck
   type: param
   desc:
-    zh: Track 4 Sidechain Ducking 深度（0-100%，預設 0%），搭配 Duck 輸入（音訊或 Envelope CV）使用，最大衰減為 3 倍乘數。
-    en: Track 4 sidechain duck depth (0-100%, default 0%), applied with the Duck input (audio or envelope CV); maximum attenuation uses a 3x multiplier.
-    ja: Track 4 のサイドチェインダッキング深度（0-100%、デフォルト 0%）、Duck 入力（オーディオまたはエンベロープCV）と併用、最大減衰は 3 倍乗数。
+    zh: Track 4 Ducking 量（0-1，預設 0 為關閉）。Duck 輸入可接音訊或 0-10V Envelope，經 Envelope Follower（時間常數 Attack 5ms、Release 100ms）。衰減量 = Follower 大小（0-1）× Ducking 量 × 3，最多到無聲。
+    en: Track 4 duck amount (0-1, default 0 = off). The Duck input takes audio or a 0-10V envelope through an envelope follower (time constants 5ms attack, 100ms release). Gain reduction = follower level (0-1) x amount x 3, down to silence.
+    ja: Track 4 のダッキング量（0-1、デフォルト 0 = オフ）。Duck 入力はオーディオまたは 0-10V エンベロープを受け、エンベロープフォロワー（時定数 アタック 5ms、リリース 100ms）を通ります。減衰量 = フォロワーのレベル（0-1）× ダッキング量 × 3、最大で無音。
 - name: Track 5 Duck
   type: param
   desc:
-    zh: Track 5 Sidechain Ducking 深度（0-100%，預設 0%），搭配 Duck 輸入（音訊或 Envelope CV）使用，最大衰減為 3 倍乘數。
-    en: Track 5 sidechain duck depth (0-100%, default 0%), applied with the Duck input (audio or envelope CV); maximum attenuation uses a 3x multiplier.
-    ja: Track 5 のサイドチェインダッキング深度（0-100%、デフォルト 0%）、Duck 入力（オーディオまたはエンベロープCV）と併用、最大減衰は 3 倍乗数。
+    zh: Track 5 Ducking 量（0-1，預設 0 為關閉）。Duck 輸入可接音訊或 0-10V Envelope，經 Envelope Follower（時間常數 Attack 5ms、Release 100ms）。衰減量 = Follower 大小（0-1）× Ducking 量 × 3，最多到無聲。
+    en: Track 5 duck amount (0-1, default 0 = off). The Duck input takes audio or a 0-10V envelope through an envelope follower (time constants 5ms attack, 100ms release). Gain reduction = follower level (0-1) x amount x 3, down to silence.
+    ja: Track 5 のダッキング量（0-1、デフォルト 0 = オフ）。Duck 入力はオーディオまたは 0-10V エンベロープを受け、エンベロープフォロワー（時定数 アタック 5ms、リリース 100ms）を通ります。減衰量 = フォロワーのレベル（0-1）× ダッキング量 × 3、最大で無音。
 - name: Track 6 Duck
   type: param
   desc:
-    zh: Track 6 Sidechain Ducking 深度（0-100%，預設 0%），搭配 Duck 輸入（音訊或 Envelope CV）使用，最大衰減為 3 倍乘數。
-    en: Track 6 sidechain duck depth (0-100%, default 0%), applied with the Duck input (audio or envelope CV); maximum attenuation uses a 3x multiplier.
-    ja: Track 6 のサイドチェインダッキング深度（0-100%、デフォルト 0%）、Duck 入力（オーディオまたはエンベロープCV）と併用、最大減衰は 3 倍乗数。
+    zh: Track 6 Ducking 量（0-1，預設 0 為關閉）。Duck 輸入可接音訊或 0-10V Envelope，經 Envelope Follower（時間常數 Attack 5ms、Release 100ms）。衰減量 = Follower 大小（0-1）× Ducking 量 × 3，最多到無聲。
+    en: Track 6 duck amount (0-1, default 0 = off). The Duck input takes audio or a 0-10V envelope through an envelope follower (time constants 5ms attack, 100ms release). Gain reduction = follower level (0-1) x amount x 3, down to silence.
+    ja: Track 6 のダッキング量（0-1、デフォルト 0 = オフ）。Duck 入力はオーディオまたは 0-10V エンベロープを受け、エンベロープフォロワー（時定数 アタック 5ms、リリース 100ms）を通ります。減衰量 = フォロワーのレベル（0-1）× ダッキング量 × 3、最大で無音。
 - name: Track 7 Duck
   type: param
   desc:
-    zh: Track 7 Sidechain Ducking 深度（0-100%，預設 0%），搭配 Duck 輸入（音訊或 Envelope CV）使用，最大衰減為 3 倍乘數。
-    en: Track 7 sidechain duck depth (0-100%, default 0%), applied with the Duck input (audio or envelope CV); maximum attenuation uses a 3x multiplier.
-    ja: Track 7 のサイドチェインダッキング深度（0-100%、デフォルト 0%）、Duck 入力（オーディオまたはエンベロープCV）と併用、最大減衰は 3 倍乗数。
+    zh: Track 7 Ducking 量（0-1，預設 0 為關閉）。Duck 輸入可接音訊或 0-10V Envelope，經 Envelope Follower（時間常數 Attack 5ms、Release 100ms）。衰減量 = Follower 大小（0-1）× Ducking 量 × 3，最多到無聲。
+    en: Track 7 duck amount (0-1, default 0 = off). The Duck input takes audio or a 0-10V envelope through an envelope follower (time constants 5ms attack, 100ms release). Gain reduction = follower level (0-1) x amount x 3, down to silence.
+    ja: Track 7 のダッキング量（0-1、デフォルト 0 = オフ）。Duck 入力はオーディオまたは 0-10V エンベロープを受け、エンベロープフォロワー（時定数 アタック 5ms、リリース 100ms）を通ります。減衰量 = フォロワーのレベル（0-1）× ダッキング量 × 3、最大で無音。
 - name: Track 8 Duck
   type: param
   desc:
-    zh: Track 8 Sidechain Ducking 深度（0-100%，預設 0%），搭配 Duck 輸入（音訊或 Envelope CV）使用，最大衰減為 3 倍乘數。
-    en: Track 8 sidechain duck depth (0-100%, default 0%), applied with the Duck input (audio or envelope CV); maximum attenuation uses a 3x multiplier.
-    ja: Track 8 のサイドチェインダッキング深度（0-100%、デフォルト 0%）、Duck 入力（オーディオまたはエンベロープCV）と併用、最大減衰は 3 倍乗数。
+    zh: Track 8 Ducking 量（0-1，預設 0 為關閉）。Duck 輸入可接音訊或 0-10V Envelope，經 Envelope Follower（時間常數 Attack 5ms、Release 100ms）。衰減量 = Follower 大小（0-1）× Ducking 量 × 3，最多到無聲。
+    en: Track 8 duck amount (0-1, default 0 = off). The Duck input takes audio or a 0-10V envelope through an envelope follower (time constants 5ms attack, 100ms release). Gain reduction = follower level (0-1) x amount x 3, down to silence.
+    ja: Track 8 のダッキング量（0-1、デフォルト 0 = オフ）。Duck 入力はオーディオまたは 0-10V エンベロープを受け、エンベロープフォロワー（時定数 アタック 5ms、リリース 100ms）を通ります。減衰量 = フォロワーのレベル（0-1）× ダッキング量 × 3、最大で無音。
 - name: Track 1 Mute
   type: param
   desc:
-    zh: Track 1 Mute 開關，靜音該軌道的輸出，紅色 LED 指示狀態。
-    en: Track 1 mute toggle; silences the track output with red LED indicator.
-    ja: Track 1 のミュート切替。トラック出力を無音化、赤 LED で状態表示。
+    zh: Track 1 Mute 開關，靜音該軌道的輸出，紅色 LED 指示狀態；因其他 Solo 被靜音時也會亮。
+    en: Track 1 mute toggle; silences the track output with red LED indicator. The LED also lights when another Solo silences the track.
+    ja: Track 1 のミュート切替。トラック出力を無音化、赤 LED で状態表示。他の Solo でミュートされているときも点灯。
 - name: Track 2 Mute
   type: param
   desc:
-    zh: Track 2 Mute 開關，靜音該軌道的輸出，紅色 LED 指示狀態。
-    en: Track 2 mute toggle; silences the track output with red LED indicator.
-    ja: Track 2 のミュート切替。トラック出力を無音化、赤 LED で状態表示。
+    zh: Track 2 Mute 開關，靜音該軌道的輸出，紅色 LED 指示狀態；因其他 Solo 被靜音時也會亮。
+    en: Track 2 mute toggle; silences the track output with red LED indicator. The LED also lights when another Solo silences the track.
+    ja: Track 2 のミュート切替。トラック出力を無音化、赤 LED で状態表示。他の Solo でミュートされているときも点灯。
 - name: Track 3 Mute
   type: param
   desc:
-    zh: Track 3 Mute 開關，靜音該軌道的輸出，紅色 LED 指示狀態。
-    en: Track 3 mute toggle; silences the track output with red LED indicator.
-    ja: Track 3 のミュート切替。トラック出力を無音化、赤 LED で状態表示。
+    zh: Track 3 Mute 開關，靜音該軌道的輸出，紅色 LED 指示狀態；因其他 Solo 被靜音時也會亮。
+    en: Track 3 mute toggle; silences the track output with red LED indicator. The LED also lights when another Solo silences the track.
+    ja: Track 3 のミュート切替。トラック出力を無音化、赤 LED で状態表示。他の Solo でミュートされているときも点灯。
 - name: Track 4 Mute
   type: param
   desc:
-    zh: Track 4 Mute 開關，靜音該軌道的輸出，紅色 LED 指示狀態。
-    en: Track 4 mute toggle; silences the track output with red LED indicator.
-    ja: Track 4 のミュート切替。トラック出力を無音化、赤 LED で状態表示。
+    zh: Track 4 Mute 開關，靜音該軌道的輸出，紅色 LED 指示狀態；因其他 Solo 被靜音時也會亮。
+    en: Track 4 mute toggle; silences the track output with red LED indicator. The LED also lights when another Solo silences the track.
+    ja: Track 4 のミュート切替。トラック出力を無音化、赤 LED で状態表示。他の Solo でミュートされているときも点灯。
 - name: Track 5 Mute
   type: param
   desc:
-    zh: Track 5 Mute 開關，靜音該軌道的輸出，紅色 LED 指示狀態。
-    en: Track 5 mute toggle; silences the track output with red LED indicator.
-    ja: Track 5 のミュート切替。トラック出力を無音化、赤 LED で状態表示。
+    zh: Track 5 Mute 開關，靜音該軌道的輸出，紅色 LED 指示狀態；因其他 Solo 被靜音時也會亮。
+    en: Track 5 mute toggle; silences the track output with red LED indicator. The LED also lights when another Solo silences the track.
+    ja: Track 5 のミュート切替。トラック出力を無音化、赤 LED で状態表示。他の Solo でミュートされているときも点灯。
 - name: Track 6 Mute
   type: param
   desc:
-    zh: Track 6 Mute 開關，靜音該軌道的輸出，紅色 LED 指示狀態。
-    en: Track 6 mute toggle; silences the track output with red LED indicator.
-    ja: Track 6 のミュート切替。トラック出力を無音化、赤 LED で状態表示。
+    zh: Track 6 Mute 開關，靜音該軌道的輸出，紅色 LED 指示狀態；因其他 Solo 被靜音時也會亮。
+    en: Track 6 mute toggle; silences the track output with red LED indicator. The LED also lights when another Solo silences the track.
+    ja: Track 6 のミュート切替。トラック出力を無音化、赤 LED で状態表示。他の Solo でミュートされているときも点灯。
 - name: Track 7 Mute
   type: param
   desc:
-    zh: Track 7 Mute 開關，靜音該軌道的輸出，紅色 LED 指示狀態。
-    en: Track 7 mute toggle; silences the track output with red LED indicator.
-    ja: Track 7 のミュート切替。トラック出力を無音化、赤 LED で状態表示。
+    zh: Track 7 Mute 開關，靜音該軌道的輸出，紅色 LED 指示狀態；因其他 Solo 被靜音時也會亮。
+    en: Track 7 mute toggle; silences the track output with red LED indicator. The LED also lights when another Solo silences the track.
+    ja: Track 7 のミュート切替。トラック出力を無音化、赤 LED で状態表示。他の Solo でミュートされているときも点灯。
 - name: Track 8 Mute
   type: param
   desc:
-    zh: Track 8 Mute 開關，靜音該軌道的輸出，紅色 LED 指示狀態。
-    en: Track 8 mute toggle; silences the track output with red LED indicator.
-    ja: Track 8 のミュート切替。トラック出力を無音化、赤 LED で状態表示。
+    zh: Track 8 Mute 開關，靜音該軌道的輸出，紅色 LED 指示狀態；因其他 Solo 被靜音時也會亮。
+    en: Track 8 mute toggle; silences the track output with red LED indicator. The LED also lights when another Solo silences the track.
+    ja: Track 8 のミュート切替。トラック出力を無音化、赤 LED で状態表示。他の Solo でミュートされているときも点灯。
 - name: Track 1 Solo
   type: param
   desc:
@@ -935,99 +935,99 @@ controls:
 - name: Track 1 Mute Trigger
   type: input
   desc:
-    zh: Track 1 Mute Trigger 輸入，每個上升邊緣（閾值 2.0V）切換 Mute 狀態。
-    en: Track 1 mute trigger input; each rising edge (2.0V threshold) toggles mute state.
-    ja: Track 1 のミュートトリガー入力。立ち上がりエッジ（閾値 2.0V）ごとにミュート状態を切替。
+    zh: Track 1 Mute Trigger 輸入，每個上升邊緣（閾值 1V）切換 Mute 狀態。
+    en: Track 1 mute trigger input; each rising edge (1V threshold) toggles mute state.
+    ja: Track 1 のミュートトリガー入力。立ち上がりエッジ（閾値 1V）ごとにミュート状態を切替。
 - name: Track 2 Mute Trigger
   type: input
   desc:
-    zh: Track 2 Mute Trigger 輸入，每個上升邊緣（閾值 2.0V）切換 Mute 狀態。
-    en: Track 2 mute trigger input; each rising edge (2.0V threshold) toggles mute state.
-    ja: Track 2 のミュートトリガー入力。立ち上がりエッジ（閾値 2.0V）ごとにミュート状態を切替。
+    zh: Track 2 Mute Trigger 輸入，每個上升邊緣（閾值 1V）切換 Mute 狀態。
+    en: Track 2 mute trigger input; each rising edge (1V threshold) toggles mute state.
+    ja: Track 2 のミュートトリガー入力。立ち上がりエッジ（閾値 1V）ごとにミュート状態を切替。
 - name: Track 3 Mute Trigger
   type: input
   desc:
-    zh: Track 3 Mute Trigger 輸入，每個上升邊緣（閾值 2.0V）切換 Mute 狀態。
-    en: Track 3 mute trigger input; each rising edge (2.0V threshold) toggles mute state.
-    ja: Track 3 のミュートトリガー入力。立ち上がりエッジ（閾値 2.0V）ごとにミュート状態を切替。
+    zh: Track 3 Mute Trigger 輸入，每個上升邊緣（閾值 1V）切換 Mute 狀態。
+    en: Track 3 mute trigger input; each rising edge (1V threshold) toggles mute state.
+    ja: Track 3 のミュートトリガー入力。立ち上がりエッジ（閾値 1V）ごとにミュート状態を切替。
 - name: Track 4 Mute Trigger
   type: input
   desc:
-    zh: Track 4 Mute Trigger 輸入，每個上升邊緣（閾值 2.0V）切換 Mute 狀態。
-    en: Track 4 mute trigger input; each rising edge (2.0V threshold) toggles mute state.
-    ja: Track 4 のミュートトリガー入力。立ち上がりエッジ（閾値 2.0V）ごとにミュート状態を切替。
+    zh: Track 4 Mute Trigger 輸入，每個上升邊緣（閾值 1V）切換 Mute 狀態。
+    en: Track 4 mute trigger input; each rising edge (1V threshold) toggles mute state.
+    ja: Track 4 のミュートトリガー入力。立ち上がりエッジ（閾値 1V）ごとにミュート状態を切替。
 - name: Track 5 Mute Trigger
   type: input
   desc:
-    zh: Track 5 Mute Trigger 輸入，每個上升邊緣（閾值 2.0V）切換 Mute 狀態。
-    en: Track 5 mute trigger input; each rising edge (2.0V threshold) toggles mute state.
-    ja: Track 5 のミュートトリガー入力。立ち上がりエッジ（閾値 2.0V）ごとにミュート状態を切替。
+    zh: Track 5 Mute Trigger 輸入，每個上升邊緣（閾值 1V）切換 Mute 狀態。
+    en: Track 5 mute trigger input; each rising edge (1V threshold) toggles mute state.
+    ja: Track 5 のミュートトリガー入力。立ち上がりエッジ（閾値 1V）ごとにミュート状態を切替。
 - name: Track 6 Mute Trigger
   type: input
   desc:
-    zh: Track 6 Mute Trigger 輸入，每個上升邊緣（閾值 2.0V）切換 Mute 狀態。
-    en: Track 6 mute trigger input; each rising edge (2.0V threshold) toggles mute state.
-    ja: Track 6 のミュートトリガー入力。立ち上がりエッジ（閾値 2.0V）ごとにミュート状態を切替。
+    zh: Track 6 Mute Trigger 輸入，每個上升邊緣（閾值 1V）切換 Mute 狀態。
+    en: Track 6 mute trigger input; each rising edge (1V threshold) toggles mute state.
+    ja: Track 6 のミュートトリガー入力。立ち上がりエッジ（閾値 1V）ごとにミュート状態を切替。
 - name: Track 7 Mute Trigger
   type: input
   desc:
-    zh: Track 7 Mute Trigger 輸入，每個上升邊緣（閾值 2.0V）切換 Mute 狀態。
-    en: Track 7 mute trigger input; each rising edge (2.0V threshold) toggles mute state.
-    ja: Track 7 のミュートトリガー入力。立ち上がりエッジ（閾値 2.0V）ごとにミュート状態を切替。
+    zh: Track 7 Mute Trigger 輸入，每個上升邊緣（閾值 1V）切換 Mute 狀態。
+    en: Track 7 mute trigger input; each rising edge (1V threshold) toggles mute state.
+    ja: Track 7 のミュートトリガー入力。立ち上がりエッジ（閾値 1V）ごとにミュート状態を切替。
 - name: Track 8 Mute Trigger
   type: input
   desc:
-    zh: Track 8 Mute Trigger 輸入，每個上升邊緣（閾值 2.0V）切換 Mute 狀態。
-    en: Track 8 mute trigger input; each rising edge (2.0V threshold) toggles mute state.
-    ja: Track 8 のミュートトリガー入力。立ち上がりエッジ（閾値 2.0V）ごとにミュート状態を切替。
+    zh: Track 8 Mute Trigger 輸入，每個上升邊緣（閾值 1V）切換 Mute 狀態。
+    en: Track 8 mute trigger input; each rising edge (1V threshold) toggles mute state.
+    ja: Track 8 のミュートトリガー入力。立ち上がりエッジ（閾値 1V）ごとにミュート状態を切替。
 - name: Track 1 Solo Trigger
   type: input
   desc:
-    zh: Track 1 Solo Trigger 輸入，每個上升邊緣（閾值 2.0V）切換 Solo 狀態。
-    en: Track 1 solo trigger input; each rising edge (2.0V threshold) toggles solo state.
-    ja: Track 1 のソロトリガー入力。立ち上がりエッジ（閾値 2.0V）ごとにソロ状態を切替。
+    zh: Track 1 Solo Trigger 輸入，每個上升邊緣（閾值 1V）切換 Solo 狀態。
+    en: Track 1 solo trigger input; each rising edge (1V threshold) toggles solo state.
+    ja: Track 1 のソロトリガー入力。立ち上がりエッジ（閾値 1V）ごとにソロ状態を切替。
 - name: Track 2 Solo Trigger
   type: input
   desc:
-    zh: Track 2 Solo Trigger 輸入，每個上升邊緣（閾值 2.0V）切換 Solo 狀態。
-    en: Track 2 solo trigger input; each rising edge (2.0V threshold) toggles solo state.
-    ja: Track 2 のソロトリガー入力。立ち上がりエッジ（閾値 2.0V）ごとにソロ状態を切替。
+    zh: Track 2 Solo Trigger 輸入，每個上升邊緣（閾值 1V）切換 Solo 狀態。
+    en: Track 2 solo trigger input; each rising edge (1V threshold) toggles solo state.
+    ja: Track 2 のソロトリガー入力。立ち上がりエッジ（閾値 1V）ごとにソロ状態を切替。
 - name: Track 3 Solo Trigger
   type: input
   desc:
-    zh: Track 3 Solo Trigger 輸入，每個上升邊緣（閾值 2.0V）切換 Solo 狀態。
-    en: Track 3 solo trigger input; each rising edge (2.0V threshold) toggles solo state.
-    ja: Track 3 のソロトリガー入力。立ち上がりエッジ（閾値 2.0V）ごとにソロ状態を切替。
+    zh: Track 3 Solo Trigger 輸入，每個上升邊緣（閾值 1V）切換 Solo 狀態。
+    en: Track 3 solo trigger input; each rising edge (1V threshold) toggles solo state.
+    ja: Track 3 のソロトリガー入力。立ち上がりエッジ（閾値 1V）ごとにソロ状態を切替。
 - name: Track 4 Solo Trigger
   type: input
   desc:
-    zh: Track 4 Solo Trigger 輸入，每個上升邊緣（閾值 2.0V）切換 Solo 狀態。
-    en: Track 4 solo trigger input; each rising edge (2.0V threshold) toggles solo state.
-    ja: Track 4 のソロトリガー入力。立ち上がりエッジ（閾値 2.0V）ごとにソロ状態を切替。
+    zh: Track 4 Solo Trigger 輸入，每個上升邊緣（閾值 1V）切換 Solo 狀態。
+    en: Track 4 solo trigger input; each rising edge (1V threshold) toggles solo state.
+    ja: Track 4 のソロトリガー入力。立ち上がりエッジ（閾値 1V）ごとにソロ状態を切替。
 - name: Track 5 Solo Trigger
   type: input
   desc:
-    zh: Track 5 Solo Trigger 輸入，每個上升邊緣（閾值 2.0V）切換 Solo 狀態。
-    en: Track 5 solo trigger input; each rising edge (2.0V threshold) toggles solo state.
-    ja: Track 5 のソロトリガー入力。立ち上がりエッジ（閾値 2.0V）ごとにソロ状態を切替。
+    zh: Track 5 Solo Trigger 輸入，每個上升邊緣（閾值 1V）切換 Solo 狀態。
+    en: Track 5 solo trigger input; each rising edge (1V threshold) toggles solo state.
+    ja: Track 5 のソロトリガー入力。立ち上がりエッジ（閾値 1V）ごとにソロ状態を切替。
 - name: Track 6 Solo Trigger
   type: input
   desc:
-    zh: Track 6 Solo Trigger 輸入，每個上升邊緣（閾值 2.0V）切換 Solo 狀態。
-    en: Track 6 solo trigger input; each rising edge (2.0V threshold) toggles solo state.
-    ja: Track 6 のソロトリガー入力。立ち上がりエッジ（閾値 2.0V）ごとにソロ状態を切替。
+    zh: Track 6 Solo Trigger 輸入，每個上升邊緣（閾值 1V）切換 Solo 狀態。
+    en: Track 6 solo trigger input; each rising edge (1V threshold) toggles solo state.
+    ja: Track 6 のソロトリガー入力。立ち上がりエッジ（閾値 1V）ごとにソロ状態を切替。
 - name: Track 7 Solo Trigger
   type: input
   desc:
-    zh: Track 7 Solo Trigger 輸入，每個上升邊緣（閾值 2.0V）切換 Solo 狀態。
-    en: Track 7 solo trigger input; each rising edge (2.0V threshold) toggles solo state.
-    ja: Track 7 のソロトリガー入力。立ち上がりエッジ（閾値 2.0V）ごとにソロ状態を切替。
+    zh: Track 7 Solo Trigger 輸入，每個上升邊緣（閾值 1V）切換 Solo 狀態。
+    en: Track 7 solo trigger input; each rising edge (1V threshold) toggles solo state.
+    ja: Track 7 のソロトリガー入力。立ち上がりエッジ（閾値 1V）ごとにソロ状態を切替。
 - name: Track 8 Solo Trigger
   type: input
   desc:
-    zh: Track 8 Solo Trigger 輸入，每個上升邊緣（閾值 2.0V）切換 Solo 狀態。
-    en: Track 8 solo trigger input; each rising edge (2.0V threshold) toggles solo state.
-    ja: Track 8 のソロトリガー入力。立ち上がりエッジ（閾値 2.0V）ごとにソロ状態を切替。
+    zh: Track 8 Solo Trigger 輸入，每個上升邊緣（閾值 1V）切換 Solo 狀態。
+    en: Track 8 solo trigger input; each rising edge (1V threshold) toggles solo state.
+    ja: Track 8 のソロトリガー入力。立ち上がりエッジ（閾値 1V）ごとにソロ状態を切替。
 - name: Chain Left
   type: input
   desc:
@@ -1055,72 +1055,72 @@ controls:
 - name: Master EQ 31 Hz
   type: param
   desc:
-    zh: Master EQ Band 1（31Hz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。
-    en: Master EQ band 1 (31Hz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave).
-    ja: Master EQ バンド 1（31Hz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。
+    zh: Master EQ Band 1（31Hz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    en: Master EQ band 1 (31Hz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave). Drag sideways to set several faders in one stroke; double-click for 0dB.
+    ja: Master EQ バンド 1（31Hz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。
 - name: Master EQ 63 Hz
   type: param
   desc:
-    zh: Master EQ Band 2（63Hz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。
-    en: Master EQ band 2 (63Hz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave).
-    ja: Master EQ バンド 2（63Hz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。
+    zh: Master EQ Band 2（63Hz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    en: Master EQ band 2 (63Hz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave). Drag sideways to set several faders in one stroke; double-click for 0dB.
+    ja: Master EQ バンド 2（63Hz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。
 - name: Master EQ 125 Hz
   type: param
   desc:
-    zh: Master EQ Band 3（125Hz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。
-    en: Master EQ band 3 (125Hz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave).
-    ja: Master EQ バンド 3（125Hz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。
+    zh: Master EQ Band 3（125Hz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    en: Master EQ band 3 (125Hz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave). Drag sideways to set several faders in one stroke; double-click for 0dB.
+    ja: Master EQ バンド 3（125Hz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。
 - name: Master EQ 250 Hz
   type: param
   desc:
-    zh: Master EQ Band 4（250Hz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。
-    en: Master EQ band 4 (250Hz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave).
-    ja: Master EQ バンド 4（250Hz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。
+    zh: Master EQ Band 4（250Hz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    en: Master EQ band 4 (250Hz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave). Drag sideways to set several faders in one stroke; double-click for 0dB.
+    ja: Master EQ バンド 4（250Hz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。
 - name: Master EQ 500 Hz
   type: param
   desc:
-    zh: Master EQ Band 5（500Hz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。
-    en: Master EQ band 5 (500Hz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave).
-    ja: Master EQ バンド 5（500Hz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。
+    zh: Master EQ Band 5（500Hz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    en: Master EQ band 5 (500Hz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave). Drag sideways to set several faders in one stroke; double-click for 0dB.
+    ja: Master EQ バンド 5（500Hz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。
 - name: Master EQ 1K Hz
   type: param
   desc:
-    zh: Master EQ Band 6（1kHz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。
-    en: Master EQ band 6 (1kHz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave).
-    ja: Master EQ バンド 6（1kHz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。
+    zh: Master EQ Band 6（1kHz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    en: Master EQ band 6 (1kHz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave). Drag sideways to set several faders in one stroke; double-click for 0dB.
+    ja: Master EQ バンド 6（1kHz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。
 - name: Master EQ 2K Hz
   type: param
   desc:
-    zh: Master EQ Band 7（2kHz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。
-    en: Master EQ band 7 (2kHz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave).
-    ja: Master EQ バンド 7（2kHz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。
+    zh: Master EQ Band 7（2kHz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    en: Master EQ band 7 (2kHz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave). Drag sideways to set several faders in one stroke; double-click for 0dB.
+    ja: Master EQ バンド 7（2kHz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。
 - name: Master EQ 3K Hz
   type: param
   desc:
-    zh: Master EQ Band 8（3.15kHz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。
-    en: Master EQ band 8 (3.15kHz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave).
-    ja: Master EQ バンド 8（3.15kHz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。
+    zh: Master EQ Band 8（3.15kHz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    en: Master EQ band 8 (3.15kHz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave). Drag sideways to set several faders in one stroke; double-click for 0dB.
+    ja: Master EQ バンド 8（3.15kHz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。
 - name: Master EQ 5K Hz
   type: param
   desc:
-    zh: Master EQ Band 9（5kHz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。
-    en: Master EQ band 9 (5kHz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave).
-    ja: Master EQ バンド 9（5kHz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。
+    zh: Master EQ Band 9（5kHz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    en: Master EQ band 9 (5kHz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave). Drag sideways to set several faders in one stroke; double-click for 0dB.
+    ja: Master EQ バンド 9（5kHz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。
 - name: Master EQ 8K Hz
   type: param
   desc:
-    zh: Master EQ Band 10（8kHz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。
-    en: Master EQ band 10 (8kHz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave).
-    ja: Master EQ バンド 10（8kHz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。
+    zh: Master EQ Band 10（8kHz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    en: Master EQ band 10 (8kHz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave). Drag sideways to set several faders in one stroke; double-click for 0dB.
+    ja: Master EQ バンド 10（8kHz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。
 - name: Master EQ 12K Hz
   type: param
   desc:
-    zh: Master EQ Band 11（12.5kHz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。
-    en: Master EQ band 11 (12.5kHz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave).
-    ja: Master EQ バンド 11（12.5kHz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。
+    zh: Master EQ Band 11（12.5kHz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    en: Master EQ band 11 (12.5kHz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave). Drag sideways to set several faders in one stroke; double-click for 0dB.
+    ja: Master EQ バンド 11（12.5kHz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。
 - name: Master EQ 16K Hz
   type: param
   desc:
-    zh: Master EQ Band 12（16kHz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。
-    en: Master EQ band 12 (16kHz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave).
-    ja: Master EQ バンド 12（16kHz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。
+    zh: Master EQ Band 12（16kHz）Gain（-12dB 至 +12dB，預設 0dB，Q=1.41 約 1 Octave 頻寬）。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    en: Master EQ band 12 (16kHz) gain (-12dB to +12dB, default 0dB; Biquad peak, Q=1.41 ≈ 1 octave). Drag sideways to set several faders in one stroke; double-click for 0dB.
+    ja: Master EQ バンド 12（16kHz）のゲイン（-12dB〜+12dB、デフォルト 0dB、Q=1.41 約 1 オクターブ帯域幅）。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。

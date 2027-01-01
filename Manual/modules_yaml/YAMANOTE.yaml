@@ -4,9 +4,9 @@ hp: 8
 wide: false
 alt: YAMANOTE
 description:
-  en: 8-channel stereo mixer with dual aux send buses, stereo returns, and chain I/O for modular expansion
-  zh: 8 聲道 Stereo Mixer，具備雙 Aux Send Bus、Stereo Return 與 Chain I/O 擴展
-  ja: デュアルAuxセンドバス、ステレオリターン、チェーンI/O拡張を備えた8チャンネルステレオミキサー
+  en: 8-channel stereo send/return mixer with two send buses and a chain input. The dry channel inputs are not sent to Mix
+  zh: 8 聲道 Stereo Send/Return Mixer，含兩組 Send Bus 與 Chain 輸入。聲道輸入的原音不會送到 Mix
+  ja: 2系統のセンドバスとチェーン入力を備えた8チャンネルステレオセンド/リターンミキサー。チャンネル入力の原音はMixに送られません
 features:
   en:
   - 8-channel stereo input mixer
@@ -124,38 +124,38 @@ manual_html_raw:
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Parameter Reference</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>CH1 Send A</b>: Channel 1 send level to aux bus A (0.0-1.0).</li>
-    <li><b>CH1 Send B</b>: Channel 1 send level to aux bus B (0.0-1.0).</li>
-    <li><b>CH2 Send A</b>: Channel 2 send level to aux bus A (0.0-1.0).</li>
-    <li><b>CH2 Send B</b>: Channel 2 send level to aux bus B (0.0-1.0).</li>
-    <li><b>CH3 Send A</b>: Channel 3 send level to aux bus A (0.0-1.0).</li>
-    <li><b>CH3 Send B</b>: Channel 3 send level to aux bus B (0.0-1.0).</li>
-    <li><b>CH4 Send A</b>: Channel 4 send level to aux bus A (0.0-1.0).</li>
-    <li><b>CH4 Send B</b>: Channel 4 send level to aux bus B (0.0-1.0).</li>
-    <li><b>CH5 Send A</b>: Channel 5 send level to aux bus A (0.0-1.0).</li>
-    <li><b>CH5 Send B</b>: Channel 5 send level to aux bus B (0.0-1.0).</li>
-    <li><b>CH6 Send A</b>: Channel 6 send level to aux bus A (0.0-1.0).</li>
-    <li><b>CH6 Send B</b>: Channel 6 send level to aux bus B (0.0-1.0).</li>
-    <li><b>CH7 Send A</b>: Channel 7 send level to aux bus A (0.0-1.0).</li>
-    <li><b>CH7 Send B</b>: Channel 7 send level to aux bus B (0.0-1.0).</li>
-    <li><b>CH8 Send A</b>: Channel 8 send level to aux bus A (0.0-1.0).</li>
-    <li><b>CH8 Send B</b>: Channel 8 send level to aux bus B (0.0-1.0).</li>
+    <li><b>CH1 Send A</b>: Channel 1 send level to aux bus A (0.0-1.0, default 0.0).</li>
+    <li><b>CH1 Send B</b>: Channel 1 send level to aux bus B (0.0-1.0, default 0.0).</li>
+    <li><b>CH2 Send A</b>: Channel 2 send level to aux bus A (0.0-1.0, default 0.0).</li>
+    <li><b>CH2 Send B</b>: Channel 2 send level to aux bus B (0.0-1.0, default 0.0).</li>
+    <li><b>CH3 Send A</b>: Channel 3 send level to aux bus A (0.0-1.0, default 0.0).</li>
+    <li><b>CH3 Send B</b>: Channel 3 send level to aux bus B (0.0-1.0, default 0.0).</li>
+    <li><b>CH4 Send A</b>: Channel 4 send level to aux bus A (0.0-1.0, default 0.0).</li>
+    <li><b>CH4 Send B</b>: Channel 4 send level to aux bus B (0.0-1.0, default 0.0).</li>
+    <li><b>CH5 Send A</b>: Channel 5 send level to aux bus A (0.0-1.0, default 0.0).</li>
+    <li><b>CH5 Send B</b>: Channel 5 send level to aux bus B (0.0-1.0, default 0.0).</li>
+    <li><b>CH6 Send A</b>: Channel 6 send level to aux bus A (0.0-1.0, default 0.0).</li>
+    <li><b>CH6 Send B</b>: Channel 6 send level to aux bus B (0.0-1.0, default 0.0).</li>
+    <li><b>CH7 Send A</b>: Channel 7 send level to aux bus A (0.0-1.0, default 0.0).</li>
+    <li><b>CH7 Send B</b>: Channel 7 send level to aux bus B (0.0-1.0, default 0.0).</li>
+    <li><b>CH8 Send A</b>: Channel 8 send level to aux bus A (0.0-1.0, default 0.0).</li>
+    <li><b>CH8 Send B</b>: Channel 8 send level to aux bus B (0.0-1.0, default 0.0).</li>
     <li><b>CH1 Left</b>: Channel 1 left audio input (polyphonic).</li>
     <li><b>CH1 Right</b>: Channel 1 right audio input (polyphonic). If unconnected, left is copied.</li>
     <li><b>CH2 Left</b>: Channel 2 left audio input (polyphonic).</li>
-    <li><b>CH2 Right</b>: Channel 2 right audio input (polyphonic).</li>
+    <li><b>CH2 Right</b>: Channel 2 right audio input (polyphonic). If unconnected, left is copied.</li>
     <li><b>CH3 Left</b>: Channel 3 left audio input (polyphonic).</li>
-    <li><b>CH3 Right</b>: Channel 3 right audio input (polyphonic).</li>
+    <li><b>CH3 Right</b>: Channel 3 right audio input (polyphonic). If unconnected, left is copied.</li>
     <li><b>CH4 Left</b>: Channel 4 left audio input (polyphonic).</li>
-    <li><b>CH4 Right</b>: Channel 4 right audio input (polyphonic).</li>
+    <li><b>CH4 Right</b>: Channel 4 right audio input (polyphonic). If unconnected, left is copied.</li>
     <li><b>CH5 Left</b>: Channel 5 left audio input (polyphonic).</li>
-    <li><b>CH5 Right</b>: Channel 5 right audio input (polyphonic).</li>
+    <li><b>CH5 Right</b>: Channel 5 right audio input (polyphonic). If unconnected, left is copied.</li>
     <li><b>CH6 Left</b>: Channel 6 left audio input (polyphonic).</li>
-    <li><b>CH6 Right</b>: Channel 6 right audio input (polyphonic).</li>
+    <li><b>CH6 Right</b>: Channel 6 right audio input (polyphonic). If unconnected, left is copied.</li>
     <li><b>CH7 Left</b>: Channel 7 left audio input (polyphonic).</li>
-    <li><b>CH7 Right</b>: Channel 7 right audio input (polyphonic).</li>
+    <li><b>CH7 Right</b>: Channel 7 right audio input (polyphonic). If unconnected, left is copied.</li>
     <li><b>CH8 Left</b>: Channel 8 left audio input (polyphonic).</li>
-    <li><b>CH8 Right</b>: Channel 8 right audio input (polyphonic).</li>
+    <li><b>CH8 Right</b>: Channel 8 right audio input (polyphonic). If unconnected, left is copied.</li>
     <li><b>Chain Left</b>: Left chain bus input from previous mixer module (polyphonic).</li>
     <li><b>Chain Right</b>: Right chain bus input from previous mixer module (polyphonic).</li>
     <li><b>Return A Left</b>: Stereo return A left input from external effects (polyphonic).</li>
@@ -276,19 +276,19 @@ manual_html_raw:
     <li><b>CH1 Left</b>: 聲道 1 Left Audio 輸入（Polyphonic）。</li>
     <li><b>CH1 Right</b>: 聲道 1 Right Audio 輸入（Polyphonic）。未連接時複製 Left。</li>
     <li><b>CH2 Left</b>: 聲道 2 Left Audio 輸入（Polyphonic）。</li>
-    <li><b>CH2 Right</b>: 聲道 2 Right Audio 輸入（Polyphonic）。</li>
+    <li><b>CH2 Right</b>: 聲道 2 Right Audio 輸入（Polyphonic）。未連接時複製 Left。</li>
     <li><b>CH3 Left</b>: 聲道 3 Left Audio 輸入（Polyphonic）。</li>
-    <li><b>CH3 Right</b>: 聲道 3 Right Audio 輸入（Polyphonic）。</li>
+    <li><b>CH3 Right</b>: 聲道 3 Right Audio 輸入（Polyphonic）。未連接時複製 Left。</li>
     <li><b>CH4 Left</b>: 聲道 4 Left Audio 輸入（Polyphonic）。</li>
-    <li><b>CH4 Right</b>: 聲道 4 Right Audio 輸入（Polyphonic）。</li>
+    <li><b>CH4 Right</b>: 聲道 4 Right Audio 輸入（Polyphonic）。未連接時複製 Left。</li>
     <li><b>CH5 Left</b>: 聲道 5 Left Audio 輸入（Polyphonic）。</li>
-    <li><b>CH5 Right</b>: 聲道 5 Right Audio 輸入（Polyphonic）。</li>
+    <li><b>CH5 Right</b>: 聲道 5 Right Audio 輸入（Polyphonic）。未連接時複製 Left。</li>
     <li><b>CH6 Left</b>: 聲道 6 Left Audio 輸入（Polyphonic）。</li>
-    <li><b>CH6 Right</b>: 聲道 6 Right Audio 輸入（Polyphonic）。</li>
+    <li><b>CH6 Right</b>: 聲道 6 Right Audio 輸入（Polyphonic）。未連接時複製 Left。</li>
     <li><b>CH7 Left</b>: 聲道 7 Left Audio 輸入（Polyphonic）。</li>
-    <li><b>CH7 Right</b>: 聲道 7 Right Audio 輸入（Polyphonic）。</li>
+    <li><b>CH7 Right</b>: 聲道 7 Right Audio 輸入（Polyphonic）。未連接時複製 Left。</li>
     <li><b>CH8 Left</b>: 聲道 8 Left Audio 輸入（Polyphonic）。</li>
-    <li><b>CH8 Right</b>: 聲道 8 Right Audio 輸入（Polyphonic）。</li>
+    <li><b>CH8 Right</b>: 聲道 8 Right Audio 輸入（Polyphonic）。未連接時複製 Left。</li>
     <li><b>Chain Left</b>: 來自前一個 Mixer 模組的 Left Chain Bus 輸入（Polyphonic）。</li>
     <li><b>Chain Right</b>: 來自前一個 Mixer 模組的 Right Chain Bus 輸入（Polyphonic）。</li>
     <li><b>Return A Left</b>: 來自外部 Effect 的 Stereo Return A Left 輸入（Polyphonic）。</li>
@@ -417,38 +417,38 @@ manual_html_raw:
 
     <h3 style="color: oklch(0.65 0.06 295); margin-bottom: 0.8rem; border-bottom: 2px solid oklch(0.30 0.008 265); padding-bottom: 0.5rem;">Parameter Reference</h3>
     <ul style="padding-left: 1.5rem; margin-bottom: 1rem;">
-    <li><b>CH1 Send A</b>: チャンネル1のAuxバスAへのセンドレベル（0.0-1.0）。</li>
-    <li><b>CH1 Send B</b>: チャンネル1のAuxバスBへのセンドレベル（0.0-1.0）。</li>
-    <li><b>CH2 Send A</b>: チャンネル2のAuxバスAへのセンドレベル（0.0-1.0）。</li>
-    <li><b>CH2 Send B</b>: チャンネル2のAuxバスBへのセンドレベル（0.0-1.0）。</li>
-    <li><b>CH3 Send A</b>: チャンネル3のAuxバスAへのセンドレベル（0.0-1.0）。</li>
-    <li><b>CH3 Send B</b>: チャンネル3のAuxバスBへのセンドレベル（0.0-1.0）。</li>
-    <li><b>CH4 Send A</b>: チャンネル4のAuxバスAへのセンドレベル（0.0-1.0）。</li>
-    <li><b>CH4 Send B</b>: チャンネル4のAuxバスBへのセンドレベル（0.0-1.0）。</li>
-    <li><b>CH5 Send A</b>: チャンネル5のAuxバスAへのセンドレベル（0.0-1.0）。</li>
-    <li><b>CH5 Send B</b>: チャンネル5のAuxバスBへのセンドレベル（0.0-1.0）。</li>
-    <li><b>CH6 Send A</b>: チャンネル6のAuxバスAへのセンドレベル（0.0-1.0）。</li>
-    <li><b>CH6 Send B</b>: チャンネル6のAuxバスBへのセンドレベル（0.0-1.0）。</li>
-    <li><b>CH7 Send A</b>: チャンネル7のAuxバスAへのセンドレベル（0.0-1.0）。</li>
-    <li><b>CH7 Send B</b>: チャンネル7のAuxバスBへのセンドレベル（0.0-1.0）。</li>
-    <li><b>CH8 Send A</b>: チャンネル8のAuxバスAへのセンドレベル（0.0-1.0）。</li>
-    <li><b>CH8 Send B</b>: チャンネル8のAuxバスBへのセンドレベル（0.0-1.0）。</li>
+    <li><b>CH1 Send A</b>: チャンネル1のAuxバスAへのセンドレベル（0.0-1.0、デフォルト0.0）。</li>
+    <li><b>CH1 Send B</b>: チャンネル1のAuxバスBへのセンドレベル（0.0-1.0、デフォルト0.0）。</li>
+    <li><b>CH2 Send A</b>: チャンネル2のAuxバスAへのセンドレベル（0.0-1.0、デフォルト0.0）。</li>
+    <li><b>CH2 Send B</b>: チャンネル2のAuxバスBへのセンドレベル（0.0-1.0、デフォルト0.0）。</li>
+    <li><b>CH3 Send A</b>: チャンネル3のAuxバスAへのセンドレベル（0.0-1.0、デフォルト0.0）。</li>
+    <li><b>CH3 Send B</b>: チャンネル3のAuxバスBへのセンドレベル（0.0-1.0、デフォルト0.0）。</li>
+    <li><b>CH4 Send A</b>: チャンネル4のAuxバスAへのセンドレベル（0.0-1.0、デフォルト0.0）。</li>
+    <li><b>CH4 Send B</b>: チャンネル4のAuxバスBへのセンドレベル（0.0-1.0、デフォルト0.0）。</li>
+    <li><b>CH5 Send A</b>: チャンネル5のAuxバスAへのセンドレベル（0.0-1.0、デフォルト0.0）。</li>
+    <li><b>CH5 Send B</b>: チャンネル5のAuxバスBへのセンドレベル（0.0-1.0、デフォルト0.0）。</li>
+    <li><b>CH6 Send A</b>: チャンネル6のAuxバスAへのセンドレベル（0.0-1.0、デフォルト0.0）。</li>
+    <li><b>CH6 Send B</b>: チャンネル6のAuxバスBへのセンドレベル（0.0-1.0、デフォルト0.0）。</li>
+    <li><b>CH7 Send A</b>: チャンネル7のAuxバスAへのセンドレベル（0.0-1.0、デフォルト0.0）。</li>
+    <li><b>CH7 Send B</b>: チャンネル7のAuxバスBへのセンドレベル（0.0-1.0、デフォルト0.0）。</li>
+    <li><b>CH8 Send A</b>: チャンネル8のAuxバスAへのセンドレベル（0.0-1.0、デフォルト0.0）。</li>
+    <li><b>CH8 Send B</b>: チャンネル8のAuxバスBへのセンドレベル（0.0-1.0、デフォルト0.0）。</li>
     <li><b>CH1 Left</b>: チャンネル1の左オーディオ入力（ポリフォニック）。</li>
     <li><b>CH1 Right</b>: チャンネル1の右オーディオ入力（ポリフォニック）。未接続時左をコピー。</li>
     <li><b>CH2 Left</b>: チャンネル2の左オーディオ入力（ポリフォニック）。</li>
-    <li><b>CH2 Right</b>: チャンネル2の右オーディオ入力（ポリフォニック）。</li>
+    <li><b>CH2 Right</b>: チャンネル2の右オーディオ入力（ポリフォニック）。未接続時左をコピー。</li>
     <li><b>CH3 Left</b>: チャンネル3の左オーディオ入力（ポリフォニック）。</li>
-    <li><b>CH3 Right</b>: チャンネル3の右オーディオ入力（ポリフォニック）。</li>
+    <li><b>CH3 Right</b>: チャンネル3の右オーディオ入力（ポリフォニック）。未接続時左をコピー。</li>
     <li><b>CH4 Left</b>: チャンネル4の左オーディオ入力（ポリフォニック）。</li>
-    <li><b>CH4 Right</b>: チャンネル4の右オーディオ入力（ポリフォニック）。</li>
+    <li><b>CH4 Right</b>: チャンネル4の右オーディオ入力（ポリフォニック）。未接続時左をコピー。</li>
     <li><b>CH5 Left</b>: チャンネル5の左オーディオ入力（ポリフォニック）。</li>
-    <li><b>CH5 Right</b>: チャンネル5の右オーディオ入力（ポリフォニック）。</li>
+    <li><b>CH5 Right</b>: チャンネル5の右オーディオ入力（ポリフォニック）。未接続時左をコピー。</li>
     <li><b>CH6 Left</b>: チャンネル6の左オーディオ入力（ポリフォニック）。</li>
-    <li><b>CH6 Right</b>: チャンネル6の右オーディオ入力（ポリフォニック）。</li>
+    <li><b>CH6 Right</b>: チャンネル6の右オーディオ入力（ポリフォニック）。未接続時左をコピー。</li>
     <li><b>CH7 Left</b>: チャンネル7の左オーディオ入力（ポリフォニック）。</li>
-    <li><b>CH7 Right</b>: チャンネル7の右オーディオ入力（ポリフォニック）。</li>
+    <li><b>CH7 Right</b>: チャンネル7の右オーディオ入力（ポリフォニック）。未接続時左をコピー。</li>
     <li><b>CH8 Left</b>: チャンネル8の左オーディオ入力（ポリフォニック）。</li>
-    <li><b>CH8 Right</b>: チャンネル8の右オーディオ入力（ポリフォニック）。</li>
+    <li><b>CH8 Right</b>: チャンネル8の右オーディオ入力（ポリフォニック）。未接続時左をコピー。</li>
     <li><b>Chain Left</b>: 前のミキサーモジュールからの左チェーンバス入力（ポリフォニック）。</li>
     <li><b>Chain Right</b>: 前のミキサーモジュールからの右チェーンバス入力（ポリフォニック）。</li>
     <li><b>Return A Left</b>: 外部エフェクトからのステレオリターンA左入力（ポリフォニック）。</li>
@@ -491,99 +491,99 @@ controls:
 - name: CH1 Send A
   type: param
   desc:
-    en: Channel 1 send level to aux bus A (0.0-1.0).
+    en: Channel 1 send level to aux bus A (0.0-1.0, default 0.0).
     zh: 聲道 1 至 Aux Bus A 的 Send Level（範圍 0.0-1.0，預設 0.0）。
-    ja: チャンネル1のAuxバスAへのセンドレベル（0.0-1.0）。
+    ja: チャンネル1のAuxバスAへのセンドレベル（0.0-1.0、デフォルト0.0）。
 - name: CH2 Send A
   type: param
   desc:
-    en: Channel 2 send level to aux bus A (0.0-1.0).
+    en: Channel 2 send level to aux bus A (0.0-1.0, default 0.0).
     zh: 聲道 2 至 Aux Bus A 的 Send Level（範圍 0.0-1.0，預設 0.0）。
-    ja: チャンネル2のAuxバスAへのセンドレベル（0.0-1.0）。
+    ja: チャンネル2のAuxバスAへのセンドレベル（0.0-1.0、デフォルト0.0）。
 - name: CH3 Send A
   type: param
   desc:
-    en: Channel 3 send level to aux bus A (0.0-1.0).
+    en: Channel 3 send level to aux bus A (0.0-1.0, default 0.0).
     zh: 聲道 3 至 Aux Bus A 的 Send Level（範圍 0.0-1.0，預設 0.0）。
-    ja: チャンネル3のAuxバスAへのセンドレベル（0.0-1.0）。
+    ja: チャンネル3のAuxバスAへのセンドレベル（0.0-1.0、デフォルト0.0）。
 - name: CH4 Send A
   type: param
   desc:
-    en: Channel 4 send level to aux bus A (0.0-1.0).
+    en: Channel 4 send level to aux bus A (0.0-1.0, default 0.0).
     zh: 聲道 4 至 Aux Bus A 的 Send Level（範圍 0.0-1.0，預設 0.0）。
-    ja: チャンネル4のAuxバスAへのセンドレベル（0.0-1.0）。
+    ja: チャンネル4のAuxバスAへのセンドレベル（0.0-1.0、デフォルト0.0）。
 - name: CH5 Send A
   type: param
   desc:
-    en: Channel 5 send level to aux bus A (0.0-1.0).
+    en: Channel 5 send level to aux bus A (0.0-1.0, default 0.0).
     zh: 聲道 5 至 Aux Bus A 的 Send Level（範圍 0.0-1.0，預設 0.0）。
-    ja: チャンネル5のAuxバスAへのセンドレベル（0.0-1.0）。
+    ja: チャンネル5のAuxバスAへのセンドレベル（0.0-1.0、デフォルト0.0）。
 - name: CH6 Send A
   type: param
   desc:
-    en: Channel 6 send level to aux bus A (0.0-1.0).
+    en: Channel 6 send level to aux bus A (0.0-1.0, default 0.0).
     zh: 聲道 6 至 Aux Bus A 的 Send Level（範圍 0.0-1.0，預設 0.0）。
-    ja: チャンネル6のAuxバスAへのセンドレベル（0.0-1.0）。
+    ja: チャンネル6のAuxバスAへのセンドレベル（0.0-1.0、デフォルト0.0）。
 - name: CH7 Send A
   type: param
   desc:
-    en: Channel 7 send level to aux bus A (0.0-1.0).
+    en: Channel 7 send level to aux bus A (0.0-1.0, default 0.0).
     zh: 聲道 7 至 Aux Bus A 的 Send Level（範圍 0.0-1.0，預設 0.0）。
-    ja: チャンネル7のAuxバスAへのセンドレベル（0.0-1.0）。
+    ja: チャンネル7のAuxバスAへのセンドレベル（0.0-1.0、デフォルト0.0）。
 - name: CH8 Send A
   type: param
   desc:
-    en: Channel 8 send level to aux bus A (0.0-1.0).
+    en: Channel 8 send level to aux bus A (0.0-1.0, default 0.0).
     zh: 聲道 8 至 Aux Bus A 的 Send Level（範圍 0.0-1.0，預設 0.0）。
-    ja: チャンネル8のAuxバスAへのセンドレベル（0.0-1.0）。
+    ja: チャンネル8のAuxバスAへのセンドレベル（0.0-1.0、デフォルト0.0）。
 - name: CH1 Send B
   type: param
   desc:
-    en: Channel 1 send level to aux bus B (0.0-1.0).
+    en: Channel 1 send level to aux bus B (0.0-1.0, default 0.0).
     zh: 聲道 1 至 Aux Bus B 的 Send Level（範圍 0.0-1.0，預設 0.0）。
-    ja: チャンネル1のAuxバスBへのセンドレベル（0.0-1.0）。
+    ja: チャンネル1のAuxバスBへのセンドレベル（0.0-1.0、デフォルト0.0）。
 - name: CH2 Send B
   type: param
   desc:
-    en: Channel 2 send level to aux bus B (0.0-1.0).
+    en: Channel 2 send level to aux bus B (0.0-1.0, default 0.0).
     zh: 聲道 2 至 Aux Bus B 的 Send Level（範圍 0.0-1.0，預設 0.0）。
-    ja: チャンネル2のAuxバスBへのセンドレベル（0.0-1.0）。
+    ja: チャンネル2のAuxバスBへのセンドレベル（0.0-1.0、デフォルト0.0）。
 - name: CH3 Send B
   type: param
   desc:
-    en: Channel 3 send level to aux bus B (0.0-1.0).
+    en: Channel 3 send level to aux bus B (0.0-1.0, default 0.0).
     zh: 聲道 3 至 Aux Bus B 的 Send Level（範圍 0.0-1.0，預設 0.0）。
-    ja: チャンネル3のAuxバスBへのセンドレベル（0.0-1.0）。
+    ja: チャンネル3のAuxバスBへのセンドレベル（0.0-1.0、デフォルト0.0）。
 - name: CH4 Send B
   type: param
   desc:
-    en: Channel 4 send level to aux bus B (0.0-1.0).
+    en: Channel 4 send level to aux bus B (0.0-1.0, default 0.0).
     zh: 聲道 4 至 Aux Bus B 的 Send Level（範圍 0.0-1.0，預設 0.0）。
-    ja: チャンネル4のAuxバスBへのセンドレベル（0.0-1.0）。
+    ja: チャンネル4のAuxバスBへのセンドレベル（0.0-1.0、デフォルト0.0）。
 - name: CH5 Send B
   type: param
   desc:
-    en: Channel 5 send level to aux bus B (0.0-1.0).
+    en: Channel 5 send level to aux bus B (0.0-1.0, default 0.0).
     zh: 聲道 5 至 Aux Bus B 的 Send Level（範圍 0.0-1.0，預設 0.0）。
-    ja: チャンネル5のAuxバスBへのセンドレベル（0.0-1.0）。
+    ja: チャンネル5のAuxバスBへのセンドレベル（0.0-1.0、デフォルト0.0）。
 - name: CH6 Send B
   type: param
   desc:
-    en: Channel 6 send level to aux bus B (0.0-1.0).
+    en: Channel 6 send level to aux bus B (0.0-1.0, default 0.0).
     zh: 聲道 6 至 Aux Bus B 的 Send Level（範圍 0.0-1.0，預設 0.0）。
-    ja: チャンネル6のAuxバスBへのセンドレベル（0.0-1.0）。
+    ja: チャンネル6のAuxバスBへのセンドレベル（0.0-1.0、デフォルト0.0）。
 - name: CH7 Send B
   type: param
   desc:
-    en: Channel 7 send level to aux bus B (0.0-1.0).
+    en: Channel 7 send level to aux bus B (0.0-1.0, default 0.0).
     zh: 聲道 7 至 Aux Bus B 的 Send Level（範圍 0.0-1.0，預設 0.0）。
-    ja: チャンネル7のAuxバスBへのセンドレベル（0.0-1.0）。
+    ja: チャンネル7のAuxバスBへのセンドレベル（0.0-1.0、デフォルト0.0）。
 - name: CH8 Send B
   type: param
   desc:
-    en: Channel 8 send level to aux bus B (0.0-1.0).
+    en: Channel 8 send level to aux bus B (0.0-1.0, default 0.0).
     zh: 聲道 8 至 Aux Bus B 的 Send Level（範圍 0.0-1.0，預設 0.0）。
-    ja: チャンネル8のAuxバスBへのセンドレベル（0.0-1.0）。
+    ja: チャンネル8のAuxバスBへのセンドレベル（0.0-1.0、デフォルト0.0）。
 - name: CH1 Left
   type: input
   desc:
@@ -641,45 +641,45 @@ controls:
 - name: CH2 Right
   type: input
   desc:
-    en: Channel 2 right audio input (polyphonic).
-    zh: 聲道 2 Right Audio 輸入（Polyphonic）。
-    ja: チャンネル2の右オーディオ入力（ポリフォニック）。
+    en: Channel 2 right audio input (polyphonic). If unconnected, left is copied.
+    zh: 聲道 2 Right Audio 輸入（Polyphonic）。未連接時複製 Left。
+    ja: チャンネル2の右オーディオ入力（ポリフォニック）。未接続時左をコピー。
 - name: CH3 Right
   type: input
   desc:
-    en: Channel 3 right audio input (polyphonic).
-    zh: 聲道 3 Right Audio 輸入（Polyphonic）。
-    ja: チャンネル3の右オーディオ入力（ポリフォニック）。
+    en: Channel 3 right audio input (polyphonic). If unconnected, left is copied.
+    zh: 聲道 3 Right Audio 輸入（Polyphonic）。未連接時複製 Left。
+    ja: チャンネル3の右オーディオ入力（ポリフォニック）。未接続時左をコピー。
 - name: CH4 Right
   type: input
   desc:
-    en: Channel 4 right audio input (polyphonic).
-    zh: 聲道 4 Right Audio 輸入（Polyphonic）。
-    ja: チャンネル4の右オーディオ入力（ポリフォニック）。
+    en: Channel 4 right audio input (polyphonic). If unconnected, left is copied.
+    zh: 聲道 4 Right Audio 輸入（Polyphonic）。未連接時複製 Left。
+    ja: チャンネル4の右オーディオ入力（ポリフォニック）。未接続時左をコピー。
 - name: CH5 Right
   type: input
   desc:
-    en: Channel 5 right audio input (polyphonic).
-    zh: 聲道 5 Right Audio 輸入（Polyphonic）。
-    ja: チャンネル5の右オーディオ入力（ポリフォニック）。
+    en: Channel 5 right audio input (polyphonic). If unconnected, left is copied.
+    zh: 聲道 5 Right Audio 輸入（Polyphonic）。未連接時複製 Left。
+    ja: チャンネル5の右オーディオ入力（ポリフォニック）。未接続時左をコピー。
 - name: CH6 Right
   type: input
   desc:
-    en: Channel 6 right audio input (polyphonic).
-    zh: 聲道 6 Right Audio 輸入（Polyphonic）。
-    ja: チャンネル6の右オーディオ入力（ポリフォニック）。
+    en: Channel 6 right audio input (polyphonic). If unconnected, left is copied.
+    zh: 聲道 6 Right Audio 輸入（Polyphonic）。未連接時複製 Left。
+    ja: チャンネル6の右オーディオ入力（ポリフォニック）。未接続時左をコピー。
 - name: CH7 Right
   type: input
   desc:
-    en: Channel 7 right audio input (polyphonic).
-    zh: 聲道 7 Right Audio 輸入（Polyphonic）。
-    ja: チャンネル7の右オーディオ入力（ポリフォニック）。
+    en: Channel 7 right audio input (polyphonic). If unconnected, left is copied.
+    zh: 聲道 7 Right Audio 輸入（Polyphonic）。未連接時複製 Left。
+    ja: チャンネル7の右オーディオ入力（ポリフォニック）。未接続時左をコピー。
 - name: CH8 Right
   type: input
   desc:
-    en: Channel 8 right audio input (polyphonic).
-    zh: 聲道 8 Right Audio 輸入（Polyphonic）。
-    ja: チャンネル8の右オーディオ入力（ポリフォニック）。
+    en: Channel 8 right audio input (polyphonic). If unconnected, left is copied.
+    zh: 聲道 8 Right Audio 輸入（Polyphonic）。未連接時複製 Left。
+    ja: チャンネル8の右オーディオ入力（ポリフォニック）。未接続時左をコピー。
 - name: Chain Left
   type: input
   desc:

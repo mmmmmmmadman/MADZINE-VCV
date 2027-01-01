@@ -219,9 +219,7 @@ struct U8 : Module {
     float delayBuffer[MAX_POLY][DELAY_BUFFER_SIZE];
     int delayWriteIndex[MAX_POLY];
 
-    bool muteState = false;
     dsp::SchmittTrigger muteTrigger;
-    bool soloState = false;
     dsp::SchmittTrigger soloTrigger;
 
     // CV 調變顯示用
@@ -308,16 +306,15 @@ struct U8 : Module {
         // Handle mute trigger (monophonic)
         if (inputs[MUTE_TRIG_INPUT].isConnected()) {
             if (muteTrigger.process(inputs[MUTE_TRIG_INPUT].getVoltage())) {
-                muteState = !muteState;
-                params[MUTE_PARAM].setValue(muteState ? 1.0f : 0.0f);
+                // 以按鈕目前的值反轉，按鈕參數是唯一狀態
+                params[MUTE_PARAM].setValue(params[MUTE_PARAM].getValue() > 0.5f ? 0.0f : 1.0f);
             }
         }
 
         // Handle solo trigger (monophonic)
         if (inputs[SOLO_TRIG_INPUT].isConnected()) {
             if (soloTrigger.process(inputs[SOLO_TRIG_INPUT].getVoltage())) {
-                soloState = !soloState;
-                params[SOLO_PARAM].setValue(soloState ? 1.0f : 0.0f);
+                params[SOLO_PARAM].setValue(params[SOLO_PARAM].getValue() > 0.5f ? 0.0f : 1.0f);
             }
         }
 
@@ -416,9 +413,9 @@ struct U8 : Module {
 
         // 計算 CV 調變量供 Widget 顯示
         if (inputs[LEVEL_CV_INPUT].isConnected()) {
-            // ±5V = 滿範圍，所以除以 5 而非 10
+            // 旋鈕指示線吃「數值偏移 / 參數範圍」：+10V = LEVEL +1.0，範圍 0..2，所以再乘 0.5
             float cvNorm = clamp(inputs[LEVEL_CV_INPUT].getVoltage() / 10.0f, -1.0f, 1.0f);
-            levelCvModulation = cvNorm;
+            levelCvModulation = cvNorm * 0.5f;
         } else {
             levelCvModulation = 0.0f;
         }

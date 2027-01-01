@@ -4,9 +4,9 @@ hp: 16
 wide: false
 alt: theKICK
 description:
-  en: Kick drum synthesizer with pitch sweep, a loaded WAV as modulation signal (PM / RM / EXP FM / SYNC), self-feedback FM, 4-pole LPF, accent input, waveform / oscilloscope display, and 2x oversampling
-  zh: Kick Drum Synthesizer，具備 Pitch Sweep、以載入的 WAV 作為調變訊號（PM / RM / EXP FM / SYNC）、Self-feedback FM、4-pole LPF、Accent 輸入、波形與示波器顯示與 2x Oversampling
-  ja: ピッチスイープ、読み込んだWAVによるモジュレーション（PM / RM / EXP FM / SYNC）、セルフフィードバックFM、4ポールLPF、アクセント入力、波形／オシロスコープ表示、2xオーバーサンプリング搭載キックドラムシンセサイザー
+  en: 'Kick drum synthesizer. A sine wave with a pitch envelope makes the kick. A loaded WAV can modulate it in four modes: PM, RM, EXP FM and SYNC. Choose the mode and load the WAV at the top of the waveform display.'
+  zh: Kick Drum Synthesizer。以 Sine 加上 Pitch Envelope 產生 Kick，並可載入 WAV 作為調變訊號，有 PM、RM、EXP FM、SYNC 四種模式。模式與 WAV 都在波形顯示區上緣選擇。
+  ja: キックドラムシンセサイザー。サイン波とピッチエンベロープでキックを作る。読み込んだWAVで変調でき、モードはPM、RM、EXP FM、SYNCの4種類。モードとWAVは波形表示の上端で選ぶ。
 features:
   en:
   - 'Sine oscillator with a 0–10 V exponential pitch envelope driving pitch at 1 V/Oct (Freq Amt: attenuverter -100% to +100%, ±100% = ±10 octaves, negative = starts below FREQ; F. Decay in ms)'
@@ -370,168 +370,168 @@ controls:
 - name: Freq
   type: param
   desc:
-    en: Base oscillator frequency, 20–200 Hz (default 47 Hz). CV input applies V/Oct scaling.
-    zh: Oscillator 基頻，20–200 Hz（預設 47 Hz）。CV 輸入以 V/Oct 方式縮放。
-    ja: オシレーター基本周波数、20–200 Hz（デフォルト47 Hz）。CV入力はV/Octスケーリング。
+    en: Base pitch of the kick, 20 to 200 Hz.
+    zh: Kick 的基本音高，20 到 200 Hz。
+    ja: キックの基本の高さ、20〜200 Hz。
 - name: Freq Amt
   type: param
   desc:
-    en: Attenuverter for the pitch envelope, -100% to +100% (center = 0). Double-click returns the knob to 0; a newly added module and module Initialize start at about 27%. The pitch envelope is a 0–10 V signal that starts at 10 V on the trigger and decays exponentially with F. DECAY. The attenuated envelope moves the pitch exponentially at 1 V/Oct, frequency = FREQ × 2^(envelope × Amt), so +100% starts 10 octaves above FREQ and -100% starts 10 octaves below FREQ, then rises back to FREQ. Negative values give an upward pitch sweep. The frequency is limited to 0.45 × the processing rate (sample rate × oversampling factor); a downward sweep does not go below 1 Hz (or below FREQ, if FREQ is already under 1 Hz). ACCENT multiplies Amt by 1.0–1.8 (more depth in either direction). CV input adds ±10% per volt; knob plus CV is limited to ±100%. Patches saved with the earlier Hz-based Freq Amt are converted automatically to the same starting frequency.
-    zh: Pitch Envelope 的正負衰減器（Attenuverter），-100% 到 +100%（中間位置 = 0）。雙擊旋鈕回到 0；新放入的模組與模組 Initialize 時初始值約 27%。Pitch Envelope 是 0–10 V 的訊號，Trigger 時從 10 V 開始，依 F. DECAY 指數衰減。經衰減後的包絡以 1 V/Oct 指數方式改變音高：頻率 = FREQ × 2^(包絡 × Amt)，+100% 時起點比 FREQ 高 10 個八度；-100% 時起點比 FREQ 低 10 個八度，再往上回到 FREQ。負值得到往上的音高掃動。頻率上限為處理取樣率（Sample Rate × Oversampling 倍率）的 0.45 倍；往下掃動時不低於 1 Hz（FREQ 本身已低於 1 Hz 時以 FREQ 為下限）。ACCENT 將 Amt 乘以 1.0–1.8（正負方向都放大幅度）。CV 輸入每伏特 ±10%，旋鈕加 CV 限制在 ±100%。以舊版 Hz 單位 Freq Amt 儲存的 Patch 載入時自動換算為相同的起點頻率。
-    ja: ピッチエンベロープのアッテニュバーター、-100%から+100%（中央 = 0）。ダブルクリックでノブは0に戻る。新しく追加したモジュールとモジュールのInitialize時は約27%から始まる。ピッチエンベロープは0–10 Vの信号で、トリガー時に10 Vから始まりF. DECAYに従い指数減衰。減衰後のエンベロープは1 V/Octで指数的にピッチを動かす：周波数 = FREQ × 2^(エンベロープ × Amt)、+100%で開始時にFREQより10オクターブ高く、-100%で開始時にFREQより10オクターブ低く、そこからFREQへ上がって戻る。負の値で上向きのピッチスイープになる。周波数の上限は処理レート（サンプルレート × オーバーサンプリング倍率）の0.45倍、下向きスイープでは1 Hz未満にならない（FREQ自体が1 Hz未満の場合はFREQが下限）。ACCENTはAmtに1.0–1.8を乗算（正負どちらの方向も深くなる）。CV入力は1Vあたり±10%、ノブとCVの合計は±100%に制限。旧版のHz単位Freq Amtで保存されたパッチは読み込み時に同じ開始周波数へ自動換算。
+    en: 'How far the pitch envelope moves the pitch. Right of center: the pitch starts higher and falls to FREQ. Left of center: it starts lower and rises to FREQ. Center: no pitch change. Fully turned = up to 10 octaves.'
+    zh: Pitch Envelope 改變音高的幅度。往右：從較高的音降到 FREQ。往左：從較低的音升到 FREQ。中間：音高不變。轉到底最多 10 個八度。
+    ja: ピッチエンベロープが音程を動かす幅。右：高い音からFREQへ下がる。左：低い音からFREQへ上がる。中央：音程は変わらない。最大で10オクターブ。
 - name: F. Decay
   type: param
   desc:
-    en: Pitch envelope decay time constant in milliseconds, 3.75 ms to 500 ms, 80 ms at the knob's center position (default 17.05 ms). Higher values produce a longer, slower pitch drop; lower values a faster, snappier one. CV input moves the knob position by 1/10 of its travel per volt (±5 V = ±half the travel; positive voltage = longer), limited to the knob range.
-    zh: Pitch Envelope 衰減時間常數，單位毫秒，3.75 ms 到 500 ms，旋鈕正中間為 80 ms（預設 17.05 ms）。數值越大音高下降越長越慢；數值越小越快越緊。CV 輸入每伏特移動旋鈕行程的十分之一（±5 V = ±半個行程；正電壓 = 更長），不超出旋鈕範圍。
-    ja: ピッチエンベロープの減衰時定数（ミリ秒）、3.75 msから500 ms、ノブ中央で80 ms（デフォルト17.05 ms）。高い値ほど長くゆっくりしたピッチ下降、低い値ほど速くシャープ。CV入力は1Vあたりノブ可動域の1/10だけ位置を動かす（±5 Vで±可動域の半分、正電圧で長くなる）。ノブの範囲内に制限。
+    en: Time the pitch envelope takes to fall to 37%, 3.75 to 500 ms. Short = a click at the start. Long = an audible pitch sweep.
+    zh: Pitch Envelope 降到 37% 的時間，3.75 到 500 ms。短：開頭像一聲敲擊。長：聽得出音高滑動。
+    ja: ピッチエンベロープが37%まで下がる時間、3.75〜500 ms。短い：頭がクリック音になる。長い：音程の動きが聞こえる。
 - name: Decay
   type: param
   desc:
-    en: Amplitude envelope decay time, 10–1000 ms (default 136 ms). Exponential decay shape. CV input adds ±100 ms per volt; knob plus CV is limited to 10–2000 ms.
-    zh: 振幅 Envelope Decay 時間，10–1000 ms（預設 136 ms）。指數 Decay 形狀。CV 輸入每伏特 ±100 ms，旋鈕加 CV 限制在 10–2000 ms。
-    ja: 振幅エンベロープディケイ時間、10–1000 ms（デフォルト136 ms）。指数ディケイ形状。CV入力は1Vあたり±100 ms、ノブとCVの合計は10–2000 msに制限。
+    en: Time the volume takes to fall to 37%, 10 to 1000 ms. Higher = longer kick.
+    zh: 音量降到 37% 的時間，10 到 1000 ms。越大 Kick 越長。
+    ja: 音量が37%まで下がる時間、10〜1000 ms。大きいほどキックが長い。
 - name: Fold
   type: param
   desc:
-    en: Post-filter drive intensity, 0–10 (default 0.3). Below 0.01 the drive is bypassed. Uses tanh saturation with adjustable gain. Labeled DRIVE on the panel. CV input adds ±1 per volt, limited to 0–10.
-    zh: Post-filter Drive 強度，0–10（預設 0.3）。低於 0.01 時 Drive 被旁通。使用可調增益的 tanh Saturation。面板標籤為 DRIVE。CV 輸入每伏特 ±1，限制在 0–10。
-    ja: ポストフィルタードライブ強度、0–10（デフォルト0.3）。0.01未満でドライブはバイパス。調整可能ゲインのtanhサチュレーションを使用。パネル上のラベルはDRIVE。CV入力は1Vあたり±1、0–10に制限。
+    en: DRIVE on the panel. Saturation after the LPF. Higher = more harmonics. 0 = off.
+    zh: 面板上的 DRIVE。LPF 之後的飽和失真，越大泛音越多。0 為關閉。
+    ja: パネルのDRIVE。LPFの後のサチュレーション。上げるほど倍音が増える。0でオフ。
 - name: Mod Amt
   type: param
   desc:
-    en: Modulation depth, 0–10 (default 0). Depth = MOD AMT / 10 × exp(−t / M. DECAY), t = time since the trigger. In PM, RM and EXP FM there is no modulation without a loaded WAV or at 0.01 or below. SYNC stays synced at every value, including 0, when a WAV is loaded. CV input adds ±1 per volt, limited to 0–10.
-    zh: 調變深度，0–10（預設 0）。深度 = MOD AMT / 10 × exp(−t / M. DECAY)，t = Trigger 後經過的時間。PM、RM、EXP FM 在未載入 WAV 或 0.01 以下時沒有調變。已載入 WAV 時 SYNC 在任何值（包括 0）都維持同步。CV 輸入每伏特 ±1，限制在 0–10。
-    ja: モジュレーションの深さ、0–10（デフォルト0）。深さ = MOD AMT / 10 × exp(−t / M. DECAY)、t = トリガーからの経過時間。PM、RM、EXP FMではWAV未読み込み、または0.01以下でモジュレーションなし。WAV読み込み時、SYNCはどの値でも（0を含む）同期を保つ。CV入力は1Vあたり±1、0–10に制限。
+    en: How strongly the loaded WAV modulates the kick. At 0 there is no modulation, except in SYNC mode, which keeps syncing to the WAV. No effect without a WAV.
+    zh: 載入的 WAV 對 Kick 的調變深度。0 為沒有調變，但 SYNC 模式在 0 時仍會同步。沒有載入 WAV 時無作用。
+    ja: 読み込んだWAVによる変調の深さ。0で変調なし。ただしSYNCモードは0でも同期する。WAVがないと効果はない。
 - name: Feedback
   type: param
   desc:
-    en: Self-feedback phase modulation amount, 0–1.0 (default 0). Uses the average of the previous two oscillator samples fed back into the oscillator phase, following the Yamaha DX approach. Low values add subtle harmonics; higher values produce chaotic, metallic tones. CV input adds ±0.1 per volt, limited to 0–1.0.
-    zh: Self-feedback Phase Modulation 量，0–1.0（預設 0）。使用 Oscillator 前兩個 Sample 的平均值回饋至 Oscillator 相位，遵循 Yamaha DX 方式。低值加入微妙 Harmonic；高值產生混沌的金屬音色。CV 輸入每伏特 ±0.1，限制在 0–1.0。
-    ja: セルフフィードバック位相変調量、0–1.0（デフォルト0）。オシレーターの前2サンプルの平均をオシレーター位相にフィードバック（ヤマハDX方式）。低値は微妙なハーモニクスを追加、高値はカオスで金属的な音色を生成。CV入力は1Vあたり±0.1、0–1.0に制限。
+    en: Feeds the sine wave back into its own phase. Higher = more harmonics, closer to a sawtooth.
+    zh: 把 Sine 的輸出送回自己的相位。越大泛音越多，波形越接近 Sawtooth。
+    ja: サイン波の出力を自身の位相に戻す。上げるほど倍音が増え、ノコギリ波に近づく。
 - name: LPF
   type: param
   desc:
-    en: Low-pass filter cutoff, mapped logarithmically from 40 Hz to 20 kHz (knob range 0–10, default 10 = fully open). 4-pole cascaded one-pole filters with tan() frequency warping provide 24 dB/oct rolloff. CV input adds ±1 per volt, limited to 0–10.
-    zh: Low-pass Filter 截止頻率，對數映射從 40 Hz 至 20 kHz（旋鈕範圍 0–10，預設 10 = 全開）。4-pole 串接 One-pole Filter 含 tan() 頻率 Warping，提供 24 dB/oct Rolloff。CV 輸入每伏特 ±1，限制在 0–10。
-    ja: ローパスフィルターカットオフ、40 Hz–20 kHzの対数マッピング（ノブ範囲0–10、デフォルト10 = 全開）。tan()周波数ワーピング付き4ポールカスケードワンポールフィルターで24 dB/octロールオフ。CV入力は1Vあたり±1、0–10に制限。
+    en: Low-pass filter cutoff, 40 Hz to 20 kHz, 24 dB/oct. Fully right = open.
+    zh: Low-pass Filter 的 Cutoff，40 Hz 到 20 kHz，24 dB/oct。轉到最右為全開。
+    ja: ローパスフィルターのカットオフ、40 Hz〜20 kHz、24 dB/oct。右いっぱいで全開。
 - name: Mod Mode
   type: param
   desc:
-    en: 'Modulation mode, selected in the mode dropdown at the top left of the waveform display: PHASE MODULATION (PM), RING MODULATION (RM), EXPONENTIAL FM (EXP FM, oscillator frequency × 2^(5 × depth × WAV)), HARD SYNC (SYNC: oscillator phase restarts at every upward zero crossing of the WAV, frequency × 2^(10 × depth)). Patches saved with the removed AM mode load as RM.'
-    zh: 調變模式，於波形顯示框上緣左側的模式下拉選單選擇：PHASE MODULATION（PM，相位調變）、RING MODULATION（RM，環形調變）、EXPONENTIAL FM（EXP FM，Oscillator 頻率 × 2^(5 × 深度 × WAV)）、HARD SYNC（SYNC，硬同步：WAV 每次往上過零時 Oscillator 相位重新開始，頻率 × 2^(10 × 深度)）。以已移除的 AM 模式儲存的 Patch 載入時變成 RM。
-    ja: 'モジュレーションモード、波形表示枠の上端左側にあるモードのドロップダウンで選択: PHASE MODULATION（PM、位相変調）、RING MODULATION（RM、リング変調）、EXPONENTIAL FM（EXP FM、オシレーター周波数 × 2^(5 × 深さ × WAV)）、HARD SYNC（SYNC、ハードシンク: WAVの上向きゼロクロスごとにオシレーター位相が再開、周波数 × 2^(10 × 深さ)）。削除されたAMモードで保存されたパッチはRMとして読み込まれる。'
+    en: 'How the WAV modulates the sine wave. PM: phase. RM: ring modulation. EXP FM: frequency. SYNC: the WAV restarts the wave.'
+    zh: WAV 調變 Sine 的方式。PM：調變相位。RM：環形調變。EXP FM：調變頻率。SYNC：由 WAV 讓波形重新開始。
+    ja: WAVがサイン波を変調する方法。PM：位相。RM：リングモジュレーション。EXP FM：周波数。SYNC：WAVが波形を最初に戻す。
 - name: Ratio
   type: param
   desc:
-    en: WAV playback speed, 0.25x–16x of its original speed, logarithmic (default 1x). The WAV loops and restarts on every trigger; RATIO does not follow FREQ or the pitch envelope.
-    zh: WAV 播放速度，原速的 0.25x–16x，對數（預設 1x）。WAV 循環播放，每次 Trigger 從頭開始；RATIO 不跟隨 FREQ 或 Pitch Envelope。
-    ja: WAVの再生速度、元の速度の0.25x–16x、対数（デフォルト1x）。WAVはループ再生しトリガーごとに先頭から再開。RATIOはFREQやピッチエンベロープに追従しない。
+    en: Playback speed of the WAV, 0.25x to 16x. It does not follow FREQ.
+    zh: WAV 的播放速度，0.25 到 16 倍。不跟隨 FREQ。
+    ja: WAVの再生速度、0.25〜16倍。FREQには追従しない。
 - name: M. Decay
   type: param
   desc:
-    en: Modulation envelope decay time constant, 5 ms to 500 ms, 80 ms at the knob's center position (default 136 ms). Restarts on every trigger, independent of F. DECAY and DECAY.
-    zh: 調變包絡衰減時間常數，5 ms 到 500 ms，旋鈕正中間為 80 ms（預設 136 ms）。每次 Trigger 重新開始，與 F. DECAY 及 DECAY 互相獨立。
-    ja: モジュレーションエンベロープの減衰時定数、5 msから500 ms、ノブ中央で80 ms（デフォルト136 ms）。トリガーごとに再開、F. DECAYやDECAYとは独立。
+    en: Time the modulation takes to fall to 37% after each trigger, 5 to 500 ms.
+    zh: 每次 Trigger 後調變深度降到 37% 的時間，5 到 500 ms。
+    ja: トリガーごとに変調の深さが37%まで下がる時間、5〜500 ms。
 - name: Trigger
   type: input
   desc:
-    en: Trigger input. Schmitt trigger detection (0.1V low, 2V high). Resets all envelopes, oscillator phase, filter state and the WAV playback position.
-    zh: Trigger 輸入。Schmitt Trigger 偵測（0.1V 低、2V 高）。重置所有 Envelope、Oscillator 相位、Filter 狀態與 WAV 播放位置。
-    ja: トリガー入力。シュミットトリガー検出（0.1V低、2V高）。全エンベロープ、オシレーター位相、フィルター状態、WAV再生位置をリセット。
+    en: Each trigger plays one kick from the start. Triggers at 2 V.
+    zh: 每收到一個 Trigger，就從頭發出一聲 Kick。2 V 觸發。
+    ja: トリガーごとにキックを頭から鳴らす。2 Vで反応。
 - name: Freq CV (V/Oct)
   type: input
   desc:
-    en: V/Oct pitch modulation. 1V doubles the oscillator frequency.
-    zh: V/Oct Pitch 調變。1V 使 Oscillator 頻率加倍。
-    ja: V/Octピッチ変調。1Vでオシレーター周波数が2倍。
+    en: Controls FREQ, 1 V/Oct.
+    zh: 控制 FREQ，1 V/Oct。
+    ja: FREQをコントロール、1 V/Oct。
 - name: Freq Amt CV
   type: input
   desc:
-    en: Pitch envelope attenuverter modulation (±10%/V, knob plus CV limited to ±100%).
-    zh: Pitch Envelope 正負衰減器調變（±10%/V，旋鈕加 CV 限制在 ±100%）。
-    ja: ピッチエンベロープアッテニュバーター変調（±10%/V、ノブとCVの合計は±100%に制限）。
+    en: Controls FREQ AMT, 10% per volt.
+    zh: 控制 FREQ AMT，每伏特 10%。
+    ja: FREQ AMTをコントロール、1 Vあたり10%。
 - name: F. Decay CV
   type: input
   desc:
-    en: Pitch envelope decay modulation (1/10 of the knob travel per volt, positive voltage = longer).
-    zh: Pitch Envelope 衰減時間調變（每伏特旋鈕行程十分之一，正電壓 = 更長）。
-    ja: ピッチエンベロープ減衰時間変調（1Vあたりノブ可動域の1/10、正電圧で長くなる）。
+    en: Controls F. DECAY. Positive voltage = longer. 10 V = the full knob range.
+    zh: 控制 F. DECAY，正電壓變長。10 V 為旋鈕全程。
+    ja: F. DECAYをコントロール。正の電圧で長くなる。10 Vでノブの全範囲。
 - name: Decay CV
   type: input
   desc:
-    en: Decay time modulation (±100 ms/V, knob plus CV limited to 10–2000 ms).
-    zh: Decay 時間調變（±100 ms/V，旋鈕加 CV 限制在 10–2000 ms）。
-    ja: ディケイ時間変調（±100 ms/V、ノブとCVの合計は10–2000 msに制限）。
+    en: Controls DECAY, 100 ms per volt. With CV it can reach 2000 ms.
+    zh: 控制 DECAY，每伏特 100 ms。加上 CV 最長可到 2000 ms。
+    ja: DECAYをコントロール、1 Vあたり100 ms。CVを加えると最長2000 ms。
 - name: Fold CV
   type: input
   desc:
-    en: Drive modulation (±1/V).
-    zh: Drive 調變（±1/V）。
-    ja: ドライブ変調（±1/V）。
+    en: Controls DRIVE. 10 V = the full knob range.
+    zh: 控制 DRIVE。10 V 為旋鈕全程。
+    ja: DRIVEをコントロール。10 Vでノブの全範囲。
 - name: Feedback CV
   type: input
   desc:
-    en: Feedback amount modulation (±0.1/V).
-    zh: Feedback 量調變（±0.1/V）。
-    ja: フィードバック量変調（±0.1/V）。
+    en: Controls FEEDBACK. 10 V = the full knob range.
+    zh: 控制 FEEDBACK。10 V 為旋鈕全程。
+    ja: FEEDBACKをコントロール。10 Vでノブの全範囲。
 - name: LPF CV
   type: input
   desc:
-    en: Filter cutoff modulation (±1/V).
-    zh: Filter 截止頻率調變（±1/V）。
-    ja: フィルターカットオフ変調（±1/V）。
+    en: Controls LPF. 10 V = the full knob range.
+    zh: 控制 LPF。10 V 為旋鈕全程。
+    ja: LPFをコントロール。10 Vでノブの全範囲。
 - name: Mod Amt CV
   type: input
   desc:
-    en: Modulation depth (±1/V).
-    zh: 調變深度（±1/V）。
-    ja: モジュレーションの深さ（±1/V）。
+    en: Controls MOD AMT. 10 V = the full knob range.
+    zh: 控制 MOD AMT。10 V 為旋鈕全程。
+    ja: MOD AMTをコントロール。10 Vでノブの全範囲。
 - name: Accent
   type: input
   desc:
-    en: Velocity-style input (0–10V). Voltage is sampled at the moment of trigger. 0 V to 10 V sets output level 0.5–1.0 (6 dB range), multiplies FREQ AMT by 1.0–1.8, and multiplies drive gain by 1.0–1.26. When disconnected, output level is 1.0 with no pitch envelope or drive boost.
-    zh: Velocity 風格輸入（0–10V）。Trigger 瞬間取樣電壓。0 V 到 10 V 使輸出音量 0.5–1.0（6 dB 範圍）、FREQ AMT 乘以 1.0–1.8、Drive 增益乘以 1.0–1.26。未連接時輸出音量 1.0，Pitch Envelope 與 Drive 不加乘。
-    ja: ベロシティスタイル入力（0–10V）。トリガーの瞬間に電圧をサンプリング。0 Vから10 Vで出力レベル0.5–1.0（6 dB幅）、FREQ AMTに1.0–1.8を乗算、ドライブゲインに1.0–1.26を乗算。未接続時は出力レベル1.0、ピッチエンベロープとドライブの増強なし。
+    en: Accent, 0 to 10 V, read at each trigger. Higher = louder, a deeper pitch sweep and more DRIVE. Unplugged = full volume.
+    zh: 重音，0 到 10 V，在 Trigger 的瞬間讀取。電壓越高，音量越大、音高滑動幅度越大、DRIVE 越強。沒有接線時為最大音量。
+    ja: アクセント、0〜10 V、トリガーの瞬間に読み取る。高いほど音量、音程の動き、DRIVEが大きくなる。未接続時は最大音量。
 - name: Ratio CV (1V/Oct)
   type: input
   desc:
-    en: WAV playback ratio, 1 V/Oct (1 V doubles the ratio), limited to 0.25x–16x.
-    zh: WAV 播放倍率，1 V/Oct（1V 使倍率加倍），限制在 0.25x–16x。
-    ja: WAV再生比、1 V/Oct（1Vで比が2倍）、0.25x–16xに制限。
+    en: Controls RATIO. +1 V doubles the speed.
+    zh: 控制 RATIO。每加 1 V，速度變成兩倍。
+    ja: RATIOをコントロール。+1 Vで速度が2倍。
 - name: M. Decay CV
   type: input
   desc:
-    en: Modulation envelope decay (1/10 of the knob travel per volt, positive voltage = longer).
-    zh: 調變包絡衰減時間（每伏特旋鈕行程十分之一，正電壓 = 更長）。
-    ja: モジュレーションエンベロープ減衰時間（1Vあたりノブ可動域の1/10、正電圧で長くなる）。
+    en: Controls M. DECAY. Positive voltage = longer. 10 V = the full knob range.
+    zh: 控制 M. DECAY，正電壓變長。10 V 為旋鈕全程。
+    ja: M. DECAYをコントロール。正の電圧で長くなる。10 Vでノブの全範囲。
 - name: Kick Output
   type: output
   desc:
-    en: Kick drum audio output (±10V peak, hard-clipped at ±10V; tanh drive after the filter when DRIVE is above 0.01).
-    zh: Kick Drum 音訊輸出（±10V Peak，超過 ±10V 硬削波；DRIVE 高於 0.01 時於 Filter 後套用 tanh Drive）。
-    ja: キックドラムオーディオ出力（±10Vピーク、±10Vを超える部分はハードクリップ。DRIVEが0.01より大きい時はフィルター後にtanhドライブ）。
+    en: Kick audio output.
+    zh: Kick 的聲音輸出。
+    ja: キックの音声出力。
 - name: Pitch envelope (F. Decay, 0-10 V)
   type: output
   desc:
-    en: Pitch envelope, 10 V × exp(−t / F. DECAY), t = time since the trigger. FREQ AMT and ACCENT do not scale it. Exactly 0 V once below 10 mV.
-    zh: Pitch Envelope，10 V × exp(−t / F. DECAY)，t = Trigger 後經過的時間。不乘 FREQ AMT 與 ACCENT。低於 10 mV 時歸 0 V。
-    ja: ピッチエンベロープ、10 V × exp(−t / F. DECAY)、t = トリガーからの経過時間。FREQ AMTとACCENTは掛からない。10 mV未満で正確に0 V。
+    en: Pitch envelope output, 10 V falling to 0 V. Length set by F. DECAY. Not affected by FREQ AMT.
+    zh: Pitch Envelope 輸出，從 10 V 降到 0 V，長度由 F. DECAY 決定。不受 FREQ AMT 影響。
+    ja: ピッチエンベロープ出力、10 Vから0 Vへ下がる。長さはF. DECAYで決まる。FREQ AMTの影響は受けない。
 - name: Mod envelope (M. Decay, 0-10 V)
   type: output
   desc:
-    en: Modulation envelope, 10 V × exp(−t / M. DECAY). MOD AMT does not scale it; runs in every mode, also with no WAV loaded. Exactly 0 V once below 10 mV.
-    zh: 調變包絡，10 V × exp(−t / M. DECAY)。不乘 MOD AMT；任何模式都會跑，未載入 WAV 時也一樣。低於 10 mV 時歸 0 V。
-    ja: モジュレーションエンベロープ、10 V × exp(−t / M. DECAY)。MOD AMTは掛からない。全モードで動作し、WAV未読み込みでも同じ。10 mV未満で正確に0 V。
+    en: Modulation envelope output, 10 V falling to 0 V. Length set by M. DECAY. Works without a WAV.
+    zh: 調變 Envelope 輸出，從 10 V 降到 0 V，長度由 M. DECAY 決定。沒有載入 WAV 也會輸出。
+    ja: 変調エンベロープ出力、10 Vから0 Vへ下がる。長さはM. DECAYで決まる。WAVがなくても出力する。
 - name: Amp envelope (Decay, 0-10 V)
   type: output
   desc:
-    en: Amplitude envelope, 10 V × exp(−t / DECAY). ACCENT does not scale it. 0 V as soon as the kick stops sounding (below 10 mV).
-    zh: 振幅包絡，10 V × exp(−t / DECAY)。不乘 ACCENT。kick 停止發聲時（低於 10 mV）即為 0 V。
-    ja: 振幅エンベロープ、10 V × exp(−t / DECAY)。ACCENTは掛からない。キックの発音が止まると（10 mV未満）すぐ0 V。
+    en: Volume envelope output, 10 V falling to 0 V. Length set by DECAY.
+    zh: 音量 Envelope 輸出，從 10 V 降到 0 V，長度由 DECAY 決定。
+    ja: 音量エンベロープ出力、10 Vから0 Vへ下がる。長さはDECAYで決まる。
 - name: Duck (10 V - amp envelope)
   type: output
   desc:
-    en: 10 V minus the amp envelope. 10 V at rest, 0 V at the trigger, rising back to 10 V with DECAY. Patch to a VCA CV input for sidechain ducking.
-    zh: 10 V 減去振幅包絡。靜止時 10 V，Trigger 瞬間 0 V，依 DECAY 回升到 10 V。接 VCA 的 CV 輸入做旁鏈閃避。
-    ja: 10 Vから振幅エンベロープを引いた値。静止時10 V、トリガー時0 V、DECAYに従い10 Vへ戻る。VCAのCV入力に接続してサイドチェイン・ダッキングに使う。
+    en: Sidechain output. Drops to 0 V on each kick, then rises back to 10 V over DECAY. Patch it to a VCA CV input to duck another sound.
+    zh: 旁鏈用的輸出。每次 Kick 時降到 0 V，再依 DECAY 回到 10 V。接到 VCA 的 CV 輸入，讓其他聲音在 Kick 時變小聲。
+    ja: サイドチェイン用の出力。キックごとに0 Vへ下がり、DECAYに従って10 Vへ戻る。VCAのCV入力につなぐと、キックの間ほかの音が小さくなる。

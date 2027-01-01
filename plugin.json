@@ -81,7 +81,7 @@
     {
       "slug": "U8",
       "name": "U8",
-      "description": "4HP channel processor with gain/saturation, duck control and mute",
+      "description": "4HP channel processor with gain, duck control, mute and solo",
       "tags": ["Mixer", "Utility", "Compressor"]
     },
     {

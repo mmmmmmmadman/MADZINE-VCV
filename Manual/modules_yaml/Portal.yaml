@@ -167,13 +167,13 @@ manual_html_raw:
 
     <li>Processing: 32-bit floating point</li>
 
-    <li><b>Crossfader</b>: DJ-style crossfader between Deck A and Deck B. 0%=full A, 100%=full B. CV modulated via Crossfader CV input.</li>
+    <li><b>Crossfader</b>: DJ-style crossfader between Deck A and Deck B. 0%=full A, 100%=full B, default 50%. CV modulated via Crossfader CV input.</li>
 
-    <li><b>Cue A/B</b>: Cue routing switch. Selects which deck (A or B) is sent to the Cue output for monitoring.</li>
+    <li><b>Cue A/B</b>: Cue routing switch. Selects which deck (A or B) is sent to the Cue output for monitoring. Default A.</li>
 
-    <li><b>Deck A (16ch poly)</b>: 16-channel polyphonic input for Deck A. Channels are decoded into individual track signals.</li>
+    <li><b>Deck A (16ch poly)</b>: 16-channel polyphonic input for Deck A, from a UniRhythm POLY output. Timeline 1-4, Foundation 5-8, Groove 9-12, Lead 13-16; each role is Audio, Gate, Pitch, Vel/Env.</li>
 
-    <li><b>Deck B (16ch poly)</b>: 16-channel polyphonic input for Deck B. Channels are decoded into individual track signals.</li>
+    <li><b>Deck B (16ch poly)</b>: 16-channel polyphonic input for Deck B, from a UniRhythm POLY output. Timeline 1-4, Foundation 5-8, Groove 9-12, Lead 13-16; each role is Audio, Gate, Pitch, Vel/Env.</li>
 
     <li><b>Crossfader CV</b>: CV input for crossfader position modulation (&plusmn;10V, coefficient 0.1, adds offset to crossfader position).</li>
 
@@ -323,13 +323,13 @@ manual_html_raw:
 
     <li>處理: 32 位元浮點</li>
 
-    <li><b>Crossfader</b>: DJ 風格交叉混合器，Deck A 與 Deck B 之間。0%=完全 A，100%=完全 B。可透過 Crossfader CV 輸入進行 CV 調變。</li>
+    <li><b>Crossfader</b>: DJ 風格交叉混合器，Deck A 與 Deck B 之間。0%=完全 A，100%=完全 B，預設 50%。可透過 Crossfader CV 輸入進行 CV 調變。</li>
 
-    <li><b>Cue A/B</b>: Cue 路由切換。選擇將哪個 Deck（A 或 B）送至 Cue 輸出以供監聽。</li>
+    <li><b>Cue A/B</b>: Cue 路由切換。選擇將哪個 Deck（A 或 B）送至 Cue 輸出以供監聽。預設 A。</li>
 
-    <li><b>Deck A (16ch poly)</b>: Deck A 的 16 聲道 Polyphonic 輸入。各聲道解碼為獨立的軌道訊號。</li>
+    <li><b>Deck A (16ch poly)</b>: Deck A 的 16 聲道 Polyphonic 輸入，接 UniRhythm 的 POLY 輸出。Timeline 1-4、Foundation 5-8、Groove 9-12、Lead 13-16，每個角色依序為 Audio、Gate、Pitch、Vel/Env。</li>
 
-    <li><b>Deck B (16ch poly)</b>: Deck B 的 16 聲道 Polyphonic 輸入。各聲道解碼為獨立的軌道訊號。</li>
+    <li><b>Deck B (16ch poly)</b>: Deck B 的 16 聲道 Polyphonic 輸入，接 UniRhythm 的 POLY 輸出。Timeline 1-4、Foundation 5-8、Groove 9-12、Lead 13-16，每個角色依序為 Audio、Gate、Pitch、Vel/Env。</li>
 
     <li><b>Crossfader CV</b>: Crossfader 位置調變的 CV 輸入（&plusmn;10V，係數 0.1，加至 Crossfader 位置偏移）。</li>
 
@@ -479,13 +479,13 @@ manual_html_raw:
 
     <li>処理: 32ビット浮動小数点</li>
 
-    <li><b>Crossfader</b>: DJスタイルのクロスフェーダー。Deck AとDeck Bの間を制御。0%=完全A、100%=完全B。Crossfader CV入力でCV変調可能。</li>
+    <li><b>Crossfader</b>: DJスタイルのクロスフェーダー。Deck AとDeck Bの間を制御。0%=完全A、100%=完全B、デフォルト 50%。Crossfader CV入力でCV変調可能。</li>
 
-    <li><b>Cue A/B</b>: キュールーティングスイッチ。モニタリング用にどのデッキ（AまたはB）をキュー出力に送るかを選択。</li>
+    <li><b>Cue A/B</b>: キュールーティングスイッチ。モニタリング用にどのデッキ（AまたはB）をキュー出力に送るかを選択。デフォルト A。</li>
 
-    <li><b>Deck A (16ch poly)</b>: Deck Aの16チャンネルポリフォニック入力。チャンネルは個別のトラック信号にデコードされます。</li>
+    <li><b>Deck A (16ch poly)</b>: Deck Aの16チャンネルポリフォニック入力。UniRhythm の POLY 出力をつなぎます。Timeline 1-4、Foundation 5-8、Groove 9-12、Lead 13-16、各ロールは Audio、Gate、Pitch、Vel/Env の順。</li>
 
-    <li><b>Deck B (16ch poly)</b>: Deck Bの16チャンネルポリフォニック入力。チャンネルは個別のトラック信号にデコードされます。</li>
+    <li><b>Deck B (16ch poly)</b>: Deck Bの16チャンネルポリフォニック入力。UniRhythm の POLY 出力をつなぎます。Timeline 1-4、Foundation 5-8、Groove 9-12、Lead 13-16、各ロールは Audio、Gate、Pitch、Vel/Env の順。</li>
 
     <li><b>Crossfader CV</b>: クロスフェーダー位置変調用CV入力（&plusmn;10V、係数0.1、クロスフェーダー位置にオフセットを加算）。</li>
 
@@ -502,15 +502,15 @@ controls:
 - name: Crossfader
   type: param
   desc:
-    en: DJ-style crossfader between Deck A and Deck B. 0%=full A, 100%=full B. CV modulated via Crossfader CV input.
-    zh: DJ 風格交叉混合器，Deck A 與 Deck B 之間。0%=完全 A，100%=完全 B。可透過 Crossfader CV 輸入進行 CV 調變。
-    ja: DJスタイルのクロスフェーダー。Deck AとDeck Bの間を制御。0%=完全A、100%=完全B。Crossfader CV入力でCV変調可能。
+    en: DJ-style crossfader between Deck A and Deck B. 0%=full A, 100%=full B, default 50%. CV modulated via Crossfader CV input.
+    zh: DJ 風格交叉混合器，Deck A 與 Deck B 之間。0%=完全 A，100%=完全 B，預設 50%。可透過 Crossfader CV 輸入進行 CV 調變。
+    ja: DJスタイルのクロスフェーダー。Deck AとDeck Bの間を制御。0%=完全A、100%=完全B、デフォルト 50%。Crossfader CV入力でCV変調可能。
 - name: Cue A/B
   type: param
   desc:
-    en: Cue routing switch. Selects which deck (A or B) is sent to the Cue output for monitoring.
-    zh: Cue 路由切換。選擇將哪個 Deck（A 或 B）送至 Cue 輸出以供監聽。
-    ja: キュールーティングスイッチ。モニタリング用にどのデッキ（AまたはB）をキュー出力に送るかを選択。
+    en: Cue routing switch. Selects which deck (A or B) is sent to the Cue output for monitoring. Default A.
+    zh: Cue 路由切換。選擇將哪個 Deck（A 或 B）送至 Cue 輸出以供監聽。預設 A。
+    ja: キュールーティングスイッチ。モニタリング用にどのデッキ（AまたはB）をキュー出力に送るかを選択。デフォルト A。
 - name: Isolator Low
   type: param
   desc:
@@ -532,27 +532,27 @@ controls:
 - name: Master Drive
   type: param
   desc:
-    en: Master tube Drive amount with asymmetric saturation and auto makeup gain. Range 0% to 100%, default 0%.
-    zh: Master Tube Drive 量，非對稱 Saturation 並自動補償增益，範圍 0% 至 100%，預設 0%。
-    ja: マスターチューブ Drive 量、非対称サチュレーションと自動メイクアップゲイン付き。範囲 0% から 100%、デフォルト 0%。
+    en: Master tube Drive amount with asymmetric saturation. Output level is lowered as Drive goes up, to 2/3 at 100%. Range 0% to 100%, default 0%.
+    zh: Master Tube Drive 量，非對稱 Saturation，Drive 越大輸出音量降得越多（100% 時為 2/3），範圍 0% 至 100%，預設 0%。
+    ja: マスターチューブ Drive 量、非対称サチュレーション付き。上げるほど出力レベルが下がり、100% で 2/3。範囲 0% から 100%、デフォルト 0%。
 - name: Deck A (16ch poly)
   type: input
   desc:
-    en: 16-channel polyphonic input for Deck A. Channels are decoded into individual track signals.
-    zh: Deck A 的 16 聲道 Polyphonic 輸入。各聲道解碼為獨立的軌道訊號。
-    ja: Deck Aの16チャンネルポリフォニック入力。チャンネルは個別のトラック信号にデコードされます。
+    en: 16-channel polyphonic input for Deck A, from a UniRhythm POLY output. Timeline 1-4, Foundation 5-8, Groove 9-12, Lead 13-16; each role is Audio, Gate, Pitch, Vel/Env.
+    zh: Deck A 的 16 聲道 Polyphonic 輸入，接 UniRhythm 的 POLY 輸出。Timeline 1-4、Foundation 5-8、Groove 9-12、Lead 13-16，每個角色依序為 Audio、Gate、Pitch、Vel/Env。
+    ja: Deck Aの16チャンネルポリフォニック入力。UniRhythm の POLY 出力をつなぎます。Timeline 1-4、Foundation 5-8、Groove 9-12、Lead 13-16、各ロールは Audio、Gate、Pitch、Vel/Env の順。
 - name: Deck B (16ch poly)
   type: input
   desc:
-    en: 16-channel polyphonic input for Deck B. Channels are decoded into individual track signals.
-    zh: Deck B 的 16 聲道 Polyphonic 輸入。各聲道解碼為獨立的軌道訊號。
-    ja: Deck Bの16チャンネルポリフォニック入力。チャンネルは個別のトラック信号にデコードされます。
+    en: 16-channel polyphonic input for Deck B, from a UniRhythm POLY output. Timeline 1-4, Foundation 5-8, Groove 9-12, Lead 13-16; each role is Audio, Gate, Pitch, Vel/Env.
+    zh: Deck B 的 16 聲道 Polyphonic 輸入，接 UniRhythm 的 POLY 輸出。Timeline 1-4、Foundation 5-8、Groove 9-12、Lead 13-16，每個角色依序為 Audio、Gate、Pitch、Vel/Env。
+    ja: Deck Bの16チャンネルポリフォニック入力。UniRhythm の POLY 出力をつなぎます。Timeline 1-4、Foundation 5-8、Groove 9-12、Lead 13-16、各ロールは Audio、Gate、Pitch、Vel/Env の順。
 - name: Crossfader CV
   type: input
   desc:
-    en: CV input for crossfader position modulation (±10V, coefficient 0.1, adds offset to crossfader position).
-    zh: Crossfader 位置調變的 CV 輸入（±10V，係數 0.1，加至 Crossfader 位置偏移）。
-    ja: クロスフェーダー位置変調用CV入力（±10V、係数0.1、クロスフェーダー位置にオフセットを加算）。
+    en: CV input for crossfader position modulation (1V = 10%, added to the crossfader position, result limited to 0-100%).
+    zh: Crossfader 位置調變的 CV 輸入（1V = 10%，加到 Crossfader 位置上，結果限制在 0-100%）。
+    ja: クロスフェーダー位置変調用CV入力（1V = 10%、クロスフェーダー位置に加算、結果は 0〜100% に制限）。
 - name: Timeline Gate
   type: output
   desc:
@@ -580,27 +580,27 @@ controls:
 - name: Timeline Pitch
   type: output
   desc:
-    en: Timeline role Pitch CV output (1V/Oct), crossfaded between Deck A and Deck B via Crossfader position.
-    zh: Timeline 角色 Pitch CV 輸出（1V/Oct），依 Crossfader 位置於 Deck A 與 Deck B 間 Crossfade。
-    ja: Timeline ロールの Pitch CV 出力（1V/Oct）、Crossfader 位置に応じて Deck A と Deck B 間でクロスフェード。
+    en: Timeline role Pitch CV output (1V/Oct), crossfaded between Deck A and Deck B via Crossfader position. Between the ends it is the weighted sum of both pitch voltages.
+    zh: Timeline 角色 Pitch CV 輸出（1V/Oct），依 Crossfader 位置於 Deck A 與 Deck B 間 Crossfade。不在兩端時為兩個音高電壓的加權和。
+    ja: Timeline ロールの Pitch CV 出力（1V/Oct）、Crossfader 位置に応じて Deck A と Deck B 間でクロスフェード。両端以外では 2 つのピッチ電圧の加重和になります。
 - name: Foundation Pitch
   type: output
   desc:
-    en: Foundation role Pitch CV output (1V/Oct), crossfaded between Deck A and Deck B via Crossfader position.
-    zh: Foundation 角色 Pitch CV 輸出（1V/Oct），依 Crossfader 位置於 Deck A 與 Deck B 間 Crossfade。
-    ja: Foundation ロールの Pitch CV 出力（1V/Oct）、Crossfader 位置に応じて Deck A と Deck B 間でクロスフェード。
+    en: Foundation role Pitch CV output (1V/Oct), crossfaded between Deck A and Deck B via Crossfader position. Between the ends it is the weighted sum of both pitch voltages.
+    zh: Foundation 角色 Pitch CV 輸出（1V/Oct），依 Crossfader 位置於 Deck A 與 Deck B 間 Crossfade。不在兩端時為兩個音高電壓的加權和。
+    ja: Foundation ロールの Pitch CV 出力（1V/Oct）、Crossfader 位置に応じて Deck A と Deck B 間でクロスフェード。両端以外では 2 つのピッチ電圧の加重和になります。
 - name: Groove Pitch
   type: output
   desc:
-    en: Groove role Pitch CV output (1V/Oct), crossfaded between Deck A and Deck B via Crossfader position.
-    zh: Groove 角色 Pitch CV 輸出（1V/Oct），依 Crossfader 位置於 Deck A 與 Deck B 間 Crossfade。
-    ja: Groove ロールの Pitch CV 出力（1V/Oct）、Crossfader 位置に応じて Deck A と Deck B 間でクロスフェード。
+    en: Groove role Pitch CV output (1V/Oct), crossfaded between Deck A and Deck B via Crossfader position. Between the ends it is the weighted sum of both pitch voltages.
+    zh: Groove 角色 Pitch CV 輸出（1V/Oct），依 Crossfader 位置於 Deck A 與 Deck B 間 Crossfade。不在兩端時為兩個音高電壓的加權和。
+    ja: Groove ロールの Pitch CV 出力（1V/Oct）、Crossfader 位置に応じて Deck A と Deck B 間でクロスフェード。両端以外では 2 つのピッチ電圧の加重和になります。
 - name: Lead Pitch
   type: output
   desc:
-    en: Lead role Pitch CV output (1V/Oct), crossfaded between Deck A and Deck B via Crossfader position.
-    zh: Lead 角色 Pitch CV 輸出（1V/Oct），依 Crossfader 位置於 Deck A 與 Deck B 間 Crossfade。
-    ja: Lead ロールの Pitch CV 出力（1V/Oct）、Crossfader 位置に応じて Deck A と Deck B 間でクロスフェード。
+    en: Lead role Pitch CV output (1V/Oct), crossfaded between Deck A and Deck B via Crossfader position. Between the ends it is the weighted sum of both pitch voltages.
+    zh: Lead 角色 Pitch CV 輸出（1V/Oct），依 Crossfader 位置於 Deck A 與 Deck B 間 Crossfade。不在兩端時為兩個音高電壓的加權和。
+    ja: Lead ロールの Pitch CV 出力（1V/Oct）、Crossfader 位置に応じて Deck A と Deck B 間でクロスフェード。両端以外では 2 つのピッチ電圧の加重和になります。
 - name: Timeline VelEnv
   type: output
   desc:

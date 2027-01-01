@@ -202,6 +202,11 @@ struct ManualDisplay : TransparentWidget {
     std::string lastBody;
     std::vector<TextSegment> cachedSegments;
 
+    // Largest size that fits, kept until the text or the chosen size changes
+    std::string fittedText;
+    float fittedFrom = 0.f;
+    float fittedSize = 0.f;
+
     ManualDisplay() {
         box.size = Vec(12 * RACK_GRID_WIDTH - 10, 325);
     }
@@ -247,12 +252,45 @@ struct ManualDisplay : TransparentWidget {
         }
     }
 
+    // Draws at the chosen font size, or at the largest smaller size where the whole text fits the display
     void drawContent(const DrawArgs& args, std::shared_ptr<window::Font> font,
                      float pad, float maxW, float bodySize,
                      const std::string& title,
                      const std::string& target,
                      const std::string& targetType,
                      const std::string& body) {
+        std::string text = title + "\n" + target + "\n" + body;
+        if (text != fittedText || bodySize != fittedFrom) {
+            fittedText = text;
+            fittedFrom = bodySize;
+            fittedSize = bodySize;
+            while (fittedSize > Manual::FONT_SIZE_MIN &&
+                   !layoutContent(args, font, pad, maxW, fittedSize, title, target, targetType, body, false))
+                fittedSize -= 1.f;
+        }
+        layoutContent(args, font, pad, maxW, fittedSize, title, target, targetType, body, true);
+    }
+
+    // Bytes of the word that fit on one line. A word wider than the line is split, after - or / if it has one there
+    static size_t fitWord(NVGcontext* vg, const std::string& word, float maxW) {
+        if (nvgTextBounds(vg, 0, 0, word.c_str(), NULL, NULL) <= maxW) return word.size();
+        size_t end = 0, split = 0, next = 0;
+        while (next < word.size()) {
+            decodeUTF8(word, next);
+            if (end > 0 && nvgTextBounds(vg, 0, 0, word.c_str(), word.c_str() + next, NULL) > maxW) break;
+            end = next;
+            if (word[end - 1] == '-' || word[end - 1] == '/') split = end;
+        }
+        return split > 0 ? split : end;
+    }
+
+    // Returns whether the text fits; draws it only if paint is set
+    bool layoutContent(const DrawArgs& args, std::shared_ptr<window::Font> font,
+                       float pad, float maxW, float bodySize,
+                       const std::string& title,
+                       const std::string& target,
+                       const std::string& targetType,
+                       const std::string& body, bool paint) {
         float y = pad;
 
         nvgFontFaceId(args.vg, font->handle);
@@ -261,9 +299,12 @@ struct ManualDisplay : TransparentWidget {
         // Module name (scaled: bodySize * 1.3)
         float titleSize = bodySize * 1.3f;
         nvgFontSize(args.vg, titleSize);
+        // The title is one line: a long name gets a smaller title, not smaller body text
+        float titleW = nvgTextBounds(args.vg, 0, 0, title.c_str(), NULL, NULL);
+        if (titleW > maxW) nvgFontSize(args.vg, titleSize * maxW / titleW);
         nvgFillColor(args.vg, nvgRGB(255, 200, 0));
         // Bold via stroke
-        nvgText(args.vg, pad, y, title.c_str(), NULL);
+        if (paint) nvgText(args.vg, pad, y, title.c_str(), NULL);
         nvgStrokeColor(args.vg, nvgRGB(255, 200, 0));
         nvgStrokeWidth(args.vg, 0.3f);
         y += titleSize * 1.3f;
@@ -277,7 +318,7 @@ struct ManualDisplay : TransparentWidget {
                 nvgFillColor(args.vg, nvgRGB(255, 133, 133));
             else
                 nvgFillColor(args.vg, nvgRGB(255, 255, 255));
-            nvgTextBox(args.vg, pad, y, maxW, target.c_str(), NULL);
+            if (paint) nvgTextBox(args.vg, pad, y, maxW, target.c_str(), NULL);
             // Calculate actual height of wrapped target text
             NVGtextRow rows[8];
             int nrows = nvgTextBreakLines(args.vg, target.c_str(), NULL, maxW, rows, 8);
@@ -290,7 +331,7 @@ struct ManualDisplay : TransparentWidget {
         nvgLineTo(args.vg, pad + maxW, y);
         nvgStrokeColor(args.vg, nvgRGBA(255, 255, 255, 50));
         nvgStrokeWidth(args.vg, 0.5f);
-        nvgStroke(args.vg);
+        if (paint) nvgStroke(args.vg);
         y += 5;
 
         // Body text with {s}...{/s} mixed font support
@@ -336,7 +377,7 @@ struct ManualDisplay : TransparentWidget {
                         cursorX = pad;
                         cursorY += lineHeight;
                     }
-                    nvgText(args.vg, cursorX, cursorY, ch.c_str(), NULL);
+                    if (paint) nvgText(args.vg, cursorX, cursorY, ch.c_str(), NULL);
                     cursorX += chW;
                     pos = peekPos;
                     continue;
@@ -352,6 +393,8 @@ struct ManualDisplay : TransparentWidget {
                     pos = checkPos;
                 }
                 std::string word = text.substr(wordStart, pos - wordStart);
+                pos = wordStart + fitWord(args.vg, word, maxW);
+                word = text.substr(wordStart, pos - wordStart);
 
                 if (!word.empty()) {
                     float bounds[4];
@@ -364,7 +407,7 @@ struct ManualDisplay : TransparentWidget {
                         cursorY += lineHeight;
                     }
 
-                    nvgText(args.vg, cursorX, cursorY, word.c_str(), NULL);
+                    if (paint) nvgText(args.vg, cursorX, cursorY, word.c_str(), NULL);
                     cursorX += wordW;
                 }
 
@@ -378,6 +421,8 @@ struct ManualDisplay : TransparentWidget {
                 }
             }
         }
+        // 1.2 = height of a line of text without the spacing to the next one
+        return cursorY + bodySize * 1.2f <= box.size.y;
     }
 };
 
@@ -606,7 +651,10 @@ struct ManualWidget : ModuleWidget {
         }
 
         // Check ModuleWidget (hovering panel background)
-        if (auto* mw = hovered->getAncestorOfType<app::ModuleWidget>()) {
+        // On an empty spot the hovered widget is the ModuleWidget itself, and getAncestorOfType() only looks at parents
+        auto* mw = dynamic_cast<app::ModuleWidget*>(hovered);
+        if (!mw) mw = hovered->getAncestorOfType<app::ModuleWidget>();
+        if (mw) {
             if (mw->model && mw->model->plugin && mw->model->plugin->brand == "MADZINE") {
                 std::string slug = mw->model->slug;
                 if (slug == "Manual") return;

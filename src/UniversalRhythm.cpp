@@ -626,7 +626,14 @@ struct UniversalRhythm : Module {
     // regenerates every role from the restored parameters on the next process().
     bool loadRegenPending = false;
     float lastVariation = -1.0f;
-    float lastRoleFreqs[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+    // FREQ amount (octaves) applied to each voice; index 8 = GROOVE voice 3
+    float voiceFreqAmounts[9] = {0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
+    // Roles with a FREQ / DECAY CV: the sound is updated every kSynthCvInterval samples and a
+    // voice that is still ringing moves at most kSynthCvMaxStep octaves per update (the noise
+    // band-pass overshoots, or diverges, when its frequency jumps). A hit takes the exact value.
+    static constexpr int kSynthCvInterval = 16;
+    static constexpr float kSynthCvMaxStep = 0.1f;
+    int synthCvCounter = 0;
     float lastRoleDecays[4] = {1.0f, 1.0f, 1.0f, 1.0f};
     float lastSwing = 0.5f;
 
@@ -914,52 +921,103 @@ struct UniversalRhythm : Module {
         player.reset();
     }
 
-    // Apply per-role FREQ and DECAY to voices (with CV modulation)
-    void applySynthModifiers() {
-        for (int role = 0; role < 4; role++) {
-            int baseParam = role * 5;
-            float freqAmount = params[TIMELINE_FREQ_PARAM + baseParam].getValue();  // -1 to +1 octave
-            float decayMult = params[TIMELINE_DECAY_PARAM + baseParam].getValue();  // 0.2 to 2.0
+    // Per-role FREQ / DECAY including CV: the only place these values are calculated for the
+    // drum sound (used by the change check and by every update).
+    void readRoleModifiers(int role, float& freqAmount, float& decayMult) {
+        int baseParam = role * 5;
+        freqAmount = params[TIMELINE_FREQ_PARAM + baseParam].getValue();  // -1 to +1 octave
+        decayMult = params[TIMELINE_DECAY_PARAM + baseParam].getValue();  // 0.2 to 2.0
 
-            // Apply CV modulation
-            if (inputs[TIMELINE_FREQ_CV_INPUT + role * 4].isConnected()) {
-                freqAmount += inputs[TIMELINE_FREQ_CV_INPUT + role * 4].getVoltage() * 0.2f;  // ±1V = ±0.2 octave
-                freqAmount = clamp(freqAmount, -1.0f, 1.0f);
-            }
-            if (inputs[TIMELINE_DECAY_CV_INPUT + role * 4].isConnected()) {
-                decayMult += inputs[TIMELINE_DECAY_CV_INPUT + role * 4].getVoltage() * 0.18f;  // ±1V = ±0.18
-                decayMult = clamp(decayMult, 0.2f, 2.0f);
-            }
+        // Apply CV modulation
+        if (inputs[TIMELINE_FREQ_CV_INPUT + role * 4].isConnected()) {
+            freqAmount += inputs[TIMELINE_FREQ_CV_INPUT + role * 4].getVoltage() * 0.2f;  // ±1V = ±0.2 octave
+            freqAmount = clamp(freqAmount, -1.0f, 1.0f);
+        }
+        if (inputs[TIMELINE_DECAY_CV_INPUT + role * 4].isConnected()) {
+            decayMult += inputs[TIMELINE_DECAY_CV_INPUT + role * 4].getVoltage() * 0.18f;  // ±1V = ±0.18
+            decayMult = clamp(decayMult, 0.2f, 2.0f);
+        }
+    }
 
-            // Calculate frequency multiplier
-            float freqMult = std::pow(2.0f, freqAmount);
+    bool roleHasSynthCv(int role) {
+        return inputs[TIMELINE_FREQ_CV_INPUT + role * 4].isConnected()
+            || inputs[TIMELINE_DECAY_CV_INPUT + role * 4].isConnected();
+    }
 
-            int voiceBase = role * 2;
-            for (int v = 0; v < 2; v++) {
-                int voiceIdx = voiceBase + v;
-                if (cachedFreqs[voiceIdx] > 0) {
-                    float newFreq = cachedFreqs[voiceIdx] * freqMult;
-                    float newDecay = cachedDecays[voiceIdx] * decayMult;
-                    currentFreqs[voiceIdx] = newFreq;  // Store for Pitch CV output
-                    // audio side: the style whose sound is applied (lastStyles is worker data)
-                    int styleIndex = (soundStyles[role] >= 0)
-                        ? urvcv::ur_style_internal_index(soundStyles[role]) : -1;
-                    if (styleIndex >= 0 && styleIndex <= 9) {
-                        const worldrhythm::ExtendedStylePreset& preset = worldrhythm::EXTENDED_PRESETS[styleIndex];
-                        drumSynth.setVoiceParams(voiceIdx, preset.voices[voiceIdx].mode, newFreq, newDecay,
-                                                 cachedSweeps[voiceIdx], cachedBends[voiceIdx]);
-                    }
-                }
-            }
+    // Voices of a role: role * 2, role * 2 + 1, and 8 (GROOVE voice 3) for GROOVE.
+    static int roleVoiceCount(int role) { return role == 2 ? 3 : 2; }
+    static int roleVoiceIndex(int role, int v) { return v == 2 ? 8 : role * 2 + v; }
+
+    // True when a voice is off the given FREQ / DECAY by more than the 0.01 threshold.
+    bool roleModifiersChanged(int role, float freqAmount, float decayMult) {
+        if (std::abs(decayMult - lastRoleDecays[role]) > 0.01f) return true;
+        for (int v = 0; v < roleVoiceCount(role); v++) {
+            if (std::abs(freqAmount - voiceFreqAmounts[roleVoiceIndex(role, v)]) > 0.01f) return true;
+        }
+        return false;
+    }
+
+    // Set FREQ / DECAY of one voice. Parameters only: no trigger, phase and envelope go on.
+    void applyVoiceModifiers(int voiceIdx, float freqAmount, float decayMult) {
+        voiceFreqAmounts[voiceIdx] = freqAmount;
+        float freqMult = std::pow(2.0f, freqAmount);
+        if (voiceIdx == 8) {
             // GROOVE voice 3 follows the GROOVE FREQ / DECAY like voices 1-2.
-            if (role == 2 && grooveVoice3BaseFreq > 0.0f) {
+            if (grooveVoice3BaseFreq > 0.0f) {
                 grooveVoice3Synth.setFreq(grooveVoice3BaseFreq * freqMult);
                 grooveVoice3Synth.setDecay(grooveVoice3BaseDecay * decayMult);
             }
+            return;
+        }
+        if (cachedFreqs[voiceIdx] > 0) {
+            int role = voiceIdx / 2;
+            float newFreq = cachedFreqs[voiceIdx] * freqMult;
+            float newDecay = cachedDecays[voiceIdx] * decayMult;
+            currentFreqs[voiceIdx] = newFreq;  // Store for Pitch CV output
+            // audio side: the style whose sound is applied (lastStyles is worker data)
+            int styleIndex = (soundStyles[role] >= 0)
+                ? urvcv::ur_style_internal_index(soundStyles[role]) : -1;
+            if (styleIndex >= 0 && styleIndex <= 9) {
+                const worldrhythm::ExtendedStylePreset& preset = worldrhythm::EXTENDED_PRESETS[styleIndex];
+                drumSynth.setVoiceParams(voiceIdx, preset.voices[voiceIdx].mode, newFreq, newDecay,
+                                         cachedSweeps[voiceIdx], cachedBends[voiceIdx]);
+            }
+        }
+    }
 
-            lastRoleFreqs[role] = freqAmount;
+    // Apply per-role FREQ and DECAY to every voice. Roles with a CV keep the FREQ they are at;
+    // updateRoleFromCv moves them.
+    void applySynthModifiers() {
+        for (int role = 0; role < 4; role++) {
+            float freqAmount, decayMult;
+            readRoleModifiers(role, freqAmount, decayMult);
+            const bool hasCv = roleHasSynthCv(role);
+            for (int v = 0; v < roleVoiceCount(role); v++) {
+                int voiceIdx = roleVoiceIndex(role, v);
+                applyVoiceModifiers(voiceIdx, hasCv ? voiceFreqAmounts[voiceIdx] : freqAmount, decayMult);
+            }
             lastRoleDecays[role] = decayMult;
         }
+    }
+
+    // Role with a FREQ / DECAY CV, every kSynthCvInterval samples: step towards the value.
+    void updateRoleFromCv(int role, float freqAmount, float decayMult) {
+        for (int v = 0; v < roleVoiceCount(role); v++) {
+            int voiceIdx = roleVoiceIndex(role, v);
+            float step = clamp(freqAmount - voiceFreqAmounts[voiceIdx], -kSynthCvMaxStep, kSynthCvMaxStep);
+            applyVoiceModifiers(voiceIdx, voiceFreqAmounts[voiceIdx] + step, decayMult);
+        }
+        lastRoleDecays[role] = decayMult;
+    }
+
+    // Right before a hit: the voice takes the exact CV value (the trigger restarts phase,
+    // filter and envelope, and latches the decay).
+    void syncVoiceToCv(int voiceIdx) {
+        int role = (voiceIdx == 8) ? 2 : voiceIdx / 2;
+        if (!roleHasSynthCv(role)) return;
+        float freqAmount, decayMult;
+        readRoleModifiers(role, freqAmount, decayMult);
+        applyVoiceModifiers(voiceIdx, freqAmount, decayMult);
     }
 
     // ------------------------------------------------------------------
@@ -1164,6 +1222,7 @@ struct UniversalRhythm : Module {
     // One hit (replaces the old articulation trigger: no flam / drag / ruff / buzz).
     void fireVoice(int voice, float velocity, bool accent, float decayMult, float sampleRate) {
         if (voice < 0 || voice >= 8) return;
+        syncVoiceToCv(voice);
         drumSynth.triggerVoice(voice, velocity);
         gatePulses[voice].trigger(0.001f);
         if (accent) accentPulses[voice].trigger(0.001f);
@@ -1217,12 +1276,20 @@ struct UniversalRhythm : Module {
 
         // Check per-role FREQ/DECAY changes (don't need full regen, just synth update)
         bool synthUpdateNeeded = false;
+        bool synthCvTick = false;
+        if (++synthCvCounter >= kSynthCvInterval) {
+            synthCvCounter = 0;
+            synthCvTick = true;
+        }
         for (int r = 0; r < 4; r++) {
-            int baseParam = r * 5;
-            float roleFreq = params[TIMELINE_FREQ_PARAM + baseParam].getValue();
-            float roleDecay = params[TIMELINE_DECAY_PARAM + baseParam].getValue();
-            if (std::abs(roleFreq - lastRoleFreqs[r]) > 0.01f ||
-                std::abs(roleDecay - lastRoleDecays[r]) > 0.01f) {
+            const bool hasCv = roleHasSynthCv(r);
+            if (hasCv && !synthCvTick) continue;
+            float roleFreq, roleDecay;
+            readRoleModifiers(r, roleFreq, roleDecay);
+            if (!roleModifiersChanged(r, roleFreq, roleDecay)) continue;
+            if (hasCv) {
+                updateRoleFromCv(r, roleFreq, roleDecay);
+            } else {
                 synthUpdateNeeded = true;
             }
         }
@@ -1381,7 +1448,10 @@ struct UniversalRhythm : Module {
                     if (r == 2) {
                         bool acc3 = false;
                         float vel3 = player.stepHit(urvcv::ur_voice_slot(2, 2), prevKey, key, len, &acc3);
-                        if (vel3 > 0.0f) grooveVoice3Synth.trigger(std::min(vel3, 1.0f));
+                        if (vel3 > 0.0f) {
+                            syncVoiceToCv(8);
+                            grooveVoice3Synth.trigger(std::min(vel3, 1.0f));
+                        }
                     }
                 }
                 currentSteps[r] = q;

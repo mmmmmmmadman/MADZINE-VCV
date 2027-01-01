@@ -176,8 +176,8 @@ manual_html_raw:
     <li>模組寬度: 16HP</li>
     <li><b>Chain Left</b>: 左聲道 Chain 輸入，用於串接多個混音器模組。</li>
     <li><b>Chain Right</b>: 右聲道 Chain 輸入，用於串接多個混音器模組。</li>
-    <li><b>Mix Left</b>: 主立體聲混音左輸出。所有軌道、EQ 與 Chain 輸入的總和。</li>
-    <li><b>Mix Right</b>: 主立體聲混音右輸出。所有軌道、EQ 與 Chain 輸入的總和。</li>
+    <li><b>Mix Left</b>: 主立體聲混音左輸出。所有軌道與 Chain 輸入相加後經 8-band Master EQ，限制在 ±10V。</li>
+    <li><b>Mix Right</b>: 主立體聲混音右輸出。所有軌道與 Chain 輸入相加後經 8-band Master EQ，限制在 ±10V。</li>
     <li><b>Left</b>: 各聲道立體聲音訊輸入（左聲道）。</li>
     <li><b>Right</b>: 各聲道立體聲音訊輸入（右聲道）。</li>
     <li><b>Level</b>: 各聲道音量控制（0-200%，預設 100%）。</li>
@@ -269,8 +269,8 @@ manual_html_raw:
     <li>モジュール幅: 16HP</li>
     <li><b>Chain Left</b>: 複数のミキサーモジュールをデイジーチェーン接続するための左チャンネルチェイン入力。</li>
     <li><b>Chain Right</b>: 複数のミキサーモジュールをデイジーチェーン接続するための右チャンネルチェイン入力。</li>
-    <li><b>Mix Left</b>: メインステレオミックス左出力。全トラック、EQ、チェイン入力の合計。</li>
-    <li><b>Mix Right</b>: メインステレオミックス右出力。全トラック、EQ、チェイン入力の合計。</li>
+    <li><b>Mix Left</b>: メインステレオミックス左出力。全トラックとチェイン入力の合計を 8 バンド Master EQ に通した出力、±10V にクランプ。</li>
+    <li><b>Mix Right</b>: メインステレオミックス右出力。全トラックとチェイン入力の合計を 8 バンド Master EQ に通した出力、±10V にクランプ。</li>
     <li><b>Left</b>: チャンネル別ステレオオーディオ入力（左チャンネル）。</li>
     <li><b>Right</b>: チャンネル別ステレオオーディオ入力（右チャンネル）。</li>
     <li><b>Level</b>: チャンネル別音量コントロール（0-200%、デフォルト100%）。</li>
@@ -309,75 +309,75 @@ controls:
 - name: Track 1 Level
   type: param
   desc:
-    en: Track 1 output level (0-200%, default 100%).
-    zh: 第 1 軌輸出 Level（0-200%，預設 100%）。
-    ja: トラック 1 の出力レベル（0-200%、デフォルト 100%）。
+    en: Track 1 level gain (0-2, default 1 = unity).
+    zh: 第 1 軌 Level 增益（0-2，預設 1 為原音量）。
+    ja: トラック 1 のレベルゲイン（0-2、デフォルト 1 = 原音量）。
 - name: Track 2 Level
   type: param
   desc:
-    en: Track 2 output level (0-200%, default 100%).
-    zh: 第 2 軌輸出 Level（0-200%，預設 100%）。
-    ja: トラック 2 の出力レベル（0-200%、デフォルト 100%）。
+    en: Track 2 level gain (0-2, default 1 = unity).
+    zh: 第 2 軌 Level 增益（0-2，預設 1 為原音量）。
+    ja: トラック 2 のレベルゲイン（0-2、デフォルト 1 = 原音量）。
 - name: Track 3 Level
   type: param
   desc:
-    en: Track 3 output level (0-200%, default 100%).
-    zh: 第 3 軌輸出 Level（0-200%，預設 100%）。
-    ja: トラック 3 の出力レベル（0-200%、デフォルト 100%）。
+    en: Track 3 level gain (0-2, default 1 = unity).
+    zh: 第 3 軌 Level 增益（0-2，預設 1 為原音量）。
+    ja: トラック 3 のレベルゲイン（0-2、デフォルト 1 = 原音量）。
 - name: Track 4 Level
   type: param
   desc:
-    en: Track 4 output level (0-200%, default 100%).
-    zh: 第 4 軌輸出 Level（0-200%，預設 100%）。
-    ja: トラック 4 の出力レベル（0-200%、デフォルト 100%）。
+    en: Track 4 level gain (0-2, default 1 = unity).
+    zh: 第 4 軌 Level 增益（0-2，預設 1 為原音量）。
+    ja: トラック 4 のレベルゲイン（0-2、デフォルト 1 = 原音量）。
 - name: Track 1 Duck
   type: param
   desc:
-    en: Track 1 sidechain Duck depth (0-100%, default 0%).
-    zh: 第 1 軌 Sidechain Duck 深度（0-100%，預設 0%）。
-    ja: トラック 1 のサイドチェイン Duck 深度（0-100%、デフォルト 0%）。
+    en: Track 1 duck amount (0-1, default 0 = off). The Duck input takes audio or a 0-10V envelope through an envelope follower (time constants 5ms attack, 100ms release). Gain reduction = follower level (0-1) x amount x 3, down to silence.
+    zh: 第 1 軌 Ducking 量（0-1，預設 0 為關閉）。Duck 輸入可接音訊或 0-10V Envelope，經 Envelope Follower（時間常數 Attack 5ms、Release 100ms）。衰減量 = Follower 大小（0-1）× Ducking 量 × 3，最多到無聲。
+    ja: トラック 1 のダッキング量（0-1、デフォルト 0 = オフ）。Duck 入力はオーディオまたは 0-10V エンベロープを受け、エンベロープフォロワー（時定数 アタック 5ms、リリース 100ms）を通ります。減衰量 = フォロワーのレベル（0-1）× ダッキング量 × 3、最大で無音。
 - name: Track 2 Duck
   type: param
   desc:
-    en: Track 2 sidechain Duck depth (0-100%, default 0%).
-    zh: 第 2 軌 Sidechain Duck 深度（0-100%，預設 0%）。
-    ja: トラック 2 のサイドチェイン Duck 深度（0-100%、デフォルト 0%）。
+    en: Track 2 duck amount (0-1, default 0 = off). The Duck input takes audio or a 0-10V envelope through an envelope follower (time constants 5ms attack, 100ms release). Gain reduction = follower level (0-1) x amount x 3, down to silence.
+    zh: 第 2 軌 Ducking 量（0-1，預設 0 為關閉）。Duck 輸入可接音訊或 0-10V Envelope，經 Envelope Follower（時間常數 Attack 5ms、Release 100ms）。衰減量 = Follower 大小（0-1）× Ducking 量 × 3，最多到無聲。
+    ja: トラック 2 のダッキング量（0-1、デフォルト 0 = オフ）。Duck 入力はオーディオまたは 0-10V エンベロープを受け、エンベロープフォロワー（時定数 アタック 5ms、リリース 100ms）を通ります。減衰量 = フォロワーのレベル（0-1）× ダッキング量 × 3、最大で無音。
 - name: Track 3 Duck
   type: param
   desc:
-    en: Track 3 sidechain Duck depth (0-100%, default 0%).
-    zh: 第 3 軌 Sidechain Duck 深度（0-100%，預設 0%）。
-    ja: トラック 3 のサイドチェイン Duck 深度（0-100%、デフォルト 0%）。
+    en: Track 3 duck amount (0-1, default 0 = off). The Duck input takes audio or a 0-10V envelope through an envelope follower (time constants 5ms attack, 100ms release). Gain reduction = follower level (0-1) x amount x 3, down to silence.
+    zh: 第 3 軌 Ducking 量（0-1，預設 0 為關閉）。Duck 輸入可接音訊或 0-10V Envelope，經 Envelope Follower（時間常數 Attack 5ms、Release 100ms）。衰減量 = Follower 大小（0-1）× Ducking 量 × 3，最多到無聲。
+    ja: トラック 3 のダッキング量（0-1、デフォルト 0 = オフ）。Duck 入力はオーディオまたは 0-10V エンベロープを受け、エンベロープフォロワー（時定数 アタック 5ms、リリース 100ms）を通ります。減衰量 = フォロワーのレベル（0-1）× ダッキング量 × 3、最大で無音。
 - name: Track 4 Duck
   type: param
   desc:
-    en: Track 4 sidechain Duck depth (0-100%, default 0%).
-    zh: 第 4 軌 Sidechain Duck 深度（0-100%，預設 0%）。
-    ja: トラック 4 のサイドチェイン Duck 深度（0-100%、デフォルト 0%）。
+    en: Track 4 duck amount (0-1, default 0 = off). The Duck input takes audio or a 0-10V envelope through an envelope follower (time constants 5ms attack, 100ms release). Gain reduction = follower level (0-1) x amount x 3, down to silence.
+    zh: 第 4 軌 Ducking 量（0-1，預設 0 為關閉）。Duck 輸入可接音訊或 0-10V Envelope，經 Envelope Follower（時間常數 Attack 5ms、Release 100ms）。衰減量 = Follower 大小（0-1）× Ducking 量 × 3，最多到無聲。
+    ja: トラック 4 のダッキング量（0-1、デフォルト 0 = オフ）。Duck 入力はオーディオまたは 0-10V エンベロープを受け、エンベロープフォロワー（時定数 アタック 5ms、リリース 100ms）を通ります。減衰量 = フォロワーのレベル（0-1）× ダッキング量 × 3、最大で無音。
 - name: Track 1 Mute
   type: param
   desc:
-    en: Track 1 Mute toggle with red LED indicator.
-    zh: 第 1 軌 Mute 切換，紅色 LED 指示。
-    ja: トラック 1 の Mute 切替、赤 LED インジケーター。
+    en: Track 1 Mute toggle. The red LED also lights when another Solo silences the track.
+    zh: 第 1 軌 Mute 切換，紅色 LED 指示；因其他 Solo 被靜音時也會亮。
+    ja: トラック 1 の Mute 切替、赤 LED インジケーター。他の Solo でミュートされているときも点灯。
 - name: Track 2 Mute
   type: param
   desc:
-    en: Track 2 Mute toggle with red LED indicator.
-    zh: 第 2 軌 Mute 切換，紅色 LED 指示。
-    ja: トラック 2 の Mute 切替、赤 LED インジケーター。
+    en: Track 2 Mute toggle. The red LED also lights when another Solo silences the track.
+    zh: 第 2 軌 Mute 切換，紅色 LED 指示；因其他 Solo 被靜音時也會亮。
+    ja: トラック 2 の Mute 切替、赤 LED インジケーター。他の Solo でミュートされているときも点灯。
 - name: Track 3 Mute
   type: param
   desc:
-    en: Track 3 Mute toggle with red LED indicator.
-    zh: 第 3 軌 Mute 切換，紅色 LED 指示。
-    ja: トラック 3 の Mute 切替、赤 LED インジケーター。
+    en: Track 3 Mute toggle. The red LED also lights when another Solo silences the track.
+    zh: 第 3 軌 Mute 切換，紅色 LED 指示；因其他 Solo 被靜音時也會亮。
+    ja: トラック 3 の Mute 切替、赤 LED インジケーター。他の Solo でミュートされているときも点灯。
 - name: Track 4 Mute
   type: param
   desc:
-    en: Track 4 Mute toggle with red LED indicator.
-    zh: 第 4 軌 Mute 切換，紅色 LED 指示。
-    ja: トラック 4 の Mute 切替、赤 LED インジケーター。
+    en: Track 4 Mute toggle. The red LED also lights when another Solo silences the track.
+    zh: 第 4 軌 Mute 切換，紅色 LED 指示；因其他 Solo 被靜音時也會亮。
+    ja: トラック 4 の Mute 切替、赤 LED インジケーター。他の Solo でミュートされているときも点灯。
 - name: Track 1 Solo
   type: param
   desc:
@@ -453,27 +453,27 @@ controls:
 - name: Track 1 Level CV
   type: input
   desc:
-    en: Track 1 Level CV input (+/-10V adds +/-100% to knob, final Level clamped 0-200%).
-    zh: 第 1 軌 Level CV 輸入（±10V 加減 Knob 值 ±100%，最終 Level 限制 0-200%）。
-    ja: トラック 1 の Level CV 入力（±10V でノブ値に ±100% 加算、最終 Level は 0-200% にクランプ）。
+    en: Track 1 Level CV input (+/-10V adds +/-1 to knob, final Level clamped 0-2).
+    zh: 第 1 軌 Level CV 輸入（±10V 加減 Knob 值 ±1，最終 Level 限制 0-2）。
+    ja: トラック 1 の Level CV 入力（±10V でノブ値に ±1 加算、最終 Level は 0-2 にクランプ）。
 - name: Track 2 Level CV
   type: input
   desc:
-    en: Track 2 Level CV input (+/-10V adds +/-100% to knob, final Level clamped 0-200%).
-    zh: 第 2 軌 Level CV 輸入（±10V 加減 Knob 值 ±100%，最終 Level 限制 0-200%）。
-    ja: トラック 2 の Level CV 入力（±10V でノブ値に ±100% 加算、最終 Level は 0-200% にクランプ）。
+    en: Track 2 Level CV input (+/-10V adds +/-1 to knob, final Level clamped 0-2).
+    zh: 第 2 軌 Level CV 輸入（±10V 加減 Knob 值 ±1，最終 Level 限制 0-2）。
+    ja: トラック 2 の Level CV 入力（±10V でノブ値に ±1 加算、最終 Level は 0-2 にクランプ）。
 - name: Track 3 Level CV
   type: input
   desc:
-    en: Track 3 Level CV input (+/-10V adds +/-100% to knob, final Level clamped 0-200%).
-    zh: 第 3 軌 Level CV 輸入（±10V 加減 Knob 值 ±100%，最終 Level 限制 0-200%）。
-    ja: トラック 3 の Level CV 入力（±10V でノブ値に ±100% 加算、最終 Level は 0-200% にクランプ）。
+    en: Track 3 Level CV input (+/-10V adds +/-1 to knob, final Level clamped 0-2).
+    zh: 第 3 軌 Level CV 輸入（±10V 加減 Knob 值 ±1，最終 Level 限制 0-2）。
+    ja: トラック 3 の Level CV 入力（±10V でノブ値に ±1 加算、最終 Level は 0-2 にクランプ）。
 - name: Track 4 Level CV
   type: input
   desc:
-    en: Track 4 Level CV input (+/-10V adds +/-100% to knob, final Level clamped 0-200%).
-    zh: 第 4 軌 Level CV 輸入（±10V 加減 Knob 值 ±100%，最終 Level 限制 0-200%）。
-    ja: トラック 4 の Level CV 入力（±10V でノブ値に ±100% 加算、最終 Level は 0-200% にクランプ）。
+    en: Track 4 Level CV input (+/-10V adds +/-1 to knob, final Level clamped 0-2).
+    zh: 第 4 軌 Level CV 輸入（±10V 加減 Knob 值 ±1，最終 Level 限制 0-2）。
+    ja: トラック 4 の Level CV 入力（±10V でノブ値に ±1 加算、最終 Level は 0-2 にクランプ）。
 - name: Track 1 Duck
   type: input
   desc:
@@ -561,60 +561,60 @@ controls:
 - name: Mix Left
   type: output
   desc:
-    en: Main stereo Mix Left output. Sum of all tracks, EQ, and Chain input.
-    zh: 主 Stereo Mix 左輸出。所有軌道、EQ 與 Chain 輸入的總和。
-    ja: メインステレオミックス左出力。全トラック、EQ、チェイン入力の合計。
+    en: Main stereo Mix Left output. Sum of all tracks and Chain input through the 8-band Master EQ, clamped at ±10V.
+    zh: 主 Stereo Mix 左輸出。所有軌道與 Chain 輸入相加後經 8-band Master EQ，限制在 ±10V。
+    ja: メインステレオミックス左出力。全トラックとチェイン入力の合計を 8 バンド Master EQ に通した出力、±10V にクランプ。
 - name: Mix Right
   type: output
   desc:
-    en: Main stereo Mix Right output. Sum of all tracks, EQ, and Chain input.
-    zh: 主 Stereo Mix 右輸出。所有軌道、EQ 與 Chain 輸入的總和。
-    ja: メインステレオミックス右出力。全トラック、EQ、チェイン入力の合計。
+    en: Main stereo Mix Right output. Sum of all tracks and Chain input through the 8-band Master EQ, clamped at ±10V.
+    zh: 主 Stereo Mix 右輸出。所有軌道與 Chain 輸入相加後經 8-band Master EQ，限制在 ±10V。
+    ja: メインステレオミックス右出力。全トラックとチェイン入力の合計を 8 バンド Master EQ に通した出力、±10V にクランプ。
 - name: Master EQ 63 Hz
   type: param
   desc:
-    en: Master EQ 63Hz band gain (-12dB to +12dB, default 0dB) applied to final stereo mix.
-    zh: Master EQ 63Hz 頻段 Gain（-12dB 至 +12dB，預設 0dB），套用於最終 Stereo Mix。
-    ja: Master EQ 63Hz バンドゲイン（-12dB〜+12dB、デフォルト 0dB）、最終ステレオミックスに適用。
+    en: Master EQ 63Hz band gain (-12dB to +12dB, default 0dB) applied to final stereo mix. Drag sideways to set several faders in one stroke; double-click for 0dB.
+    zh: Master EQ 63Hz 頻段 Gain（-12dB 至 +12dB，預設 0dB），套用於最終 Stereo Mix。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    ja: Master EQ 63Hz バンドゲイン（-12dB〜+12dB、デフォルト 0dB）、最終ステレオミックスに適用。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。
 - name: Master EQ 125 Hz
   type: param
   desc:
-    en: Master EQ 125Hz band gain (-12dB to +12dB, default 0dB) applied to final stereo mix.
-    zh: Master EQ 125Hz 頻段 Gain（-12dB 至 +12dB，預設 0dB），套用於最終 Stereo Mix。
-    ja: Master EQ 125Hz バンドゲイン（-12dB〜+12dB、デフォルト 0dB）、最終ステレオミックスに適用。
+    en: Master EQ 125Hz band gain (-12dB to +12dB, default 0dB) applied to final stereo mix. Drag sideways to set several faders in one stroke; double-click for 0dB.
+    zh: Master EQ 125Hz 頻段 Gain（-12dB 至 +12dB，預設 0dB），套用於最終 Stereo Mix。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    ja: Master EQ 125Hz バンドゲイン（-12dB〜+12dB、デフォルト 0dB）、最終ステレオミックスに適用。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。
 - name: Master EQ 250 Hz
   type: param
   desc:
-    en: Master EQ 250Hz band gain (-12dB to +12dB, default 0dB) applied to final stereo mix.
-    zh: Master EQ 250Hz 頻段 Gain（-12dB 至 +12dB，預設 0dB），套用於最終 Stereo Mix。
-    ja: Master EQ 250Hz バンドゲイン（-12dB〜+12dB、デフォルト 0dB）、最終ステレオミックスに適用。
+    en: Master EQ 250Hz band gain (-12dB to +12dB, default 0dB) applied to final stereo mix. Drag sideways to set several faders in one stroke; double-click for 0dB.
+    zh: Master EQ 250Hz 頻段 Gain（-12dB 至 +12dB，預設 0dB），套用於最終 Stereo Mix。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    ja: Master EQ 250Hz バンドゲイン（-12dB〜+12dB、デフォルト 0dB）、最終ステレオミックスに適用。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。
 - name: Master EQ 500 Hz
   type: param
   desc:
-    en: Master EQ 500Hz band gain (-12dB to +12dB, default 0dB) applied to final stereo mix.
-    zh: Master EQ 500Hz 頻段 Gain（-12dB 至 +12dB，預設 0dB），套用於最終 Stereo Mix。
-    ja: Master EQ 500Hz バンドゲイン（-12dB〜+12dB、デフォルト 0dB）、最終ステレオミックスに適用。
+    en: Master EQ 500Hz band gain (-12dB to +12dB, default 0dB) applied to final stereo mix. Drag sideways to set several faders in one stroke; double-click for 0dB.
+    zh: Master EQ 500Hz 頻段 Gain（-12dB 至 +12dB，預設 0dB），套用於最終 Stereo Mix。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    ja: Master EQ 500Hz バンドゲイン（-12dB〜+12dB、デフォルト 0dB）、最終ステレオミックスに適用。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。
 - name: Master EQ 1K Hz
   type: param
   desc:
-    en: Master EQ 1kHz band gain (-12dB to +12dB, default 0dB) applied to final stereo mix.
-    zh: Master EQ 1kHz 頻段 Gain（-12dB 至 +12dB，預設 0dB），套用於最終 Stereo Mix。
-    ja: Master EQ 1kHz バンドゲイン（-12dB〜+12dB、デフォルト 0dB）、最終ステレオミックスに適用。
+    en: Master EQ 1kHz band gain (-12dB to +12dB, default 0dB) applied to final stereo mix. Drag sideways to set several faders in one stroke; double-click for 0dB.
+    zh: Master EQ 1kHz 頻段 Gain（-12dB 至 +12dB，預設 0dB），套用於最終 Stereo Mix。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    ja: Master EQ 1kHz バンドゲイン（-12dB〜+12dB、デフォルト 0dB）、最終ステレオミックスに適用。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。
 - name: Master EQ 2K Hz
   type: param
   desc:
-    en: Master EQ 2kHz band gain (-12dB to +12dB, default 0dB) applied to final stereo mix.
-    zh: Master EQ 2kHz 頻段 Gain（-12dB 至 +12dB，預設 0dB），套用於最終 Stereo Mix。
-    ja: Master EQ 2kHz バンドゲイン（-12dB〜+12dB、デフォルト 0dB）、最終ステレオミックスに適用。
+    en: Master EQ 2kHz band gain (-12dB to +12dB, default 0dB) applied to final stereo mix. Drag sideways to set several faders in one stroke; double-click for 0dB.
+    zh: Master EQ 2kHz 頻段 Gain（-12dB 至 +12dB，預設 0dB），套用於最終 Stereo Mix。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    ja: Master EQ 2kHz バンドゲイン（-12dB〜+12dB、デフォルト 0dB）、最終ステレオミックスに適用。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。
 - name: Master EQ 4K Hz
   type: param
   desc:
-    en: Master EQ 4kHz band gain (-12dB to +12dB, default 0dB) applied to final stereo mix.
-    zh: Master EQ 4kHz 頻段 Gain（-12dB 至 +12dB，預設 0dB），套用於最終 Stereo Mix。
-    ja: Master EQ 4kHz バンドゲイン（-12dB〜+12dB、デフォルト 0dB）、最終ステレオミックスに適用。
+    en: Master EQ 4kHz band gain (-12dB to +12dB, default 0dB) applied to final stereo mix. Drag sideways to set several faders in one stroke; double-click for 0dB.
+    zh: Master EQ 4kHz 頻段 Gain（-12dB 至 +12dB，預設 0dB），套用於最終 Stereo Mix。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    ja: Master EQ 4kHz バンドゲイン（-12dB〜+12dB、デフォルト 0dB）、最終ステレオミックスに適用。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。
 - name: Master EQ 8K Hz
   type: param
   desc:
-    en: Master EQ 8kHz band gain (-12dB to +12dB, default 0dB) applied to final stereo mix.
-    zh: Master EQ 8kHz 頻段 Gain（-12dB 至 +12dB，預設 0dB），套用於最終 Stereo Mix。
-    ja: Master EQ 8kHz バンドゲイン（-12dB〜+12dB、デフォルト 0dB）、最終ステレオミックスに適用。
+    en: Master EQ 8kHz band gain (-12dB to +12dB, default 0dB) applied to final stereo mix. Drag sideways to set several faders in one stroke; double-click for 0dB.
+    zh: Master EQ 8kHz 頻段 Gain（-12dB 至 +12dB，預設 0dB），套用於最終 Stereo Mix。橫向拖過推桿可一筆設定多支；雙擊回到 0dB。
+    ja: Master EQ 8kHz バンドゲイン（-12dB〜+12dB、デフォルト 0dB）、最終ステレオミックスに適用。横にドラッグすると複数のフェーダーを一筆で設定、ダブルクリックで 0dB。

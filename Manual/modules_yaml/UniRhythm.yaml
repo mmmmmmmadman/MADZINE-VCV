@@ -502,9 +502,9 @@ controls:
 - name: Fill
   type: param
   desc:
-    en: Fill amount in bar 4 (default 50%). 0 / 25 / 50 / 75 / 100% = 0 / 1 / 2 / 4 / 8 beats. A higher value does not always give more hits. Turning it does not draw a new fill.
-    zh: 第 4 小節的過門量（預設 50%）。0 / 25 / 50 / 75 / 100% = 0 / 1 / 2 / 4 / 8 拍。調高不一定音更多。轉動時不重抽過門。
-    ja: 4 小節目のフィル量（初期値 50%）。0 / 25 / 50 / 75 / 100% = 0 / 1 / 2 / 4 / 8 拍。値を上げても打数が増えるとは限りません。回してもフィルは選び直されません。
+    en: Fill amount in bar 4 (default 50%). Sets the length or the figure, depending on the LEAD style; at high values some fills start before bar 4. A higher value does not always give more hits. Turning it does not draw a new fill.
+    zh: 第 4 小節的過門量（預設 50%）。依 LEAD 的風格決定長度或音型；數值高時，部分過門會早於第 4 小節開始。調高不一定音更多。轉動時不重抽過門。
+    ja: 4 小節目のフィル量（初期値 50%）。LEAD のスタイルに応じて長さまたは型を決めます。値が高いと、4 小節目より前に始まるフィルもあります。値を上げても打数が増えるとは限りません。回してもフィルは選び直されません。
 - name: Ghost Notes
   type: param
   desc:
@@ -742,9 +742,9 @@ controls:
 - name: Groove Gate
   type: output
   desc:
-    en: 'Groove gate: 1 ms, 10V trigger for each hit of either voice.'
-    zh: Groove gate：任一聲部每次打擊 1 ms、10V 觸發。
-    ja: Groove ゲート：どちらかのボイスの打点ごとに 1 ms、10V のトリガー。
+    en: 'Groove gate: 1 ms, 10V trigger for each hit of voice 1 or 2. Voice 3 does not fire it.'
+    zh: Groove gate：第 1、2 聲每次打擊 1 ms、10V 觸發，第 3 聲不觸發。
+    ja: Groove ゲート：ボイス 1・2 の打点ごとに 1 ms、10V のトリガー。ボイス 3 では出ません。
 - name: Lead Gate
   type: output
   desc:
@@ -766,9 +766,9 @@ controls:
 - name: Groove Pitch CV (1V/Oct, C4=0V)
   type: output
   desc:
-    en: Groove pitch CV, 1V/Oct, C4 = 0V, from the voice triggered last.
-    zh: Groove 音高 CV，1V/Oct，C4 = 0V，取自最後被觸發的聲部。
-    ja: Groove のピッチ CV、1V/Oct、C4 = 0V、最後にトリガーされたボイスから。
+    en: Groove pitch CV, 1V/Oct, C4 = 0V, from voice 1 or 2, whichever was triggered last.
+    zh: Groove 音高 CV，1V/Oct，C4 = 0V，取自第 1、2 聲中最後被觸發的聲部。
+    ja: Groove のピッチ CV、1V/Oct、C4 = 0V、ボイス 1・2 のうち最後にトリガーされたほうから。
 - name: Lead Pitch CV (1V/Oct, C4=0V)
   type: output
   desc:

@@ -174,27 +174,33 @@ public:
 class TubeDrive {
 private:
     float sampleRate = 44100.0f;
-    // DC blocker state (1st order HP ~10Hz)
-    float dcBlockerL = 0, dcBlockerR = 0;
-    float dcCoeff = 0.999f;
+    // One-pole DC blocker state per channel: y[n] = x[n] - x[n-1] + R * y[n-1]
+    float dcX1L = 0, dcX1R = 0;   // previous input
+    float dcY1L = 0, dcY1R = 0;   // previous output
+    float dcCoeff = 0.99858f;     // R for fc = 10 Hz @ 44.1 kHz
 
 public:
     void setSampleRate(float sr) {
+        if (!(sr > 0.0f) || !std::isfinite(sr)) return;
         sampleRate = sr;
-        // DC blocker coefficient for ~10Hz cutoff
         float fc = 10.0f;
-        dcCoeff = 1.0f - (2.0f * M_PI * fc / sr);
+        dcCoeff = std::exp(-2.0f * (float)M_PI * fc / sr);
         if (dcCoeff < 0.9f) dcCoeff = 0.9f;
-        if (dcCoeff > 0.9999f) dcCoeff = 0.9999f;
+        if (dcCoeff > 0.99999f) dcCoeff = 0.99999f;
     }
 
     void reset() {
-        dcBlockerL = dcBlockerR = 0;
+        dcX1L = dcX1R = 0;
+        dcY1L = dcY1R = 0;
     }
 
     // Process stereo with drive amount (0 to 1)
     void process(float& left, float& right, float driveAmount) {
-        if (driveAmount < 0.01f) return;  // Bypass if no drive
+        if (driveAmount < 0.01f) {
+            // Bypassed: clear state so re-engaging starts from a clean filter
+            reset();
+            return;
+        }
 
         // Asymmetric waveshaping for even harmonics (tube-like)
         auto tubeShape = [](float x, float drive) {
@@ -216,12 +222,14 @@ public:
         right = tubeShape(right, driveAmount) * makeupGain;
 
         // DC blocker (1st order HP)
-        float prevL = dcBlockerL;
-        float prevR = dcBlockerR;
-        dcBlockerL = left - prevL + dcCoeff * dcBlockerL;
-        dcBlockerR = right - prevR + dcCoeff * dcBlockerR;
-        left = dcBlockerL;
-        right = dcBlockerR;
+        float yL = left - dcX1L + dcCoeff * dcY1L;
+        float yR = right - dcX1R + dcCoeff * dcY1R;
+        dcX1L = left;
+        dcX1R = right;
+        dcY1L = yL;
+        dcY1R = yR;
+        left = yL;
+        right = yR;
     }
 };
 

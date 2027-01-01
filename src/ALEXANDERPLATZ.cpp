@@ -234,8 +234,6 @@ struct ALEXANDERPLATZ : Module {
     float delayBuffer[ALEX_TRACKS][MAX_POLY][DELAY_BUFFER_SIZE] = {};
     int delayWriteIndex[ALEX_TRACKS][MAX_POLY] = {};
 
-    bool muteState[ALEX_TRACKS] = {false};
-    bool soloState[ALEX_TRACKS] = {false};
     dsp::SchmittTrigger muteTrigger[ALEX_TRACKS];
     dsp::SchmittTrigger soloTrigger[ALEX_TRACKS];
     float levelCvModulation[ALEX_TRACKS] = {0.0f};
@@ -392,16 +390,15 @@ struct ALEXANDERPLATZ : Module {
                 // Mute trigger 處理
                 if (c == 0 && inputs[MUTE_TRIG_INPUT + t].isConnected()) {
                     if (muteTrigger[t].process(inputs[MUTE_TRIG_INPUT + t].getVoltage())) {
-                        muteState[t] = !muteState[t];
-                        params[MUTE_PARAM + t].setValue(muteState[t] ? 1.0f : 0.0f);
+                        // 以按鈕目前的值反轉，按鈕參數是唯一狀態
+                        params[MUTE_PARAM + t].setValue(params[MUTE_PARAM + t].getValue() > 0.5f ? 0.0f : 1.0f);
                     }
                 }
 
                 // Solo trigger 處理
                 if (c == 0 && inputs[SOLO_TRIG_INPUT + t].isConnected()) {
                     if (soloTrigger[t].process(inputs[SOLO_TRIG_INPUT + t].getVoltage())) {
-                        soloState[t] = !soloState[t];
-                        params[SOLO_PARAM + t].setValue(soloState[t] ? 1.0f : 0.0f);
+                        params[SOLO_PARAM + t].setValue(params[SOLO_PARAM + t].getValue() > 0.5f ? 0.0f : 1.0f);
                     }
                 }
 
@@ -439,7 +436,7 @@ struct ALEXANDERPLATZ : Module {
                 if (inputs[LEVEL_CV_INPUT + t].isConnected()) {
                     float cv = clamp(inputs[LEVEL_CV_INPUT + t].getPolyVoltage(c) / 10.0f, -1.0f, 1.0f);
                     level = clamp(level + cv, 0.0f, 2.0f);
-                    if (c == 0) levelCvModulation[t] = cv;
+                    if (c == 0) levelCvModulation[t] = cv * 0.5f;  // +10V = LEVEL +1.0, range 0..2
                 } else {
                     if (c == 0) levelCvModulation[t] = 0.0f;
                 }
@@ -500,6 +497,23 @@ struct ALEXANDERPLATZ : Module {
                     eqFiltersR[c][b].setParams(args.sampleRate, ALEX_EQ_FREQS[b], lastEqGains[b]);
                 }
             }
+        }
+    }
+
+    // Bypass：CHAIN 直通到 MIX（與 U8 相同）
+    void processBypass(const ProcessArgs& args) override {
+        int chainLeftChannels = inputs[CHAIN_LEFT_INPUT].getChannels();
+        int chainRightChannels = inputs[CHAIN_RIGHT_INPUT].getChannels();
+
+        outputs[LEFT_OUTPUT].setChannels(chainLeftChannels);
+        outputs[RIGHT_OUTPUT].setChannels(chainRightChannels);
+
+        for (int c = 0; c < chainLeftChannels; c++) {
+            outputs[LEFT_OUTPUT].setVoltage(clamp(inputs[CHAIN_LEFT_INPUT].getPolyVoltage(c), -10.f, 10.f), c);
+        }
+
+        for (int c = 0; c < chainRightChannels; c++) {
+            outputs[RIGHT_OUTPUT].setVoltage(clamp(inputs[CHAIN_RIGHT_INPUT].getPolyVoltage(c), -10.f, 10.f), c);
         }
     }
 };

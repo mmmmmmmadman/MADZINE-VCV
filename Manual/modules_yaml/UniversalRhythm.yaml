@@ -526,9 +526,9 @@ controls:
 - name: Fill
   type: param
   desc:
-    en: Fill amount in bar 4 (default 50%). 0 / 25 / 50 / 75 / 100% = 0 / 1 / 2 / 4 / 8 beats. A higher value does not always give more hits. Turning it does not draw a new fill.
-    zh: 第 4 小節的過門量（預設 50%）。0 / 25 / 50 / 75 / 100% = 0 / 1 / 2 / 4 / 8 拍。調高不一定音更多。轉動時不重抽過門。
-    ja: 4 小節目のフィル量（初期値 50%）。0 / 25 / 50 / 75 / 100% = 0 / 1 / 2 / 4 / 8 拍。値を上げても打数が増えるとは限りません。回してもフィルは選び直されません。
+    en: Fill amount in bar 4 (default 50%). Sets the length or the figure, depending on the LEAD style. At high values some fills start before bar 4. A higher value does not always give more hits. Turning it does not draw a new fill.
+    zh: 第 4 小節的過門量（預設 50%）。依 LEAD 的風格決定長度或音型；數值高時，部分過門會早於第 4 小節開始。調高不一定音更多。轉動時不重抽過門。
+    ja: 4 小節目のフィル量（初期値 50%）。LEAD のスタイルに応じて長さまたは型が変わります。値が高いと、一部のフィルは 4 小節目より前から始まります。値を上げても打数が増えるとは限りません。回してもフィルは選び直されません。
 - name: Ghost Notes
   type: param
   desc:
