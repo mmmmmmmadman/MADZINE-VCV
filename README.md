@@ -1,6 +1,6 @@
 # MADZINE Modules for VCV Rack
 
-**Version 2.9.0**
+**Version 2.9.1**
 
 A collection of creative modules for VCV Rack, focusing on rhythm generation, mixing, and experimental sound design.
 
@@ -74,6 +74,13 @@ Available in the [VCV Rack Library](https://library.vcvrack.com/?brand=MADZINE)
 See [https://madzine.work/modules.html](https://madzine.work/modules.html) for the interactive module manual.
 
 ## Changelog
+
+### v2.9.1
+- **U8 / Alexanderplatz / Shinjuku**: Mute and Solo triggers always toggle from the current button state; the Level CV indicator shows the actual amount
+- **Alexanderplatz / Shinjuku**: Chain inputs pass through when bypassed
+- **Portal**: Fixed the DC offset added by Drive
+- **Universal Rhythm / Uni Rhythm**: Freq and Decay CV now affect the internal drum sounds without moving a knob
+- **Manual**: Text shrinks to fit the display; corrected help texts
 
 ### v2.9.0
 - **theKICK**: pitch, mod and amp envelope outputs (0-10 V), plus a Duck output (10 V minus the amp envelope)
